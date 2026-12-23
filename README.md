@@ -4,6 +4,8 @@ Ein 3D-Spiel für Kinder ab etwa 4 Jahren: Ein Ei schlüpft, der kleine Dino wir
 
 Es gibt nichts zu lesen, nichts zu verlieren, keine Uhr, keine Werbung und keine Links nach draußen.
 
+**Gleich spielen:** <https://demevidenemeler-coder.github.io/mein-riesen-dino/>
+
 ## Was es zu entdecken gibt
 
 - **Ei:** streicheln, bis es wackelt und aufspringt. Danach Farbe und Muster aussuchen.
@@ -23,7 +25,9 @@ Die fertige Fassung ist eine einzige Datei: `spiel/index.html`. Doppelklick gen�
 
 ## Auf dem Tablet spielen
 
-Rechner und Tablet müssen im selben WLAN sein.
+Am einfachsten den Link oben im Browser des Tablets öffnen, das Tablet quer halten und auf das Ei mit dem Dreieck tippen. Zum Laden wird Internet gebraucht (6 MB).
+
+Ohne Internet geht es über den Rechner. Rechner und Tablet müssen im selben WLAN sein.
 
 1. Auf dem Rechner im Projektordner:
 
