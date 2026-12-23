@@ -17,7 +17,7 @@ export class BuddelPlatz {
 }
 /** Buddeln: Sand mit dem Finger wegschieben und Schätze finden */
 export class Buddeln {
-  constructor(sp) { this.sp = sp; this.gruppe = null; this.phase = null; this.liste = []; }
+  constructor(sp) { this.sp = sp; this.gruppe = null; this.phase = null; this.liste = []; this.weg = new THREE.Ray(); this.ri = new THREE.Vector3(); }
   _bau() {
     if (this.gruppe) return; const sp = this.sp, g = (this.gruppe = new THREE.Group()); sp.szene.add(g); this.sand = new Sandhaufen(); g.add(this.sand.netz); this.brett = regal(); this.brett.position.set(0.62, 0, -RG); g.add(this.brett);
     this.schaetze = {}; for (const a of SCHAETZE) { const o = schatz(a); o.visible = false; g.add(o); this.schaetze[a] = { art: a, o, t: 0, da: 0 }; } this.mw = maulwurf(); this.qu = quelle(); this.mw.visible = this.qu.visible = false; g.add(this.mw, this.qu);
@@ -47,16 +47,18 @@ export class Buddeln {
   _lokal(ray) { o1.copy(ray.origin).sub(this.gruppe.position).divideScalar(this.e); d1.copy(ray.direction); return this.sand.strahl(o1, d1, v); }
   _nah(ray, p, r) { this.welt(p, w).sub(ray.origin); const t = w.dot(ray.direction); return t > 0 && w.addScaledVector(ray.direction, -t).length() < r * this.e; }
   runter(f) {
-    const sp = this.sp, d = sp.dino, r = f.ray; this.alt = null; this.graebt = false; if (this.phase === 'heim') return;
+    const sp = this.sp, d = sp.dino, r = f.ray; this.ri.copy(r.direction); this.alt = null; this.graebt = false; if (this.phase === 'heim') return;
     if (this.mwOben && this._nah(r, n.copy(this.mw.position).setY(this.mw.position.y + 0.25), 0.32)) { this.mwKitzel(); return; }
     let best = null, bd = 0.27; for (const a of SCHAETZE) { const q = this.schaetze[a]; if (q.wo !== 'regal' || !q.o.visible) continue; n.copy(q.o.position); n.y += 0.2; this.welt(n, w).sub(r.origin); const e = w.addScaledVector(r.direction, -w.dot(r.direction)).length() / this.e; if (e < bd) { bd = e; best = q; } } if (best) { this.spiele(best, 0.8); return; }
     if (this._lokal(r)) { this.graebt = true; this.alt = v.clone(); this._grabe(v.x, v.z, 0, 0, 0.06); return; }
     const h = d.treffer(r, 1.1); if (h) { sp.herzen(2, h.punkt); d.tu('kichern'); sp.ton.dino('lach', d.groesse); return; } if (sp.zwerg.lebt && sp.zwerg.tippe(r)) return; if (sp.stufen.heim.aufKind(f)) return;
     if (sp.boden(v)) { sp.sterne(4, v, 0.07 * this.e + 0.03); sp.ton.spiel('plopp', { laut: 0.3, seite: sp.seite(v) }); } this.graebt = true;
   }
+  /** auch bei schnellen Wischern den ganzen Weg des Fingers abgraben, nicht nur die gemessenen Punkte */
   zieh(f) {
-    if (!this.graebt || this.phase === 'heim' || f.taste) return; if (!this._lokal(f.ray)) { this.alt = null; return; } const a = this.alt; if (!a) { this.alt = v.clone(); return; } const dx = v.x - a.x, dz = v.z - a.z, l = Math.hypot(dx, dz); if (l < 0.02) return; const k = Math.min(6, Math.ceil(l / 0.11)); for (let i = 1; i <= k; i++) this._grabe(a.x + (dx * i) / k, a.z + (dz * i) / k, dx, dz, Math.min(0.032, 0.014 + l * 0.05)); a.copy(v);
+    if (!this.graebt || this.phase === 'heim' || f.taste) return; const k = Math.max(1, Math.min(16, Math.ceil(Math.hypot(f.dx, f.dy) / 36))), r = this.weg; r.origin.copy(f.ray.origin); for (let i = 1; i <= k; i++) { r.direction.lerpVectors(this.ri, f.ray.direction, i / k).normalize(); this._zug(r); } this.ri.copy(f.ray.direction);
   }
+  _zug(r) { if (!this._lokal(r)) { this.alt = null; return; } const a = this.alt; if (!a) { this.alt = v.clone(); return; } const dx = v.x - a.x, dz = v.z - a.z, l = Math.hypot(dx, dz); if (l < 0.02) return; const k = Math.min(6, Math.ceil(l / 0.11)), x = v.x, z = v.z; for (let i = 1; i <= k; i++) this._grabe(a.x + (dx * i) / k, a.z + (dz * i) / k, dx, dz, Math.min(0.032, 0.014 + l * 0.05)); a.set(x, 0, z); }
   _grabe(x, z, dx, dz, kraft) {
     const sp = this.sp, e = this.e; let R = 0.215; for (const q of this.liste) if (q.wo === 'sand' && Math.hypot(q.x - x, q.z - z) < 0.34) { R = 0.27; kraft *= 1.25; } const weg = this.sand.grabe(x, z, dx, dz, kraft, R); if (weg < 0.02) return; this.gegraben += weg; this.warteT = 0; const l = Math.hypot(dx, dz) || 1;
     n.set(x, this.sand.hoehe(x, z) + 0.05, z); this.welt(n, w); if (Math.random() < 0.75) sp.funken.stoss(3, w.x, w.y, w.z, { bild: 'kruemel', farbe: SAND, gr: 0.05 * e, leben: 0.6, v: [(dx / l) * 1.1 * e, 1.35 * e, (dz / l) * 0.9 * e], streu: 0.6 * e, g: 5.5 * e, dreh: 5 }, 0.09 * e); if (Math.random() < 0.3) sp.funken.neu(w.x, w.y, w.z, { bild: 'staub', farbe: '#f6e6bd', gr: 0.26 * e, leben: 0.7, v: [(dx / l) * 0.5 * e, 0.4 * e, 0], streu: 0.2 * e, zieh: 2, wachs: 1, a: 0.32 });

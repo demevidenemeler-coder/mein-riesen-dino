@@ -10,6 +10,7 @@ Es gibt nichts zu lesen, nichts zu verlieren, keine Uhr, keine Werbung und keine
 - **Zuhause:** Melonen und Chilis werfen, kitzeln, Ball spielen, Hüte aus der Truhe aufsetzen, Verstecken spielen.
 - **Wetter:** Kommt eine Wolke, darf man sie antippen. Nach dem Regen steht ein Regenbogen am Himmel, auf dem man Musik machen kann.
 - **Schneetag:** Trägt die Wolke eine Bommelmütze, bringt sie Schnee. Dann Schneebälle mit dem Finger groß rollen: Aus drei Kugeln wird ein Schnee-Dino. Viermal antippen, und er bekommt Füße, Gesicht, Möhrenzacken und Schal und tanzt. Tippt man auf Wiese oder Himmel, wirft das Kind Schneebälle, und der Dino wirft manchmal zurück. Geschmolzen ist alles nach der nächsten Regenwolke, nach einer Nacht oder nach dem Neustart.
+- **Buddeln:** den kleinen Sandhaufen antippen und den Sand mit dem Finger wegschieben. Darin stecken acht Schätze, die danach im Regal stehen und beim Antippen etwas machen. Manchmal kommt ein Maulwurf oder eine Wasserquelle zum Vorschein. Ist alles gefunden, schiebt der Dino den Haufen wieder zusammen.
 - **Baden:** Matsch, Schaum, Dusche und Schütteln.
 - **Schlafen:** zudecken. Am nächsten Morgen ist der Dino gewachsen.
 - **Ausritt (ab dem dritten Tag):** antippen, wohin der Riese stapfen soll. Der Schmetterling zeigt den Weg zum steckengebliebenen Zug und zu den Affen. Baumkronen kann man anfressen. Im See trinkt er sich das Maul voll und spritzt dorthin, wo der Finger hinzeigt.
@@ -47,7 +48,7 @@ Damit das Kind nicht aus dem Spiel wischt, hilft die App-Fixierung des Tablets (
 
 ## Die Stimme des Kindes
 
-Alle 162 Sätze sind eingesprochen, von der freien deutschen Frauenstimme „Kerstin“ (Computerstimme Piper), etwas höher gestellt. Die Aufnahmen stecken mit in der Spieldatei und brauchen kein Internet. Das Spiel ist auch ohne Sprache zu verstehen, weil eine Hand und Bilder zeigen, was zu tun ist.
+Alle 182 Sätze sind eingesprochen, von der freien deutschen Frauenstimme „Kerstin“ (Computerstimme Piper), etwas höher gestellt. Die Aufnahmen stecken mit in der Spieldatei und brauchen kein Internet. Das Spiel ist auch ohne Sprache zu verstehen, weil eine Hand und Bilder zeigen, was zu tun ist.
 
 Die Sätze stehen in `stimme/zeilen.json`, jeder mit einem Namen. Zu jedem Namen gehört eine Aufnahme, zum Beispiel `stimme/ei_schau.mp3`.
 
@@ -60,6 +61,8 @@ python3 -m venv ~/.piper && ~/.piper/bin/pip install piper-tts numpy
 ```
 
 Dann alle Sätze sprechen. Die Zahl ist die Stimmhöhe: 1.0 wie aufgenommen, 1.15 wie jetzt, 1.28 deutlich höher. Namen dahinter sprechen nur diese Sätze.
+
+Die Sprechdatei `de_DE-kerstin-medium.onnx` (61 MB) liegt nicht mit auf GitHub. Fehlt sie im Ordner `tools/kerstin/`, gibt es sie auf der Seite der Stimme (Link in der Tabelle unten).
 
 ```bash
 ~/.piper/bin/python tools/stimme.py tools/kerstin/de_DE-kerstin-medium.onnx stimme 1.15
@@ -83,7 +86,7 @@ npm install
 
 Wo was steht:
 
-- `src/spiel/`: Ablauf und Spielszenen (Ei, Farbwahl, Zuhause, Ball, Hüte, Verstecken, Wetter, Schneetag, Bad, Schlaf, Ausritt, Zug, Springbrunnen, zweites Ei, Geschwisterchen)
+- `src/spiel/`: Ablauf und Spielszenen (Ei, Farbwahl, Zuhause, Ball, Hüte, Verstecken, Wetter, Schneetag, Buddeln, Bad, Schlaf, Ausritt, Zug, Springbrunnen, zweites Ei, Geschwisterchen)
 - `src/dino/`: Dino mit Skelett, Haut, Augen und Bewegungen
 - `src/welt/`: Landschaft, Pflanzen, Himmel, Wasser, Gegenstände
 - `src/ton/`: Klänge und Musik

@@ -22,7 +22,7 @@ export class Zwerg {
   // ---- Stufenwechsel ----
   stufe(name, arg = {}) {
     const sp = this.sp; this.abl.alleAus(); this.lauf = null; this.echo.length = 0; this.beim = false; if (sp.zweites) { this.modus = 'wacht'; this._wacht(); return; } this.wachtDa = false; if (!this.da) { if (this.d) this.d.objekt.visible = false; this.modus = 'aus'; return; }
-    const neu = !this.lebt || !this.d.objekt.visible, d = this.hole(), k = sp.stand.klein; if (neu || !arg.weiter) d.farbe(k.farbe, k.muster); if (name === 'heim' && !arg.weiter) this.nr = 0; d.objekt.visible = true; this.frei(); this.mass(); d.wach = 1; d.zappeln = 0; d.mundHalt = 0; d.backen = d.buddelt = 0; d.wedeln = 0.5; d.kopfZielY = null; if (name !== 'schlaf') sp.ton.dinoVorrat(0); this.modus = name; this['_' + name]?.(arg, neu);
+    const neu = !this.lebt || !this.d.objekt.visible, d = this.hole(), k = sp.stand.klein; if (neu || !arg.weiter) d.farbe(k.farbe, k.muster); if (name === 'heim' && !arg.weiter) this.nr = 0; d.objekt.visible = true; this.frei(); this.mass(); d.wach = 1; d.zappeln = 0; d.mundHalt = 0; d.backen = d.buddelt = d.v = d.gierV = 0; d.wedeln = 0.5; d.kopfZielY = null; if (name !== 'schlaf') sp.ton.dinoVorrat(0); this.modus = name; this['_' + name]?.(arg, neu);
   }
   /** neue Haupttätigkeit; danach geht das Leben zu Hause weiter */
   mach(gen) { const d = this.d, self = this; this.abl.halt(this.lauf); this.beim = false; this.frei(); d.v = d.gierV = 0; d.zappeln = 0; d.backen = 0; if (d.haltungName !== 'steht') d.haltung('steht', 6); return (this.lauf = this.abl.starte((function* () { yield* gen; self.beim = false; if (self.modus === 'heim') yield* self.leben(); })())); }
