@@ -60,7 +60,7 @@ export const FARBNAMEN = Object.keys(FARBEN);
 export function hautMaterial(pflegeTex) {
   const u = {
     uKoerper: { value: new THREE.Color() }, uRuecken: { value: new THREE.Color() }, uBauch: { value: new THREE.Color() }, uMusterF: { value: new THREE.Color() }, uAkzent: { value: new THREE.Color() },
-    uMuster: { value: musterTextur('punkte') }, uMusterA: { value: 1 }, uRausch: { value: rauschen() }, uPflege: { value: pflegeTex }, uGlut: { value: 0 }, uBacken: { value: 0 }, uFlaum: { value: 0 }, uKlecks: { value: Array.from({ length: 6 }, () => new THREE.Vector4(0, 0, 0, 0)) },
+    uMuster: { value: musterTextur('punkte') }, uMusterA: { value: 1 }, uRausch: { value: rauschen() }, uPflege: { value: pflegeTex }, uGlut: { value: 0 }, uBacken: { value: 0 }, uFlaum: { value: 0 }, uBunt: { value: 0 }, uBuntT: { value: 0 }, uLicht: { value: 0 }, uKlecks: { value: Array.from({ length: 6 }, () => new THREE.Vector4(0, 0, 0, 0)) },
     uRand: { value: new THREE.Color('#fff2d0') }, uRandA: { value: 0.35 },
   };
   const m = new THREE.MeshStandardMaterial({ roughness: 0.62, metalness: 0 });
@@ -75,7 +75,7 @@ export function hautMaterial(pflegeTex) {
       vB = position; vBN = normal; vMaske = maske;
       vPflege = texelFetch(uPflege, ivec2(int(pi.x),0),0).rg*pw.x + texelFetch(uPflege, ivec2(int(pi.y),0),0).rg*pw.y + texelFetch(uPflege, ivec2(int(pi.z),0),0).rg*pw.z + texelFetch(uPflege, ivec2(int(pi.w),0),0).rg*pw.w;`);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
-      uniform vec3 uKoerper,uRuecken,uBauch,uMusterF,uAkzent,uRand; uniform float uMusterA,uGlut,uRandA,uFlaum; uniform vec4 uKlecks[6]; uniform sampler2D uMuster,uRausch;
+      uniform vec3 uKoerper,uRuecken,uBauch,uMusterF,uAkzent,uRand; uniform float uMusterA,uGlut,uRandA,uFlaum,uBunt,uBuntT,uLicht; uniform vec4 uKlecks[6]; uniform sampler2D uMuster,uRausch;
       varying vec3 vB; varying vec3 vBN; varying vec4 vMaske; varying vec2 vPflege; float gMatsch; float gNass;`)
       .replace('#include <color_fragment>', `
       vec3 bn = normalize(vBN);
@@ -90,6 +90,7 @@ export function hautMaterial(pflegeTex) {
       float bauch = smoothstep(0.30,0.62, vMaske.x + (ra.g-0.5)*0.22);
       hc = mix(hc, uMusterF, mu*(1.0-bauch)*0.82);
       hc = mix(hc, uBauch, bauch);
+      if (uBunt > 0.001) { vec3 rb = 0.55 + 0.45*cos(6.2832*(vB.z*0.42 - vB.y*0.22 + uBuntT + (ra.r-0.5)*0.12 + vec3(0.0,0.33,0.67))); hc = mix(hc, mix(rb, uBauch, bauch*0.55) * (1.0 - 0.22*mu*(1.0-bauch)), uBunt); } // Regenbogen-Suppe
       hc *= 0.93 + 0.14*ra.b;
       // Wangenrot
       vec3 wb = vec3(abs(vB.x)-0.3, vB.y-2.45, vB.z-1.5);
@@ -114,6 +115,7 @@ export function hautMaterial(pflegeTex) {
       .replace('#include <opaque_fragment>', `
       float rnd = pow(1.0 - clamp(dot(normalize(vViewPosition), normal),0.0,1.0), 2.6);
       outgoingLight += uRand * hc * rnd * uRandA * (1.0 + ao) ;
+      outgoingLight += (hc*1.05 + vec3(0.30,0.19,0.02) + vec3(1.0,0.78,0.25)*rnd*1.4) * uLicht * (0.55 + 0.45*ao); // leuchtet von innen wie eine Laterne
       outgoingLight = mix(outgoingLight, vec3(1.0,0.93,0.66), uGlut*(0.35+0.65*rnd));
       #include <opaque_fragment>`);
   };

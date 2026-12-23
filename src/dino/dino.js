@@ -26,6 +26,7 @@ export const POSEN = {
   schnueffelt: pose({ n1: 0.95, n2: 0.6, n3: 0.12, n4: -0.1, kp: 0.35, schulter: 0.12, kb: 0.8 }),
   wacht: pose({ h: 0, frei: 1, vx: 0.12, vy: -0.34, vz: 0.56, hx: 0.17, hby: -0.36, hz: 0.34, n1: 0.8, n2: 0.62, n3: 0.28, n4: 0.0, kp: 0.02, sp: 0.06, sy: 0.25, kb: 1 }), // liegt lang, Kinn am Boden, und passt auf
   buckt: pose({ h: 0.42, n1: 1.0, n2: 0.62, n3: 0.2, n4: 0.0, kp: 0.1, nick: 0.13, frei: 0, kb: 1 }), // Hals als Treppe zum Aufsteigen
+  schwebt: pose({ h: 1.0, frei: 1, vx: 0.07, vy: -0.6, vz: 0.24, hx: 0.1, hby: -0.6, hz: -0.2, n1: -0.05, kp: -0.12, froh: 0.55, mund: 0.35, sp: 0.35 }), // hängt wie ein Luftballon in der Luft
   geniesst: pose({ n1: 0.08, kp: -0.12, lid: 0.86, froh: 1, kr: 0.12 }),
   augenzu: pose({ lid: 1, froh: 0.5, kp: 0.12, n1: 0.08, h: 0.96 }), // „wenn ich dich nicht sehe, siehst du mich auch nicht“
   kopfheu: pose({ n1: 0.5, n2: 0.5, n3: 0.2, kp: 0.5, lid: 1, schulter: 0.14, nick: 0.1, sp: 0.55 }),
@@ -115,8 +116,8 @@ export class Dino {
     const kugel = new THREE.SphereGeometry(1, 40, 28), haube = new THREE.SphereGeometry(1, 36, 18, 0, Math.PI * 2, 0, 1.66);
     this.lidMat = new THREE.MeshStandardMaterial({ roughness: 0.62, side: THREE.DoubleSide });
     const u = this.material.userData.u; this.lidMatsch = { value: 0 };
-    this.lidMat.onBeforeCompile = (s) => { s.uniforms.uK = u.uKoerper; s.uniforms.uR = u.uRuecken; s.uniforms.uGlut = u.uGlut; s.uniforms.uM = this.lidMatsch;
-      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uK,uR; uniform float uGlut,uM;').replace('#include <color_fragment>', 'diffuseColor.rgb = mix(mix(uK,uR,0.32),vec3(0.235,0.12,0.05),uM*0.92);').replace('#include <opaque_fragment>', 'outgoingLight = mix(outgoingLight, vec3(1.0,0.93,0.66), uGlut*0.5);\n#include <opaque_fragment>'); };
+    this.lidMat.onBeforeCompile = (s) => { s.uniforms.uK = u.uKoerper; s.uniforms.uR = u.uRuecken; s.uniforms.uGlut = u.uGlut; s.uniforms.uM = this.lidMatsch; s.uniforms.uBunt = u.uBunt; s.uniforms.uBuntT = u.uBuntT; s.uniforms.uLicht = u.uLicht;
+      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uK,uR; uniform float uGlut,uM,uBunt,uBuntT,uLicht;').replace('#include <color_fragment>', 'diffuseColor.rgb = mix(mix(mix(uK,uR,0.32),0.55+0.45*cos(6.2832*(0.07+uBuntT+vec3(0.0,0.33,0.67))),uBunt),vec3(0.235,0.12,0.05),uM*0.92);').replace('#include <opaque_fragment>', 'outgoingLight += (diffuseColor.rgb*1.05+vec3(0.30,0.19,0.02))*uLicht; outgoingLight = mix(outgoingLight, vec3(1.0,0.93,0.66), uGlut*0.5);\n#include <opaque_fragment>'); };
     for (const s of [1, -1]) {
       const a = new THREE.Group(); a.position.set(s * 0.186 - kp[0], 2.63 - kp[1], 1.545 - kp[2]); a.rotation.set(-0.1, s * AUGW, 0); a.scale.set(0.125, 0.148, 0.108);
       const m = new THREE.Mesh(kugel, augenMaterial()); a.add(m);

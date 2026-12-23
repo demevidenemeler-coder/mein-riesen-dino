@@ -171,6 +171,15 @@ export class Zwerg {
     })());
   }
 
+  // ---- Zaubersuppe: guckt hinter dem Topf hervor und will auch was ----
+  _suppe() {
+    const sp = this.sp, d = this.d, S = sp.stufen.suppe, e = S.e, self = this; d.haltung('steht', 50); d.setzePosition(1.25 * e, -2.0 * e, -0.15); d.wedeln = 0.8; this.lauf = this.abl.starte((function* () {
+      while (true) {
+        d.schau(waehle(S.phase === 'wirkt' ? [sp.gross.kopfWelt] : [S.blickP, S.blickP, sp.kamera.c.position, sp.gross.kopfWelt]), 0.9); yield zufall(1.2, 2.6); const r = Math.random(); if (r < 0.35) { d.tu(waehle(['kichern', 'freuen', 'staunen'])); self.laut(waehle(['piep', 'lach', 'frage']), { laut: 0.28 }); yield 1.2; } else if (r < 0.5) { d.yFeder.v = 2.4; yield 0.4; d.yFeder.v = 2.4; self.laut('piep2', { laut: 0.25 }); yield 0.6; }
+      }
+    })());
+  }
+
   // ---- Verstecken spielen: der Kleine hat ein eigenes Versteck ----
   _versteck() { this.verstecke(); }
   verstecke() {
