@@ -2,26 +2,35 @@ import * as THREE from 'three';
 import { Decke } from '../welt/dinge.js';
 import { klemme, naehern, weich, zufall, mische } from '../mathe.js';
 import { hoehe } from '../welt/gelaende.js';
+import { Sternbild, NAMEN } from './sternbild.js';
 const v = new THREE.Vector3(), w = new THREE.Vector3();
 /** Schlafen: gähnen, ins Nest, zudecken, Nacht, Morgen – und wachsen */
 export class Schlaf {
   constructor(sp) {
-    this.sp = sp; this.decke = new Decke(); sp.szene.add(this.decke.netz);
+    this.sp = sp; this.decke = new Decke(); sp.szene.add(this.decke.netz); this.bild = new Sternbild(sp);
     this.blase = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 18), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { a: { value: 1 } }, vertexShader: 'varying vec3 n,p; void main(){ n=normalize(normalMatrix*normal); vec4 q=modelViewMatrix*vec4(position,1.0); p=q.xyz; gl_Position=projectionMatrix*q; }', fragmentShader: 'varying vec3 n,p; uniform float a; void main(){ vec3 e=normalize(-p); float f=1.0-max(dot(normalize(n),e),0.0); float g=smoothstep(0.90,0.96,dot(normalize(n),normalize(vec3(-0.45,0.6,0.7)))); vec3 c=mix(vec3(0.62,0.82,1.0),vec3(0.95,0.85,1.0),f); gl_FragColor=vec4(c*0.8+g,(0.14+0.62*pow(f,1.8)+g*0.8)*a);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}' })); this.blase.visible = false; this.blase.renderOrder = 6; sp.szene.add(this.blase);
   }
   start() {
-    const sp = this.sp, d = sp.dino, g = d.groesse, s = d.bau.s, self = this, p = sp.platz(), [nx, nz] = p.nest; this.phase = 'weg'; this.fall = 0; this.zeit = sp.w.himmel.zeit; this.zeitZiel = 1; this.zeitT = 0.16; this.schn = 1.5; this.blG = 0; this.tief = 0; this.sterne = 0;
+    const sp = this.sp, d = sp.dino, g = d.groesse, s = d.bau.s, self = this, p = sp.platz(), [nx, nz] = p.nest; this.phase = 'weg'; this.fall = 0; this.zeit = sp.w.himmel.zeit; this.zeitZiel = 1; this.zeitT = 0.16; this.schn = 1.5; this.blG = 0; this.tief = 0; this.sterne = 0; this.bild.aus();
     sp.abl.starte((function* () {
       d.tu('gaehnen'); sp.ton.dino('gaehn', g); sp.ton.musik.spiele('nacht'); sp.kind.haltung('steht'); yield 1.0; sp.sag('muede', { unterbrich: true }); yield 1.5;
       sp.kamera.soll({ x: nx + 0.55 * s, y: hoehe(nx, nz) + mische(0.55, 0.85, klemme(g / 2)) * s, z: nz, ab: mische(8.4, 9.4, klemme(g / 2)) * s, hoch: mische(0.27, 0.14, klemme(g / 2)), gier: 0.32, tempo: 1.2 }); sp.loecher([...p.nest, 1.45 * s], [...p.matsch, p.rm * 0.95], [nx + 0.4 * s, nz + 0.7 * s, 2.1 * s]); const geh = sp.abl.starte(sp.kindGeht(nx + 1.8 * s + 0.6, nz - 0.1 * s - 0.1, -0.9)); yield* sp.laufe(nx, nz, { tempo: 0.62, gier: 1.2 }); d.tu('gaehnen', { staerke: 0.7 }); sp.ton.dino('gaehn', g, { laut: 0.4 }); yield 0.9;
       d.haltung('schlaeft', 1.7 * Math.max(0.6, d.tempo)); d.schau(null, 0); d.wach = 0; d.wedeln = 0.08; sp.hut.setze(null); yield 1.9 / Math.max(0.6, d.tempo); sp.abl.halt(geh); sp.kind.gehen = 0;
       // Decke schwebt herbei
       self.phase = 'decke'; self.decke.netz.visible = true; self.fall = 0; self.auf = 0; sp.ton.spiel('decke', { laut: 0.4 }); yield 0.5; sp.sag('decke', { unterbrich: true }); self.zeig(); let t = 0; yield () => (t += sp.dt) > 12 || self.phase === 'zu'; self.phase = 'zu'; sp.ui.hand(null); sp.ton.spiel('decke', { laut: 0.7 }); d.atemT = 0.8; yield* sp.abl.gleite(1.5, (u) => (self.fall = u)); sp.hut.setze('schlaf'); sp.ton.spiel('plopp', { laut: 0.45 }); sp.sterne(6, d.kopfHalter.localToWorld(v.set(0, 0.6, 0.1)), 0.15 * s, { g: 0 }); sp.kind.haltung('streichelt'); yield 0.5; sp.ton.dino('summ', g, { laut: 0.4 });
-      self.zeitZiel = 2; self.zeitT = 0.36; sp.ton.schleife('grillen', 0.16); sp.sag(g < 2 ? 'schlaf_1' : 'schlaf_2', { unterbrich: true }); yield 2.6; sp.kind.haltung('schlaeft', 3); self.phase = 'nacht'; self.nachtT = 0; sp.kamera.soll({ x: nx + 0.55 * s, y: hoehe(nx, nz) + mische(0.95, 1.35, klemme(g / 2)) * s, z: nz, ab: mische(9.4, 10.4, klemme(g / 2)) * s, hoch: mische(0.13, 0.06, klemme(g / 2)), gier: 0.36, tempo: 0.5 });
-      yield 5.5; sp.sag(sp.krakel.bewohner().length && Math.random() < 0.5 ? 'krakel_schlaf' : 'schnarch'); yield () => self.nachtT > 11.5; yield* self.morgen();
+      self.zeitZiel = 2; self.zeitT = 0.36; sp.ton.schleife('grillen', 0.16); sp.sag(g < 2 ? 'schlaf_1' : 'schlaf_2', { unterbrich: true }); yield 2.6; self.phase = 'nacht'; self.nachtT = 0; sp.kamera.soll({ x: nx + 0.55 * s, y: hoehe(nx, nz) + mische(0.95, 1.35, klemme(g / 2)) * s, z: nz, ab: mische(9.4, 10.4, klemme(g / 2)) * s, hoch: mische(0.13, 0.06, klemme(g / 2)), gier: 0.36, tempo: 0.5 });
+      yield* self.sternenzeit(); yield* self.morgen();
     })());
   }
   zeig() { const sp = this.sp, d = sp.dino; sp.ui.hand((t) => { const q = (t % 2) / 2; v.copy(d.pos); v.y += d.bau.s * mische(1.75, 0.7, weich(0.3, 0.8, q)); const p = sp.aufBild(v, (this.hp ??= {})); p.druck = q > 0.25 && q < 0.85 ? 1 : 0; return p; }, 7); }
+  /** Nacht: Sternbilder antippen. Ohne Tippen wird es bald wieder Morgen */
+  *sternenzeit() {
+    const sp = this.sp, st = sp.stand, B = this.bild, K = sp.kamera, d = sp.dino, s = d.bau.s, [nx, nz] = sp.platz().nest, g = klemme(d.groesse / 2), y0 = K.ziel.y, h0 = K.hoch, neu = () => { B.zeig(NAMEN[st.sternbild % NAMEN.length]); sp.kindSchaut = B.o.position; sp.ruhe = 0; }; sp.kind.haltung('sitzt', 3); const schau = (y, hoch, tempo) => K.soll({ x: K.ziel.x, y, z: K.ziel.z, ab: K.ab, hoch, gier: K.gier, tempo }); schau(hoehe(nx, nz) + mische(2.25, 2.35, g) * s, -0.13, 0.8); yield 2.6; neu(); if (st.sternbild < 3) { sp.sag('sterne_hinweis'); yield 1.2; if (!B.zahl) B.hand(); } else sp.sag(sp.krakel.bewohner().length && Math.random() < 0.5 ? 'krakel_schlaf' : 'schnarch');
+    for (let n = 0; n < 3; n++) {
+      yield () => B.fertig || (this.nachtT > 13.5 && sp.ruhe > (B.zahl ? 9 : 4)) || this.nachtT > 80; if (!B.fertig) break; st.sternbild++; sp.sichern(); yield 0.7; const z = sp.sag('bild_' + B.name, { unterbrich: true }); sp.kind.haltung('zeigt'); sp.dino.tu('blinzeln'); sp.ton.dino('summ', sp.dino.groesse, { laut: 0.35 }); yield Math.max(3.4, z + 0.8); if (n === 2 || this.nachtT > 60) break; B.weg(); sp.kind.haltung('sitzt'); yield () => B.phase === 'aus'; neu(); if (n === 0) sp.sag('stern_noch');
+    }
+    sp.kindSchaut = null; sp.ui.hand(null); sp.kind.haltung('schlaeft', 3); yield 1.4; B.weg(); schau(y0, h0, 0.9); yield 1.6;
+  }
   *morgen() {
     const sp = this.sp, d = sp.dino, self = this, st = sp.stand, g0 = d.groesse, g1 = Math.min(2, Math.round(g0) + 1), waechst = g1 > g0; this.phase = 'morgen'; const tau = sp.schnee.soll > 0; sp.schnee.taue(false); this.zeitZiel = 3; this.zeitT = 0.5; sp.ton.schleife('grillen', 0); this.blG = 0; sp.ton.spiel('vogel', { laut: 0.2, hall: 0.4 }); yield 1.6; sp.ton.spiel('glocke', { laut: 0.35 }); sp.kind.haltung('steht', 4); const [nx, nz] = sp.platz().nest;
     if (waechst) {
@@ -34,18 +43,19 @@ export class Schlaf {
     sp.kindSchaut = null; sp.kind.haltung('steht'); const p = sp.platz(); sp.heimKamera({ tempo: 1.1 }); sp.abl.starte(sp.kindGeht(...p.kind, -0.62, 2.4 + d.bau.s)); yield* sp.laufe(0, 0, { gier: 0.42 }); sp.setze('heim', { weiter: true, gewachsen: waechst ? g1 : 0 });
   }
   runter(f) {
-    const sp = this.sp, d = sp.dino; if (this.phase === 'decke') { this.phase = 'zu'; return; } if (sp.zwerg.tippe(f.ray)) return; if (this.phase === 'nacht') { const h = d.treffer(f.ray); if (h) { sp.herzen(2, h.punkt); sp.ton.dino('summ', d.groesse, { laut: 0.35 }); if (this.blG > 0.4 && h.teil !== 'bauch') this.platz(); return; } v.copy(f.ray.origin).addScaledVector(f.ray.direction, 14 * d.bau.s + 6); sp.sterne(7, v, 0.3 * d.bau.s + 0.12, { g: 0, leben: 1.6 }); sp.ton.spiel('stern', { laut: 0.4, rate: [1, 1.125, 1.25, 1.5, 1.667][(Math.random() * 5) | 0], streu: 0, hall: 0.4 }); return; }
+    const sp = this.sp, d = sp.dino; if (this.phase === 'decke') { this.phase = 'zu'; return; } if (sp.zwerg.tippe(f.ray)) return; if (this.phase === 'nacht') { if (this.bild.tippe(f)) return; const h = d.treffer(f.ray); if (h) { sp.herzen(2, h.punkt); sp.ton.dino('summ', d.groesse, { laut: 0.35 }); if (this.blG > 0.4 && h.teil !== 'bauch') this.platz(); return; } v.copy(f.ray.origin).addScaledVector(f.ray.direction, 14 * d.bau.s + 6); sp.sterne(7, v, 0.3 * d.bau.s + 0.12, { g: 0, leben: 1.6 }); sp.ton.spiel('stern', { laut: 0.4, rate: [1, 1.125, 1.25, 1.5, 1.667][(Math.random() * 5) | 0], streu: 0, hall: 0.4 }); return; }
     const h = d.treffer(f.ray); if (h) sp.herzen(1, h.punkt); else if (sp.boden(v)) { sp.sterne(3, v, 0.08); sp.ton.spiel('plopp', { laut: 0.2 }); }
   }
+  zieh(f) { if (this.phase === 'nacht') this.bild.tippe(f, true); }
   platz() { const sp = this.sp; sp.ton.spiel('blubb', { laut: 0.6 }); sp.funken.stoss(10, this.blase.position.x, this.blase.position.y, this.blase.position.z, { bild: 'blase', farbe: '#d8ecff', gr: 0.07 * sp.dino.bau.s, leben: 0.7, streu: 0.9 * sp.dino.bau.s, zieh: 2 }); this.blG = 0; this.schn = 1.2; sp.dino.tu('schluck'); }
   update(dt) {
-    const sp = this.sp, d = sp.dino, s = d.bau.s, g = d.groesse; if (this.zeit !== this.zeitZiel) { const q = this.zeitZiel - this.zeit; this.zeit = Math.abs(q) < 0.002 ? this.zeitZiel : this.zeit + Math.sign(q) * Math.min(Math.abs(q), dt * this.zeitT); sp.w.himmel.setze(this.zeit); if (this.zeit === 4) { this.zeit = this.zeitZiel = 0; sp.w.himmel.setze(0); } }
+    const sp = this.sp, d = sp.dino, s = d.bau.s, g = d.groesse; this.bild.update(dt); if (this.zeit !== this.zeitZiel) { const q = this.zeitZiel - this.zeit; this.zeit = Math.abs(q) < 0.002 ? this.zeitZiel : this.zeit + Math.sign(q) * Math.min(Math.abs(q), dt * this.zeitT); sp.w.himmel.setze(this.zeit); if (this.zeit === 4) { this.zeit = this.zeitZiel = 0; sp.w.himmel.setze(0); } }
     if (this.decke.netz.visible && this.phase !== 'morgen' ) { this.auf = Math.min(1, (this.auf ?? 0) + dt * 0.9); const c = d.g('ruecken').getWorldPosition(v); this.dm = [c.x - 0.1 * s, c.z + 0.05 * s, s]; this.decke.legen(this.dm[0], this.dm[1], d.gier + Math.PI / 2, 2.5 * s, 1.9 * s, d.tastkugeln().filter((k) => k.teil !== 'kopf' && k.teil !== 'nase' && k.teil !== 'kinn'), d.pos.y + mische(3.6, 1.75, weich(0, 1, this.auf)) * s, this.fall, sp.t); }
     if (this.weg) { this.weg += dt; const p = this.decke.g.attributes.position; if (this.weg < 1.5) { for (let i = 0; i < p.count; i++) { p.setY(i, Math.max(hoehe(p.getX(i), p.getZ(i)) + 0.03, p.getY(i) + dt * (2.6 - this.weg * 5.5) * this.dm[2])); p.setZ(i, p.getZ(i) + dt * 1.5 * this.dm[2]); p.setX(i, p.getX(i) + dt * 1.3 * this.dm[2]); } p.needsUpdate = true; this.decke.g.computeVertexNormals(); } else if (this.weg > 5) { this.decke.netz.visible = false; this.weg = 0; } }
     if (this.phase === 'nacht') { this.nachtT += dt; this.schn -= dt; const per = 3.4 * mische(1, 1.35, g / 2); if (this.schn < 0) { this.schn = per; this.schP = 0; sp.ton.dino('schnarch', g, { laut: [0.4, 0.5, 0.7][Math.round(g)] }); } this.schP = (this.schP ?? 0) + dt; const q = this.schP / per; d.mundHalt = 0.22 * weich(0, 0.15, q) * weich(0.5, 0.35, q); if (g > 1.5 && q > 0.05 && q < 0.3) sp.kamera.schuettel(0.012); const gr = q < 0.38 ? 0.25 + 0.3 * weich(0, 0.38, q) * -0.6 : 0.1 + 0.9 * weich(0.38, 0.95, q); this.blG = naehern(this.blG, gr, 5, dt); } else this.blG = naehern(this.blG, 0, 9, dt);
     const b = this.blase; b.visible = this.blG > 0.04; if (b.visible) { d.kopfHalter.localToWorld(b.position.set(0.11, 0.2, 0.67)); const r = 0.17 * s * d.bau.ko * this.blG; w.subVectors(sp.kamera.c.position, b.position).normalize(); b.position.addScaledVector(w, r * 0.7); b.position.y += r * 0.25; b.scale.setScalar(r * (1 + 0.03 * Math.sin(sp.t * 9))); }
   }
-  hinweis() { if (this.phase !== 'decke') return false; this.sp.sag('decke'); this.zeig(); return true; }
+  hinweis() { if (this.phase === 'nacht' && this.bild.offen) { this.bild.hand(); return true; } if (this.phase !== 'decke') return false; this.sp.sag('decke'); this.zeig(); return true; }
   falter() { const p = this.sp.nest.position, s = this.sp.dino.bau.s; if (this.phase === 'weg') return false; this.sp.fz.set(p.x + 1.4 * s, p.y + 0.1 * s + (this.phase === 'morgen' ? 2 * s : 0), p.z + 1.2 * s); return true; }
-  ende() { this.blase.visible = false; this.decke.netz.visible = false; this.weg = 0; const d = this.sp.dino; d.wach = 1; d.atemT = 1; d.mundHalt = 0; d.material.userData.u.uGlut.value = 0; this.sp.ui.blitz(0); this.sp.w.himmel.setze(0); this.sp.kindSchaut = null; }
+  ende() { this.bild.aus(); this.blase.visible = false; this.decke.netz.visible = false; this.weg = 0; const d = this.sp.dino; d.wach = 1; d.atemT = 1; d.mundHalt = 0; d.material.userData.u.uGlut.value = 0; this.sp.ui.blitz(0); this.sp.w.himmel.setze(0); this.sp.kindSchaut = null; }
 }

@@ -1,14 +1,17 @@
 import * as THREE from 'three';
-import { schwamm, regenwolke, Schaum } from '../welt/dinge.js';
+import { schwamm, regenwolke, Schaum, badeente } from '../welt/dinge.js';
+import { Blasen } from '../welt/suppe.js';
+import { probe } from '../ton/musik.js';
 import { klemme, naehern, weich, zufall, mische } from '../mathe.js';
 import { hoehe } from '../welt/gelaende.js';
 import { GIER } from './heim.js';
+const LIED = [60, 64, 67, 72, 69, 72, 76, 74, 72, 67, 69, 72, 76, 79, 77, 84], DRIN = ['herz', 'stern', 'note', 'blatt', 'flocke'], ANZAHL = 18;
 const v = new THREE.Vector3(), n = new THREE.Vector3(), w = new THREE.Vector3();
-/** Baden: Schlammloch → Schwamm → Regenwolke → Schütteln */
+/** Baden: Schlammloch → Schwamm → Regenwolke → Schütteln → Seifenblasen; die Badeente macht mit */
 export class Bad {
-  constructor(sp) { this.sp = sp; this.schwamm = schwamm(); this.wolke = regenwolke(); this.schaum = new Schaum(sp.dino.NP); for (const o of [this.schwamm, this.wolke, this.schaum.netz]) { o.visible = false; sp.szene.add(o); } this.soll = new Float32Array(sp.dino.NP); this.sicht = new Uint8Array(sp.dino.NP); }
+  constructor(sp) { this.sp = sp; this.schwamm = schwamm(); this.wolke = regenwolke(); this.schaum = new Schaum(sp.dino.NP); this.blasen = new Blasen(sp.szene, ANZAHL, 1.5); this.ente = badeente(); this.ente.rotation.order = 'YXZ'; this.ente.visible = false; sp.szene.add(this.ente); this.en = { p: new THREE.Vector3(), von: new THREE.Vector3(), u: 1, hoch: 0, q: 0, da: 0, ziel: 0, kopf: false, n: 0 }; for (const o of [this.schwamm, this.wolke, this.schaum.netz]) { o.visible = false; sp.szene.add(o); } this.soll = new Float32Array(sp.dino.NP); this.sicht = new Uint8Array(sp.dino.NP); }
   start() {
-    const sp = this.sp, d = sp.dino, self = this, s = d.bau.s, g = d.groesse, P = d.pflege; this.phase = 'matsch'; this.soll.fill(0); this.schaum.ist.fill(0); this.hilf = 0; d.wedeln = 0.9; if (sp.hut.auf) { sp.hut.setze(null); sp.ton.spiel('plopp', { laut: 0.4 }); sp.sterne(6, d.kopfHalter.localToWorld(v.set(0, 0.6, 0.1)), 0.16 * s); } const p = sp.platz(), [mx, mz] = p.matsch;
+    const sp = this.sp, d = sp.dino, self = this, s = d.bau.s, g = d.groesse, P = d.pflege; this.phase = 'matsch'; this.soll.fill(0); this.schaum.ist.fill(0); this.hilf = 0; Object.assign(this.en, { u: 1, q: 0, da: 0, ziel: 0, kopf: false, n: 0 }); this.ente.visible = false; this.blasen.weg(); this.neuN = this.weg = 0; d.wedeln = 0.9; if (sp.hut.auf) { sp.hut.setze(null); sp.ton.spiel('plopp', { laut: 0.4 }); sp.sterne(6, d.kopfHalter.localToWorld(v.set(0, 0.6, 0.1)), 0.16 * s); } const p = sp.platz(), [mx, mz] = p.matsch;
     sp.abl.starte((function* () {
       sp.sag('matsch_los', { unterbrich: true }); sp.kind.haltung('zeigt'); d.schau(v.set(mx, 0.2, mz), 1); d.tu('freuen'); sp.ton.dino('freude', g); yield 1.0;
       sp.kamera.soll({ x: mx - 0.55 * s, y: hoehe(mx, mz) + mische(0.62, 0.9, klemme(g / 2)) * s, z: mz, ab: mische(9.2, 9.6, klemme(g / 2)) * s, hoch: mische(0.24, 0.12, klemme(g / 2)), gier: 0.05, tempo: 1.6 }); sp.kind.haltung('steht'); sp.loecher([...p.nest, 1.45 * s], [...p.matsch, p.rm * 0.95], [mx, mz + 0.8 * s, p.rm * 1.35]); const geh = sp.abl.starte(sp.kindGeht(mx - 1.75 * s - 0.6, mz + 0.35 * s, 1.1)); yield* sp.laufe(mx, mz, { tempo: 1.15, gier: 0.5 });
@@ -18,23 +21,23 @@ export class Bad {
       d.zappeln = 0; sp.matsch.userData.u.uW.value = 0; d.haltung('steht', 3.2); yield 0.7; d.tu('freuen'); sp.ton.dino('piep2', g); sp.sag('matsch_fertig', { unterbrich: true }); sp.kind.haltung('staunt'); yield 0.9; sp.abl.halt(geh); d.schau(sp.kamera.c.position, 1);
       // zurück auf die Wiese
       sp.heimKamera({ x: -0.05 * s, tempo: 1.5, ab: mische(8.2, 9.2, klemme(g / 2)) * s }); sp.stufen.heim.aufbau(); sp.abl.starte(sp.kindGeht(-1.25 * s - 0.55, 0.1 * s, 0.6, 2.2)); yield 0.5; yield* sp.laufe(0, 0, { gier: 0.1 }); d.schau(sp.kamera.c.position, 0.8);
-      self.phase = 'schaum'; self.schwamm.visible = true; self.schwamm.position.set(0, 1.4 * s, 1.6 * s); sp.sag('schaum', { unterbrich: true }); self.zeigReiben(); self.sichtbar(); sp.ton.dinoVorrat(g);
+      self.phase = 'schaum'; self.schwamm.visible = true; self.schwamm.position.set(0, 1.4 * s, 1.6 * s); sp.sag('schaum', { unterbrich: true }); self.zeigReiben(); self.sichtbar(); sp.ton.dinoVorrat(g); self.en.ziel = 1; self.en.u = 0; self.en.von.copy(self._entenOrt(w)).x += 2.5 * s; self.en.hoch = 1.1 * s; sp.ton.spiel('ente', { laut: 0.35, verz: 0.5 });
     })());
   }
   spritz(z) { const sp = this.sp, d = sp.dino, s = d.bau.s; for (let i = 0; i < z; i++) { const a = zufall(0, 6.28), r = zufall(0.5, 1.2) * s; sp.funken.neu(d.pos.x + Math.cos(a) * r, d.pos.y + 0.12 * s, d.pos.z + Math.sin(a) * r, { bild: i % 3 ? 'tropfen' : 'kruemel', farbe: ['#5b3517', '#6e4320', '#4a2a12', '#7d5029'], gr: 0.14 * s, leben: 1.0, v: [Math.cos(a) * 1.3 * s, zufall(1.4, 3) * s, Math.sin(a) * 1.3 * s], streu: 0.4 * s, g: 5.5 * s, dreh: 4 }); } }
   sichtbar() { const d = this.sp.dino, c = this.sp.kamera.c.position; let k = 0; for (let i = 0; i < d.NP; i++) { d.hautPunkt(i, v, n); w.subVectors(c, v).normalize(); this.sicht[i] = n.dot(w) > 0.22 ? 1 : 0; k += this.sicht[i]; } this.anz = Math.max(1, k); }
   zeigReiben() { const sp = this.sp, d = sp.dino; sp.ui.hand((t) => { const l = d.tastkugeln(), a = l[7].w, b = l[4].w; v.lerpVectors(a, b, 0.5 + 0.5 * Math.sin(t * 1.6)); const p = sp.aufBild(v, (this.hp ??= {})); p.y += Math.sin(t * 7) * 26; p.druck = 0.7; return p; }, 5.5); }
   zeigWolke() { const sp = this.sp, d = sp.dino; sp.ui.hand((t) => { v.copy(this.wolke.position); const p = sp.aufBild(v, (this.hp ??= {})), q = sp.aufBild(d.tastkugeln()[7].w, (this.hq ??= {})); p.x = mische(p.x, q.x + Math.sin(t * 2) * 90, weich(0.4, 1.4, t % 5)); p.druck = 0.8; return p; }, 5.5); }
-  runter(f) { this.tipp = true; this.zieh(f, 0); this.tipp = false; const sp = this.sp; if (this.phase === 'matsch' || this.phase === 'fertig') { if (sp.zwerg.tippe(f.ray)) return; const h = sp.dino.treffer(f.ray); if (h) { sp.herzen(1, h.punkt); sp.ton.dino('piep', sp.dino.groesse, { laut: 0.4 }); } else if (sp.boden(v)) { sp.sterne(3, v, 0.08); sp.ton.spiel('plopp', { laut: 0.25 }); } } }
+  runter(f) { if (this._enteTipp(f.ray)) return; if (this.phase === 'blasen') { this._platze(f.ray, 1.5); return; } this.tipp = true; this.zieh(f, 0); this.tipp = false; const sp = this.sp; if (this.phase === 'matsch' || this.phase === 'fertig') { if (sp.zwerg.tippe(f.ray)) return; const h = sp.dino.treffer(f.ray); if (h) { sp.herzen(1, h.punkt); sp.ton.dino('piep', sp.dino.groesse, { laut: 0.4 }); } else if (sp.boden(v)) { sp.sterne(3, v, 0.08); sp.ton.spiel('plopp', { laut: 0.25 }); } } }
   zieh(f, weg) {
-    const sp = this.sp, d = sp.dino, s = d.bau.s;
+    const sp = this.sp, d = sp.dino, s = d.bau.s; if (this.phase === 'blasen') { this._platze(f.ray, 1.15); return; }
     if (this.phase === 'schaum') { const kl = sp.zwerg.rubbeln(f, weg); if (kl) { (this.sz ??= new THREE.Vector3()).copy(kl); return; } const h = d.treffer(f.ray, 1.05); if (h) { v.copy(h.punkt); if (this.tipp) this.klecks(h.punkt); else this.reibe(h.punkt, weg / 260); const t = this.reibT ?? 0; if (sp.t - t > 0.3 && weg > 1) { this.reibT = sp.t; sp.ton.spiel(Math.random() < 0.3 ? 'quietsch' : 'schaum', { laut: 0.45, rate: zufall(0.85, 1.2) }); sp.funken.stoss(3, v.x, v.y, v.z, { bild: 'blase', farbe: ['#ffffff', '#e4f6ff', '#ffe8fa'], gr: 0.16 * s + 0.02, leben: 2.0, v: [0, 0.5 * s, 0], streu: 0.45 * s, g: -0.25 * s, zieh: 1.0, dreh: 1 }, 0.1 * s); if (Math.random() < 0.22) { sp.ton.dino(h.teil === 'bauch' ? 'lach' : 'summ', d.groesse, { laut: 0.4 }); if (h.teil === 'bauch') d.tu('kichern', { staerke: 0.6 }); } } } else sp.fingerPunkt(v, 0.9 * s); this.sz = (this.sz ?? new THREE.Vector3()).copy(v); }
     if (this.phase === 'dusche') { sp.fingerPunkt(v, 0); this.wz.x = klemme(v.x, d.pos.x - 2.4 * s, d.pos.x + 2.6 * s); this.wz.z = d.pos.z + klemme((v.y - this.wh) * -0.4, -0.6 * s, 0.9 * s); }
   }
   reibe(p, k, weit = 1) { const d = this.sp.dino, r = 0.42 * weit * d.bau.s, P = d.pflege; for (let i = 0; i < d.NP; i++) { d.hautPunkt(i, w); const a = w.distanceTo(p) / r; if (a < 1) { const q = k * (1 - a * a) * 1.5; this.soll[i] = Math.min(1, this.soll[i] + q); P[2 * i] = Math.max(0, P[2 * i] - q * 0.8); P[2 * i + 1] = Math.min(0.6, P[2 * i + 1] + q * 0.6); } } d.pflegeZeigen(); }
   anteil() { let s = 0; for (let i = 0; i < this.soll.length; i++) if (this.sicht[i]) s += this.soll[i]; return s / this.anz; }
   update(dt) {
-    const sp = this.sp, d = sp.dino, s = d.bau.s, f = sp.finger; this.schaum.update(dt, d, this.soll, sp.t);
+    const sp = this.sp, d = sp.dino, s = d.bau.s, f = sp.finger; this.schaum.update(dt, d, this.soll, sp.t); this._ente(dt); this.blasen.update(dt, 0.24 * s, (q) => this._platz(q, false));
     if (this.phase === 'schaum') {
       const o = this.schwamm, z = (this.sz ??= new THREE.Vector3()); if (!f.da) { z.set(d.pos.x + 1.15 * s, d.pos.y + (0.95 + 0.06 * Math.sin(sp.t * 2)) * s, d.pos.z + 1.6 * s); } o.position.lerp(z, 1 - Math.exp(-16 * dt)); w.subVectors(sp.kamera.c.position, o.position).normalize(); o.position.addScaledVector(w, 0.0); o.scale.setScalar(0.21 * s + 0.015); o.rotation.set(0.9, 0.2 + Math.sin(sp.t * 3) * 0.1, f.da ? Math.sin(sp.t * 16) * 0.12 : 0); if (f.da) d.schau(o.position, 1);
       if (!f.da && sp.ruhe > 9) this.selbst(dt); const a = this.anteil(); if (a > 0.6) { this.phase = 'dicht'; this.schaumFertig(); }
@@ -59,9 +62,42 @@ export class Bad {
   ausschuetteln() {
     const sp = this.sp, d = sp.dino, g = d.groesse, self = this, s = d.bau.s, P = d.pflege; sp.abl.starte((function* () {
       sp.ui.hand(null); sp.ton.schleife('regen', 0); self.soll.fill(0); self.wz.x += 5 * s; yield 0.3; sp.sag('dusche_fertig', { unterbrich: true }); d.schau(sp.kamera.c.position, 1); yield 1.7; sp.kind.haltung('staunt'); const da = d.tu('schuetteln'); sp.ton.spiel('schuettel', { laut: 0.85, rate: [1.15, 1, 0.8][Math.round(g)] }); let t = 0, nass = false; while (t < da) { yield 0; t += sp.dt; const k = t / da; if (k < 0.75) for (let i = 0; i < 3; i++) { d.hautPunkt((Math.random() * d.NP) | 0, v, n); sp.funken.neu(v.x, v.y, v.z, { bild: 'tropfen', farbe: ['#dff6ff', '#a8ddf5', '#ffffff'], gr: 0.1 * s + 0.01, leben: 0.85, v: [n.x * 3.2 * s, n.y * 2 * s + 1.2 * s, n.z * 3.2 * s], streu: 0.8 * s, g: 6 * s, dreh: 2 }); } if (k > 0.22 && !nass) { nass = true; sp.ui.nass(46); sp.ton.spiel('platsch', { laut: 0.35, rate: 1.7 }); sp.kind.huepf(1); } for (let i = 0; i < d.NP; i++) { P[2 * i + 1] *= Math.exp(-sp.dt * 1.6); P[2 * i] *= Math.exp(-sp.dt * 3); } d.pflegeZeigen(); }
-      P.fill(0); d.pflegeZeigen(); self.wolke.visible = false; sp.sag('nass', { unterbrich: true }); sp.kind.haltung('jubelt'); sp.ton.spiel('funkeln', { laut: 0.5 }); for (let i = 0; i < 18; i++) { d.hautPunkt((Math.random() * d.NP) | 0, v); sp.sterne(1, v, 0.24 * s + 0.02, { streu: 0.2, g: 0, leben: 1.4 }); } d.tu(g < 1.5 ? 'freuen' : 'nicken'); sp.ton.dino('freude', g); sp.herzen(4); yield 2.2; sp.stand.getan.bad = 1; sp.sichern(); sp.setze('heim', { weiter: true });
+      P.fill(0); d.pflegeZeigen(); self.wolke.visible = false; sp.sag('nass', { unterbrich: true }); sp.kind.haltung('jubelt'); sp.ton.spiel('funkeln', { laut: 0.5 }); for (let i = 0; i < 18; i++) { d.hautPunkt((Math.random() * d.NP) | 0, v); sp.sterne(1, v, 0.24 * s + 0.02, { streu: 0.2, g: 0, leben: 1.4 }); } d.tu(g < 1.5 ? 'freuen' : 'nicken'); sp.ton.dino('freude', g); sp.herzen(4); yield 1.6; yield* self.seifenblasen(); sp.stand.getan.bad = 1; sp.sichern(); sp.setze('heim', { weiter: true });
     })());
   }
-  hinweis() { if (this.phase === 'schaum') { this.sp.sag('schaum'); this.zeigReiben(); return true; } if (this.phase === 'dusche') { this.sp.sag('dusche'); this.zeigWolke(); return true; } return false; }
-  ende() { const sp = this.sp, d = sp.dino; this.schwamm.visible = this.wolke.visible = false; this.soll.fill(0); this.schaum.ist.fill(0); this.schaum.netz.visible = false; d.zappeln = 0; sp.matsch.userData.u.uW.value = 0; sp.ton.schleife('regen', 0); d.pflege.fill(0); d.pflegeZeigen(); }
+  // ---- Seifenblasen zum Platzen ----
+  *seifenblasen() {
+    const sp = this.sp, d = sp.dino, s = d.bau.s, g = Math.round(d.groesse), B = this.blasen, self = this; this.phase = 'blasen'; sp.ruhe = 0; this.neuN = this.weg = 0; this.springt(true); sp.kind.haltung('jubelt'); sp.sag('blasen', { unterbrich: true }); let t = 0, neu = 0, schnapp = 2.6;
+    while (t < 34) {
+      yield 0; const dt = sp.dt; t += dt; if (t > 1.6 && sp.kind.name === 'jubelt') sp.kind.haltung('steht');
+      if (this.neuN < ANZAHL && (neu -= dt) < 0) { neu = B.zahl < 4 ? 0.2 : 0.6; const i = (Math.random() * d.NP) | 0; d.hautPunkt(i, v, n); if (n.y < 0) n.y = -n.y; const a = zufall(-1, 1); w.set(a * 1.5 * s, zufall(0.5, 1.3) * s, zufall(0.5, 1.4) * s); v.addScaledVector(n, 0.15 * s); v.y = Math.max(v.y, d.pos.y + 0.5 * s); B.neu(v, w, zufall(0.2, 0.38) * s); this.neuN++; sp.ton.spiel('blubb', { laut: 0.28, rate: zufall(0.9, 1.5) }); if (this.neuN === 1 || this.neuN === 7) { d.yFeder.v = 1.5; d.tu('kichern'); } }
+      if ((schnapp -= dt) < 0) { // ab und zu schnappt sich der Dino eine
+        schnapp = zufall(2.6, 4); d.maulPunkt(v); let b = null, bd = 1.9 * s; for (const q of B.l) if (q.an && q.t > 0.6) { const e = q.p.distanceTo(v); if (e < bd) { bd = e; b = q; } } if (b) { d.schau(b.p, 1); d.tu('schnappen'); sp.abl.starte((function* () { yield 0.34 / d._at(); if (!b.an) return; self._platz(b, true); sp.ton.spiel('schnapp', { laut: 0.45, rate: [1.2, 1, 0.8][g] }); if (sp.redetNoch < 0) sp.sag('blasen_schnapp'); yield 0.5; d.tu('kichern'); sp.ton.dino('lach', g, { laut: 0.5 }); })()); } }
+      if (this.neuN >= ANZAHL && B.zahl === 0) break;
+    }
+    sp.ui.hand(null); d.schau(sp.kamera.c.position, 1); yield 0.5; this.springt(false); sp.sag('blasen_aus', { unterbrich: true }); d.tu(g < 2 ? 'freuen' : 'nicken'); sp.ton.dino('freude', g); yield 1.7;
+  }
+  _platze(ray, weit) { let b = null, bd = 1e9; const s = this.sp.dino.bau.s; for (const q of this.blasen.l) { if (!q.an || q.t < 0.1) continue; w.subVectors(q.p, ray.origin); const t = w.dot(ray.direction); if (t > 0 && t < bd && w.addScaledVector(ray.direction, -t).length() < q.r * weit + 0.05 * s) { bd = t; b = q; } } if (b) this._platz(b, true); return !!b; }
+  /** eine Blase zerplatzt; hat jemand sie erwischt, klingt der nächste Ton und es fliegt etwas heraus */
+  _platz(q, wer) {
+    q.an = false; const sp = this.sp, p = q.p, r = q.r, d = sp.dino; sp.ton.spiel('plopp', { laut: wer ? 0.45 : 0.15, rate: zufall(1.1, 1.6), seite: sp.seite(p) }); sp.funken.stoss(8, p.x, p.y, p.z, { bild: 'tropfen', farbe: ['#c8f0ff', '#ffffff', '#ffc8ee'], gr: 0.32 * r, leben: 0.5, streu: 4.5 * r, g: 9 * r, zieh: 1.5 }, 0.5 * r); if (!wer) return;
+    const a = probe('marimba', LIED[this.weg % LIED.length]); sp.ton.spiel(a.auftrag, { laut: 0.5, rate: a.rate, streu: 0, hall: 0.25 }); sp.funken.stoss(6, p.x, p.y, p.z, { bild: DRIN[this.weg % DRIN.length], farbe: ['#ff7fa0', '#ffd23f', '#7fd8ff', '#a883ff', '#8fe07a'], gr: 0.85 * r, leben: 1.4, v: [0, 2.2 * r, 0], streu: 3.4 * r, g: 1.2 * r, zieh: 1.1, dreh: 2 }); this.weg++; if (this.weg % 5 === 0) { d.tu('kichern'); sp.ton.dino('lach', d.groesse, { laut: 0.45 }); if (sp.kind.akt === null) sp.kind.huepf(1); }
+  }
+  zeigBlase() { const sp = this.sp; sp.ui.hand((t) => { const q = this.zb?.an ? this.zb : (this.zb = this.blasen.l.find((x) => x.an && x.t < 3)); if (!q) return null; const p = sp.aufBild(q.p, (this.hp ??= {})); p.druck = klemme(Math.sin(t * 5) * 1.5); return p; }, 4); }
+  // ---- Badeente ----
+  _entenOrt(o) { const d = this.sp.dino, s = d.bau.s; o.set(d.pos.x + 1.42 * s, 0, d.pos.z + 1.15 * s); o.y = hoehe(o.x, o.z) + 0.1 * Math.min(1, s); return o; }
+  /** auf den Kopf des Dinos hüpfen oder wieder herunter */
+  springt(rauf) { const e = this.en, s = this.sp.dino.bau.s; if (!e.ziel || e.kopf === rauf) return; e.von.copy(e.p); e.u = 0; e.hoch = 0.9 * s; e.kopf = rauf; e.q = 1; this.sp.ton.spiel('ente', { laut: 0.5 }); }
+  _ente(dt) {
+    const e = this.en, o = this.ente, sp = this.sp, d = sp.dino, s = d.bau.s; e.da = naehern(e.da, e.ziel, 9, dt); o.visible = e.da > 0.02; if (!o.visible) return; e.q = naehern(e.q, 0, 5, dt); const alt = e.u; e.u = Math.min(1, e.u + dt / 0.75);
+    if (e.kopf) d.kopfHalter.localToWorld(v.set(0, 0.47, 0.06)); else this._entenOrt(v); if (e.u < 1) { e.p.lerpVectors(e.von, v, e.u); e.p.y += e.hoch * 4 * e.u * (1 - e.u); } else e.p.copy(v); if (alt < 1 && e.u >= 1) { e.q = 1; if (e.kopf) { d.yFeder.v = -1; d.tu('kichern'); } sp.ton.spiel('plopp', { laut: 0.3 }); }
+    if ((e.hz = Math.max(0, (e.hz ?? 0) - dt)) > 0) e.p.y += 0.5 * s * Math.sin((e.hz / 0.42) * Math.PI); const k = this.entenMass() * e.da, w0 = 0.32 * e.q * Math.cos(sp.t * 26); o.position.copy(e.p); o.scale.set(k * (1 + w0), k * (1 - w0), k * (1 + w0)); o.rotation.set(0, Math.atan2(sp.kamera.c.position.x - e.p.x, sp.kamera.c.position.z - e.p.z) - 0.45 + 0.12 * Math.sin(sp.t * 1.7), 0.07 * Math.sin(sp.t * 2.3));
+  }
+  entenMass() { const d = this.sp.dino; return (0.52 - 0.04 * klemme(d.groesse / 2)) * d.bau.s; }
+  _enteTipp(ray) {
+    const e = this.en, sp = this.sp, d = sp.dino, r = this.entenMass(); if (e.da < 0.5) return false; v.copy(e.p); v.y += 0.5 * r; w.subVectors(v, ray.origin); const t = w.dot(ray.direction); if (t < 0 || w.addScaledVector(ray.direction, -t).length() > 0.8 * r) return false;
+    e.q = 1; if (!(e.hz > 0)) e.hz = 0.42; e.n++; sp.ton.spiel('ente', { laut: 0.6, rate: zufall(0.92, 1.12), seite: sp.seite(e.p) }); sp.funken.stoss(6, v.x, v.y, v.z, { bild: e.n % 3 ? 'tropfen' : 'herz', farbe: e.n % 3 ? ['#c8f0ff', '#ffffff'] : ['#ff7fa0', '#ffb3c6'], gr: 0.2 * r, leben: 0.8, v: [0, 1.4 * r, 0], streu: 1.8 * r, g: 4 * r }); if (e.n === 1 && sp.redetNoch < 0.3) sp.sag('ente'); if (this.phase !== 'matsch') { d.schau(e.p, 1); if (e.n % 2) d.tu('kichern', { staerke: 0.7 }); sp.ton.dino(e.n % 2 ? 'lach' : 'piep2', d.groesse, { laut: 0.4, verz: 0.25 }); } return true;
+  }
+  hinweis() { if (this.phase === 'blasen') { this.zeigBlase(); return true; } if (this.phase === 'schaum') { this.sp.sag('schaum'); this.zeigReiben(); return true; } if (this.phase === 'dusche') { this.sp.sag('dusche'); this.zeigWolke(); return true; } return false; }
+  ende() { const sp = this.sp, d = sp.dino; this.schwamm.visible = this.wolke.visible = this.ente.visible = false; this.en.ziel = this.en.da = 0; this.blasen.weg(); this.soll.fill(0); this.schaum.ist.fill(0); this.schaum.netz.visible = false; d.zappeln = 0; sp.matsch.userData.u.uW.value = 0; sp.ton.schleife('regen', 0); d.pflege.fill(0); d.pflegeZeigen(); }
 }

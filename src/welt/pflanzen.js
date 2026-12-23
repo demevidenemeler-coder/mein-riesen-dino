@@ -12,8 +12,8 @@ const nur = (g) => { const o = g.index ? g.toNonIndexed() : g; for (const k of O
 const fuegen = (l) => mergeVertices(mergeGeometries(l.map(nur)));
 
 /** Wiege- und Ausweichbewegung für Bäume und Büsche */
-function windig(mat, staerke, allein = false) { // allein: weicht dem Dino nicht aus (Verstecke)
-  mat.customProgramCacheKey = () => 'wind' + staerke + allein;
+function windig(mat, staerke) {
+  mat.customProgramCacheKey = () => 'wind' + staerke;
   mat.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, { uZeit: wind.uZeit, uDino: wind.uDino, uKam: wind.uKam, uBiss: wind.uBiss, uSchnee: schnee.uSchnee, uR: { value: rauschen() } });
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nuniform float uZeit; uniform vec4 uDino,uKam; uniform vec3 uBiss[3]; varying vec3 vP; varying float vSn;').replace('#include <project_vertex>', `
@@ -22,7 +22,7 @@ function windig(mat, staerke, allein = false) { // allein: weicht dem Dino nicht
       welt.xz += b*hy*hy*0.012*vec2(sin(uZeit*0.9+ph), cos(uZeit*0.73+ph*1.3));
       welt.xyz += b*0.02*hy*vec3(sin(uZeit*2.3+welt.x*1.7+ph), sin(uZeit*2.0+welt.z*1.9)*0.6, cos(uZeit*2.1+welt.y*1.6));
       if(position.y>2.75 || (position.y>2.2 && length(position.xz)>0.4)) for(int i=0;i<3;i++) if(uBiss[i].z!=0.0 && distance(fu.xz,uBiss[i].xy)<0.3) welt.xyz = mix(welt.xyz, fu+vec3(0.0,2.5*length(instanceMatrix[1].xyz),0.0), uBiss[i].z);
-      vec2 weg = fu.xz-uDino.xz; float ab = length(weg); float dr = ${allein ? '0.0' : 'smoothstep(uDino.w*1.25, uDino.w*0.35, ab)'}; welt.xz += normalize(weg+0.001)*dr*hy*0.85; welt.y -= dr*hy*0.38;
+      vec2 weg = fu.xz-uDino.xz; float ab = length(weg); float dr = smoothstep(uDino.w*1.25, uDino.w*0.35, ab); welt.xz += normalize(weg+0.001)*dr*hy*0.85; welt.y -= dr*hy*0.38;
       if(uKam.w>0.0){ vec2 s1=uKam.xy-uDino.xz, s2=fu.xz-uDino.xz; float sl=max(length(s1),0.01), st=dot(s2,s1)/sl; float sd=length(s2-s1/sl*clamp(st,0.0,sl+3.0)); float zu=smoothstep(uKam.w*1.5,uKam.w,sd)*smoothstep(1.5,5.0,st); welt.xyz=mix(welt.xyz,vec3(fu.x,fu.y-0.3,fu.z),zu*0.93); }
       vec4 mvPosition = viewMatrix * modelMatrix * welt; gl_Position = projectionMatrix * mvPosition;`);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D uR; uniform float uSchnee; varying vec3 vP; varying float vSn;').replace('#include <color_fragment>', '#include <color_fragment>\nvec3 rv = texture2D(uR, vP.xy*0.33+vP.z*0.21).rgb; vec3 rw = texture2D(uR, vP.zy*0.9+vP.x*0.4).rgb; diffuseColor.rgb *= 0.74+0.34*rv.r+0.26*rw.g; if(uSchnee>0.001){ float sd = smoothstep(0.22,0.50, vSn+(rw.g-0.5)*0.8+(rv.r-0.5)*0.4-(1.0-uSchnee)*1.8); diffuseColor.rgb = mix(diffuseColor.rgb*mix(vec3(1.0),vec3(0.86,0.92,1.02),uSchnee), ' + SCHNEEWEISS + `, sd*${staerke > 1.2 ? '0.78' : '0.96'}); }`);
@@ -92,8 +92,6 @@ export function pflanzenBauen() {
   return { gruppe: gr, klein, baeume: alle };
 }
 
-/** einzelne Pflanzen fürs Versteckspiel, Ort und Größe über setMatrixAt(0, …) */
-export function versteckPflanzen() { const mat = windig(new THREE.MeshLambertMaterial({ vertexColors: true }), 1, true), fest = verschneit(new THREE.MeshLambertMaterial({ vertexColors: true })), m = (g, k) => { const i = new THREE.InstancedMesh(g, k, 1); i.frustumCulled = false; i.castShadow = i.receiveShadow = true; return i; }; return { busch: m(busch(4), mat), baum: m(laubbaum(3, ['#2f8653', '#5db956', '#b5e067']), mat), stein: m(stein(3), fest) }; }
 
 // ---- Gras und Blumen: wandern unsichtbar mit dem Blick mit, Höhe und Dichte kommen aus Texturen ----
 function halm(anzahl) { const pos = [], nor = [], h = [], idx = []; const z = saatZufall(3); for (let b = 0; b < anzahl; b++) { const a = z() * 6.28, br = 0.017 + z() * 0.013, ho = 0.18 + z() * 0.2, bi = 0.05 + z() * 0.13, ox = (z() - 0.5) * 0.26, oz = (z() - 0.5) * 0.26, c = Math.cos(a), s = Math.sin(a), v = pos.length / 3; for (const [q, w] of [[0, 1], [0.55, 0.72], [1, 0]]) for (const e of w ? [-1, 1] : [0]) { const x = e * br * w, zz = bi * q * q; pos.push(ox + x * c + zz * s, ho * q, oz - x * s + zz * c); nor.push(0, 1, 0); h.push(q); } idx.push(v, v + 1, v + 2, v + 1, v + 3, v + 2, v + 2, v + 3, v + 4); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('aH', new THREE.Float32BufferAttribute(h, 1)); g.setIndex(idx); return g; }

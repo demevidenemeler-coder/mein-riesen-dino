@@ -9,19 +9,19 @@ Es gibt nichts zu lesen, nichts zu verlieren, keine Uhr, keine Werbung und keine
 ## Was es zu entdecken gibt
 
 - **Ei:** streicheln, bis es wackelt und aufspringt. Danach Farbe und Muster aussuchen.
-- **Zuhause:** Melonen und Chilis werfen, kitzeln, Ball spielen, Hüte aus der Truhe aufsetzen, Verstecken spielen.
+- **Zuhause:** Melonen, Chilis und Eis werfen (vom Eis friert er und niest Schneeflocken), kitzeln, Ball spielen und Hüte aus der Truhe aufsetzen. Bei jedem dritten Schubs macht der Dino mit dem Ball ein Kunststück. Jeder Hut kann etwas: Der Zauberhut macht ihn bunt, beim Partyhut fliegt Konfetti. Dreimal auf den Kopf tippen, und der Hut macht es noch einmal.
 - **Wetter:** Kommt eine Wolke, darf man sie antippen. Nach dem Regen steht ein Regenbogen am Himmel, auf dem man Musik machen kann.
 - **Schneetag:** Trägt die Wolke eine Bommelmütze, bringt sie Schnee. Dann Schneebälle mit dem Finger groß rollen: Aus drei Kugeln wird ein Schnee-Dino. Viermal antippen, und er bekommt Füße, Gesicht, Möhrenzacken und Schal und tanzt. Tippt man auf Wiese oder Himmel, wirft das Kind Schneebälle, und der Dino wirft manchmal zurück. Geschmolzen ist alles nach der nächsten Regenwolke, nach einer Nacht oder nach dem Neustart.
 - **Buddeln:** den kleinen Sandhaufen antippen und den Sand mit dem Finger wegschieben. Darin stecken acht Schätze, die danach im Regal stehen und beim Antippen etwas machen. Manchmal kommt ein Maulwurf oder eine Wasserquelle zum Vorschein. Ist alles gefunden, schiebt der Dino den Haufen wieder zusammen.
 - **Zaubersuppe:** den lila Topf antippen, drei Zutaten hineinwerfen und mit dem Finger umrühren. Der Dino schlürft die Suppe, und dann passiert etwas: Mit der Wolke schwebt er, mit dem Lolli wird er regenbogenbunt, mit dem Keks winzig und riesig, mit dem Stern leuchtet er in der Nacht, mit der Chili niest er Funken und mit dem Tropfen kommen Seifenblasen. Alles lässt sich mischen, drei gleiche Zutaten wirken besonders stark. Danach ist er wieder wie vorher.
 - **Malen:** die Staffelei antippen, eine Farbe nehmen und mit dem Finger irgendetwas kritzeln. Tippt man den Dino an, pustet er das Bild auf wie einen Luftballon: Nach drei Pustern hat es Augen und Füße, hüpft vom Blatt und singt sein eigenes Lied. Dann spielen beide zusammen, als Ball, als Hut oder beim Tanzen. Die zwei neuesten Bilder wohnen auf der Wiese, dreimal antippen startet ein Spiel. Die letzten sechs Bilder bleiben gespeichert.
-- **Baden:** Matsch, Schaum, Dusche und Schütteln.
-- **Schlafen:** zudecken. Am nächsten Morgen ist der Dino gewachsen.
+- **Baden:** Matsch, Schaum, Dusche und Schütteln. Danach fliegen Seifenblasen zum Platzen, jede macht einen Ton. Die gelbe Badeente quietscht beim Antippen.
+- **Schlafen:** zudecken. Dann funkeln Sterne am Himmel: Sind alle angetippt, wird daraus ein Bild, das sich bewegt (Herz, Haus, Fisch, Boot, Krone und der eigene Dino). Tippt niemand, wird es bald Morgen. Am nächsten Morgen ist der Dino gewachsen.
 - **Tauchen:** das Ei mit Taucherbrille antippen. Dino und Kind schwimmen dem Finger nach durch ein buntes Riff. Auf Quallen hüpft der Dino wie auf einem Trampolin, die Riesenmuscheln haben Perlen (sind alle drei offen, singen sie ein Lied), im Topf wohnt ein Krake, der Kugelfisch pustet sich auf und der Fischschwarm schwimmt Bilder. Zum Schluss kommt der Wal und trägt alle nach Hause. Das Ei mit dem Nest führt jederzeit zurück.
 - **Zum Mond:** das Ei mit der Rakete antippen und den dicken roten Knopf drücken (beim ersten Mal pupst sie nur). Im All fliegt die Rakete dem Finger nach und sammelt Sterne, die Planeten kitzelt man, ein Ufo tanzt mit. Auf dem Mond hüpft der Dino ganz hoch und langsam, die bunten Steine machen Musik, und der gelbe Fels schmeckt nach Käse. Aus den Kratern gucken fünf Mondkinder. Sind alle da, singen sie „Funkel, funkel, kleiner Stern“. Ein Tipp auf die Rakete oder auf das Ei mit dem Nest führt nach Hause.
 - **Ausritt (ab dem dritten Tag):** antippen, wohin der Riese stapfen soll. Der Schmetterling zeigt den Weg zum steckengebliebenen Zug und zu den Affen. Baumkronen kann man anfressen. Im See trinkt er sich das Maul voll und spritzt dorthin, wo der Finger hinzeigt.
 - **Zweites Ei:** Waren Zug oder Affen dran, führt der Schmetterling beim Ausritt zu einer Lichtung mit einem Ei. Dreimal antippen, dann trägt der Riese es auf dem Rücken nach Hause. Dort wird es gestreichelt, bis der Kleine schlüpft, und er bekommt eine eigene Farbe und ein eigenes Muster.
-- **Geschwisterchen:** Es lebt mit auf der Wiese und macht dem Großen vieles nach. Antippen: Es hüpft, rutscht den Rücken des Riesen hinunter in den Matsch, dreht sich im Kreis oder kugelt. Kitzelt man den Riesen, bis er umfällt, hüpft es auf seinem Bauch. Man kann es füttern, einseifen und beim Verstecken suchen. Es schläft neben dem Großen, wächst zwei Nächte lang ein Stück und reitet hinten mit.
+- **Geschwisterchen:** Es lebt mit auf der Wiese und macht dem Großen vieles nach. Antippen: Es hüpft, rutscht den Rücken des Riesen hinunter in den Matsch, dreht sich im Kreis oder kugelt. Kitzelt man den Riesen, bis er umfällt, hüpft es auf seinem Bauch. Man kann es füttern und einseifen. Es schläft neben dem Großen, wächst zwei Nächte lang ein Stück und reitet hinten mit.
 
 ## Am Rechner spielen
 
@@ -56,7 +56,7 @@ Damit das Kind nicht aus dem Spiel wischt, hilft die App-Fixierung des Tablets (
 
 ## Die Stimme des Kindes
 
-Alle 296 Sätze sind eingesprochen, von der freien deutschen Frauenstimme „Kerstin“ (Computerstimme Piper), etwas höher gestellt. Die Aufnahmen stecken mit in der Spieldatei und brauchen kein Internet. Das Spiel ist auch ohne Sprache zu verstehen, weil eine Hand und Bilder zeigen, was zu tun ist.
+Alle 304 Sätze sind eingesprochen, von der freien deutschen Frauenstimme „Kerstin“ (Computerstimme Piper), etwas höher gestellt. Die Aufnahmen stecken mit in der Spieldatei und brauchen kein Internet. Das Spiel ist auch ohne Sprache zu verstehen, weil eine Hand und Bilder zeigen, was zu tun ist.
 
 Die Sätze stehen in `stimme/zeilen.json`, jeder mit einem Namen. Zu jedem Namen gehört eine Aufnahme, zum Beispiel `stimme/ei_schau.mp3`.
 
@@ -94,7 +94,7 @@ npm install
 
 Wo was steht:
 
-- `src/spiel/`: Ablauf und Spielszenen (Ei, Farbwahl, Zuhause, Ball, Hüte, Verstecken, Wetter, Schneetag, Buddeln, Zaubersuppe, Bad, Schlaf, Ausritt, Zug, Springbrunnen, zweites Ei, Geschwisterchen)
+- `src/spiel/`: Ablauf und Spielszenen (Ei, Farbwahl, Zuhause, Ball, Hüte, Wetter, Schneetag, Buddeln, Zaubersuppe, Bad, Schlaf, Ausritt, Zug, Springbrunnen, zweites Ei, Geschwisterchen, Sternbilder, Tauchen, Mondflug)
 - `src/dino/`: Dino mit Skelett, Haut, Augen und Bewegungen
 - `src/welt/`: Landschaft, Pflanzen, Himmel, Wasser, Gegenstände
 - `src/ton/`: Klänge und Musik

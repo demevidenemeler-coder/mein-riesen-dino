@@ -8,7 +8,7 @@ import { Falter, nest, matsch } from '../welt/dinge.js';
 import { klemme, naehern, winkel, zufall, mische, weich } from '../mathe.js';
 import { Ablauf } from './ablauf.js';
 import { sichern, neuAnfangen } from './stand.js';
-import { Ei } from './ei.js'; import { Farbwahl } from './farbwahl.js'; import { Heim } from './heim.js'; import { Bad } from './bad.js'; import { Schlaf } from './schlaf.js'; import { Ritt } from './ritt.js'; import { Versteck } from './versteck.js'; import { Verkleiden } from './verkleiden.js'; import { Wetter } from './wetter.js'; import { Zug } from './zug.js'; import { Zwerg } from './zwerg.js'; import { Schnee } from './schnee.js'; import { Buddeln, BuddelPlatz } from './buddeln.js'; import { Suppe, KochPlatz } from './suppe.js'; import { Malen, MalPlatz } from './malen.js'; import { KrakelSchar } from './krakel.js'; import { Tauchen } from './tauchen.js'; import { Rakete } from './rakete.js'; import { verschneien } from '../welt/schnee.js';
+import { Ei } from './ei.js'; import { Farbwahl } from './farbwahl.js'; import { Heim } from './heim.js'; import { Bad } from './bad.js'; import { Schlaf } from './schlaf.js'; import { Ritt } from './ritt.js'; import { Verkleiden } from './verkleiden.js'; import { Wetter } from './wetter.js'; import { Zug } from './zug.js'; import { Zwerg } from './zwerg.js'; import { Schnee } from './schnee.js'; import { Buddeln, BuddelPlatz } from './buddeln.js'; import { Suppe, KochPlatz } from './suppe.js'; import { Malen, MalPlatz } from './malen.js'; import { KrakelSchar } from './krakel.js'; import { Tauchen } from './tauchen.js'; import { Rakete } from './rakete.js'; import { verschneien } from '../welt/schnee.js';
 
 const TEMPO = [2.0, 1.4, 1.35]; // Körperlängen je Sekunde
 const v = new THREE.Vector3(), v2 = new THREE.Vector3();
@@ -22,7 +22,7 @@ export class Spiel {
     this.nest = verschneien(nest(), 0.9); this.szene.add(this.nest); this.matsch = matsch(); this.szene.add(this.matsch);
     this.hut = new Verkleiden(this); this.buddel = new BuddelPlatz(this); this.koch = new KochPlatz(this); this.mal = new MalPlatz(this); this.krakel = new KrakelSchar(this); this.wetter = new Wetter(this); this.zug = new Zug(this); this.abl = new Ablauf(); this.t = 0; this.ruhe = 0; this.hinweisNr = 0; this.dt = 0; this.pausiert = false; this.vogelT = 3; this.strahl = new THREE.Raycaster(); this.blickT = 0;
     this.finger = { da: false, x: 0, y: 0, weg: 0, t: 0, dx: 0, dy: 0, vx: 0, vy: 0, taste: null, ray: this.strahl.ray, ndc: new THREE.Vector2(), punkt: new THREE.Vector3() };
-    this.stufen = { ei: new Ei(this), farbe: new Farbwahl(this), heim: new Heim(this), bad: new Bad(this), schlaf: new Schlaf(this), ritt: new Ritt(this), versteck: new Versteck(this), buddeln: new Buddeln(this), suppe: new Suppe(this), malen: new Malen(this), tauchen: new Tauchen(this), rakete: new Rakete(this) }; this.stufe = null; verschneien(this.hut.kiste.objekt, 0.5); this.schnee = new Schnee(this);
+    this.stufen = { ei: new Ei(this), farbe: new Farbwahl(this), heim: new Heim(this), bad: new Bad(this), schlaf: new Schlaf(this), ritt: new Ritt(this), buddeln: new Buddeln(this), suppe: new Suppe(this), malen: new Malen(this), tauchen: new Tauchen(this), rakete: new Rakete(this) }; this.stufe = null; verschneien(this.hut.kiste.objekt, 0.5); this.schnee = new Schnee(this);
     ui.verbinde(this);
   }
   /** ein Zeiger gilt: der zuletzt aufgesetzte (ein aufliegender Handballen stört so nicht) */

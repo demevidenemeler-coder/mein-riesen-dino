@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { zufall } from '../mathe.js';
 // Ein Teilchen-System für alles: Herzen, Sterne, Staub, Tropfen, Funken, Blasen, Krümel
-const N = 420, BILD = ['herz', 'stern', 'staub', 'tropfen', 'funke', 'blase', 'kruemel', 'note', 'blatt'];
+const N = 420, BILD = ['herz', 'stern', 'staub', 'tropfen', 'funke', 'blase', 'kruemel', 'note', 'blatt', 'flocke'];
 function atlas() {
   const c = document.createElement('canvas'); c.width = 128 * 4; c.height = 128 * 4; const x = c.getContext('2d');
   BILD.forEach((n, i) => { x.save(); x.translate((i % 4) * 128 + 64, (i >> 2) * 128 + 64); x.fillStyle = '#fff'; x.strokeStyle = '#fff'; x.lineJoin = x.lineCap = 'round'; const rad = (r, st) => { const g = x.createRadialGradient(0, 0, 0, 0, 0, r); st.forEach(([p, a]) => g.addColorStop(p, `rgba(255,255,255,${a})`)); x.fillStyle = g; x.beginPath(); x.arc(0, 0, r, 0, 7); x.fill(); };
@@ -14,6 +14,7 @@ function atlas() {
     if (n === 'kruemel') { x.beginPath(); for (let k = 0; k < 8; k++) { const a = (k / 8) * 6.283, r = 30 + (k % 3) * 9; x.lineTo(Math.cos(a) * r, Math.sin(a) * r); } x.fill(); }
     if (n === 'note') { x.beginPath(); x.ellipse(-12, 30, 19, 14, -0.4, 0, 7); x.fill(); x.lineWidth = 9; x.beginPath(); x.moveTo(5, 28); x.lineTo(5, -40); x.quadraticCurveTo(30, -30, 26, -4); x.stroke(); }
     if (n === 'blatt') { x.rotate(0.6); x.beginPath(); x.moveTo(0, -50); x.quadraticCurveTo(38, 0, 0, 50); x.quadraticCurveTo(-38, 0, 0, -50); x.fill(); }
+    if (n === 'flocke') { x.lineWidth = 9; for (let k = 0; k < 6; k++) { x.rotate(Math.PI / 3); x.beginPath(); x.moveTo(0, 0); x.lineTo(0, -48); x.moveTo(-14, -42); x.lineTo(0, -27); x.lineTo(14, -42); x.stroke(); } }
     x.restore(); });
   const t = new THREE.CanvasTexture(c); t.flipY = false; return t;
 }
