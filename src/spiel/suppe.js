@@ -7,7 +7,7 @@ const v = new THREE.Vector3(), w = new THREE.Vector3(), n = new THREE.Vector3(),
 const PLATZ = [[-1.72, 0.72], [-1.12, 1.24], [-0.38, 1.46], [0.38, 1.46], [1.12, 1.24], [1.72, 0.72]], MISCH = 11; // Weg des Löffels, bis die Suppe fertig ist
 /** Der Zaubertopf auf der Wiese: antippen, dann wird gekocht */
 export class KochPlatz {
-  constructor(sp) { this.sp = sp; this.an = false; this.da = 0; this.gr = 1; this.wackel = 0; const o = (this.o = new THREE.Group()), s = suppe(), l = loeffel(); this.s = s; s.scale.set(SUPPE.r, 1, SUPPE.r); s.position.y = SUPPE.voll; s.userData.u.uZ.value = 0.75; s.userData.u.uW.value = 0.15; l.position.set(0.3, 0.62, 0.1); l.rotation.set(0.1, 0, -0.5); l.scale.setScalar(0.9); o.add(topf(), s, l); o.visible = false; sp.szene.add(o); this.f = new THREE.Color('#d8fff0'); this.dampfT = 0; }
+  constructor(sp) { this.sp = sp; this.stufe = 'suppe'; this.los = 'suppe_los'; this.an = false; this.da = 0; this.gr = 1; this.wackel = 0; const o = (this.o = new THREE.Group()), s = suppe(), l = loeffel(); this.s = s; s.scale.set(SUPPE.r, 1, SUPPE.r); s.position.y = SUPPE.voll; s.userData.u.uZ.value = 0.75; s.userData.u.uW.value = 0.15; l.position.set(0.3, 0.62, 0.1); l.rotation.set(0.1, 0, -0.5); l.scale.setScalar(0.9); o.add(topf(), s, l); o.visible = false; sp.szene.add(o); this.f = new THREE.Color('#d8fff0'); this.dampfT = 0; }
   start() { const g = Math.round(this.sp.dino.groesse), [x, z, gr] = [[1.62, 0.32, 0.3], [3.35, 1.5, 0.56], [8.7, 4.2, 1.45]][g]; this.gr = gr; this.o.position.set(x, hoehe(x, z), z); this.o.rotation.y = -0.3; this.an = true; }
   weg() { this.an = false; this.da = 0; this.o.visible = false; }
   zeigen(dt) {
@@ -26,7 +26,7 @@ export class Suppe {
     this.z = ZUTATEN.map((art, i) => { const [x, z] = PLATZ[i], b = scheibe(), o = zutat(art); b.position.set(x, 0, z); b.rotation.y = i * 1.7; g.add(b, o); return { art, i, x, z, b, o, da: 1, w: 0 }; }); this.drin = [];
   }
   start() {
-    this._bau(); const sp = this.sp, d = sp.dino, s = d.bau.s, g = Math.round(d.groesse), e = (this.e = [0.66, 1.0, 1.55][g]), y = hoehe(0, 0), self = this; this.g = g; this.y = y; this.gruppe.visible = true; this.gruppe.position.set(0, y, 0); this.gruppe.scale.setScalar(e); sp.nest.visible = sp.matsch.visible = false; sp.stufen.heim.ball.weg(); sp.hut.weg(); sp.buddel.weg(); sp.koch.weg();
+    this._bau(); const sp = this.sp, d = sp.dino, s = d.bau.s, g = Math.round(d.groesse), e = (this.e = [0.66, 1.0, 1.55][g]), y = hoehe(0, 0), self = this; this.g = g; this.y = y; this.gruppe.visible = true; this.gruppe.position.set(0, y, 0); this.gruppe.scale.setScalar(e); sp.nest.visible = sp.matsch.visible = false; sp.stufen.heim.ball.weg(); sp.hut.weg(); sp.buddel.weg(); sp.koch.weg(); sp.mal.weg();
     sp.loecher([0, 0, 1.15 * e], [0, 1.15 * e, 1.75 * e], [-2.4 * e, -0.3 * e, 1.1 * e]); this.nahKamera(); sp.kamera.sofort(); sp.w.radius = 4.6 * e + 1.2 * s;
     // Der Dino steht links am Topf, die Schnauze über der Suppe
     d.laeuft.length = 0; d.wach = 1; d.zappeln = 0; d.mundHalt = 0; d.buddelt = 0; d.schau(null, 0); this.gier = [1.0, 0.95, 0.9][g]; d.setzePosition(-2 * e, 0, this.gier); this.tief(60); for (let i = 0; i < 120; i++) d.update(1 / 60); d.setzePosition(d.pos.x - [0.42, 0.4, 0.8][g] * e - d.kopfWelt.x, d.pos.z - [0.22, 0.2, 0.16][g] * e - d.kopfWelt.z, this.gier); this.stand = d.pos.clone(); this.schaut(30); for (let i = 0; i < 60; i++) d.update(1 / 60); d.wedeln = 0.7;

@@ -180,6 +180,15 @@ export class Zwerg {
     })());
   }
 
+  // ---- Malen: guckt hinter der Staffelei hervor und staunt ----
+  _malen() {
+    const sp = this.sp, d = this.d, M = sp.stufen.malen, e = M.e, self = this; d.haltung('steht', 50); d.setzePosition(2.1 * e, -1.75 * e, -0.45); d.wedeln = 0.8; this.lauf = this.abl.starte((function* () {
+      while (true) {
+        d.schau(sp.krakel.spiel ? sp.krakel.spiel.kr.p : waehle([M.blickP, M.blickP, sp.kamera.c.position, sp.gross.kopfWelt]), 0.9); yield zufall(1.2, 2.6); const r = Math.random(); if (r < 0.3) { d.tu(waehle(['kichern', 'freuen', 'staunen'])); self.laut(waehle(['piep', 'lach', 'frage']), { laut: 0.25 }); yield 1.2; } else if (r < 0.45) { d.yFeder.v = 2.4; yield 0.5; }
+      }
+    })());
+  }
+
   // ---- Verstecken spielen: der Kleine hat ein eigenes Versteck ----
   _versteck() { this.verstecke(); }
   verstecke() {

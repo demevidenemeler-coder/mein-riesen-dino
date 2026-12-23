@@ -7,7 +7,7 @@ const v = new THREE.Vector3(), w = new THREE.Vector3(), n = new THREE.Vector3(),
 const SAND = ['#f3dca4', '#e6c98a', '#fbeec6'], ORTE = [[-0.42, 0.2], [0.2, -0.32], [0.95, 0.12], [0.35, 0.42]], RG = 2.0; // wo etwas liegen kann; Regal steht hinter dem Haufen
 /** Der kleine Sandhaufen auf der Wiese: antippen, dann geht es zum Buddeln */
 export class BuddelPlatz {
-  constructor(sp) { this.sp = sp; this.an = false; this.da = 0; this.gr = 1; this.wackel = 0; this.o = haufenKlein(sandMaterial()); this.o.visible = false; sp.szene.add(this.o); }
+  constructor(sp) { this.sp = sp; this.stufe = 'buddeln'; this.los = 'buddeln_los'; this.an = false; this.da = 0; this.gr = 1; this.wackel = 0; this.o = haufenKlein(sandMaterial()); this.o.visible = false; sp.szene.add(this.o); }
   start() { const s = this.sp.dino.bau.s, g = this.sp.dino.groesse, x = [1.95, 3.0, 5.6][Math.round(g)], z = [-2.1, -2.5, -4.6][Math.round(g)]; this.gr = 0.42 * s + 0.36; this.o.position.set(x, hoehe(x, z), z); this.o.rotation.y = -0.15; this.an = true; }
   weg() { this.an = false; this.da = 0; this.o.visible = false; }
   zeigen(dt) { this.da = naehern(this.da, this.an ? 1 : 0, 7, dt); this.o.visible = this.da > 0.02; if (!this.o.visible) return; this.wackel = naehern(this.wackel, 0, 4, dt); const q = Math.sin(this.sp.t * 24) * this.wackel; this.o.scale.set(this.gr * (1 + q * 0.06), this.gr * this.da * (1 - q * 0.08), this.gr * (1 + q * 0.06)); }
@@ -24,7 +24,7 @@ export class Buddeln {
     const s = schaufel(), e = eimer(); s.scale.setScalar(1.1); s.position.set(1.62, 0.13, 0.66); s.rotation.set(-0.15, 0.3, -0.3); e.scale.setScalar(1.15); e.position.set(1.98, 0, 0.36); g.add(s, e);
   }
   start() {
-    this._bau(); const sp = this.sp, d = sp.dino, s = d.bau.s, g = Math.round(d.groesse), e = (this.e = [0.66, 1.0, 1.5][g]), y = hoehe(0, 0), self = this; this.g = g; this.y = y; this.gruppe.visible = true; this.gruppe.position.set(0, y, 0); this.gruppe.scale.setScalar(e); sp.nest.visible = sp.matsch.visible = false; sp.stufen.heim.ball.weg(); sp.hut.weg(); sp.buddel.weg(); sp.koch.weg();
+    this._bau(); const sp = this.sp, d = sp.dino, s = d.bau.s, g = Math.round(d.groesse), e = (this.e = [0.66, 1.0, 1.5][g]), y = hoehe(0, 0), self = this; this.g = g; this.y = y; this.gruppe.visible = true; this.gruppe.position.set(0, y, 0); this.gruppe.scale.setScalar(e); sp.nest.visible = sp.matsch.visible = false; sp.stufen.heim.ball.weg(); sp.hut.weg(); sp.buddel.weg(); sp.koch.weg(); sp.mal.weg();
     sp.loecher([0, 0, 2.15 * e], [1.0 * e, -RG * e, 1.7 * e], [-2.4 * e, -0.5 * e, 1.2 * e]); sp.kamera.soll({ x: 0.12 * e, y: y + 0.52 * e, z: -0.25 * e, ab: 7.4 * e, hoch: 0.36, gier: 0.02 }); sp.kamera.sofort(); sp.w.radius = 4.6 * e + 0.9 * s;
     // Der Dino steht links am Haufen, die Schnauze über dem Sand
     d.laeuft.length = 0; d.kopfZielY = null; d.wach = 1; d.zappeln = 0; d.mundHalt = 0; d.schau(null, 0); this.gier = [1.05, 1.0, 0.95][g]; d.setzePosition(-2 * e, 0, this.gier); this.stand = false; this.schnueffel(60); for (let i = 0; i < 90; i++) d.update(1 / 60); const zx = [-1.58, -1.7, -1.72][g] * e, zz = [0.1, 0.05, -0.12][g] * e; d.setzePosition(d.pos.x + zx - d.kopfWelt.x, d.pos.z + zz - d.kopfWelt.z, this.gier); d.update(1 / 60); d.wedeln = 0.7; d.buddelt = 0;

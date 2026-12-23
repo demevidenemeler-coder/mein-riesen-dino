@@ -14,6 +14,7 @@ Es gibt nichts zu lesen, nichts zu verlieren, keine Uhr, keine Werbung und keine
 - **Schneetag:** Trägt die Wolke eine Bommelmütze, bringt sie Schnee. Dann Schneebälle mit dem Finger groß rollen: Aus drei Kugeln wird ein Schnee-Dino. Viermal antippen, und er bekommt Füße, Gesicht, Möhrenzacken und Schal und tanzt. Tippt man auf Wiese oder Himmel, wirft das Kind Schneebälle, und der Dino wirft manchmal zurück. Geschmolzen ist alles nach der nächsten Regenwolke, nach einer Nacht oder nach dem Neustart.
 - **Buddeln:** den kleinen Sandhaufen antippen und den Sand mit dem Finger wegschieben. Darin stecken acht Schätze, die danach im Regal stehen und beim Antippen etwas machen. Manchmal kommt ein Maulwurf oder eine Wasserquelle zum Vorschein. Ist alles gefunden, schiebt der Dino den Haufen wieder zusammen.
 - **Zaubersuppe:** den lila Topf antippen, drei Zutaten hineinwerfen und mit dem Finger umrühren. Der Dino schlürft die Suppe, und dann passiert etwas: Mit der Wolke schwebt er, mit dem Lolli wird er regenbogenbunt, mit dem Keks winzig und riesig, mit dem Stern leuchtet er in der Nacht, mit der Chili niest er Funken und mit dem Tropfen kommen Seifenblasen. Alles lässt sich mischen, drei gleiche Zutaten wirken besonders stark. Danach ist er wieder wie vorher.
+- **Malen:** die Staffelei antippen, eine Farbe nehmen und mit dem Finger irgendetwas kritzeln. Tippt man den Dino an, pustet er das Bild auf wie einen Luftballon: Nach drei Pustern hat es Augen und Füße, hüpft vom Blatt und singt sein eigenes Lied. Dann spielen beide zusammen, als Ball, als Hut oder beim Tanzen. Die zwei neuesten Bilder wohnen auf der Wiese, dreimal antippen startet ein Spiel. Die letzten sechs Bilder bleiben gespeichert.
 - **Baden:** Matsch, Schaum, Dusche und Schütteln.
 - **Schlafen:** zudecken. Am nächsten Morgen ist der Dino gewachsen.
 - **Ausritt (ab dem dritten Tag):** antippen, wohin der Riese stapfen soll. Der Schmetterling zeigt den Weg zum steckengebliebenen Zug und zu den Affen. Baumkronen kann man anfressen. Im See trinkt er sich das Maul voll und spritzt dorthin, wo der Finger hinzeigt.
@@ -53,7 +54,7 @@ Damit das Kind nicht aus dem Spiel wischt, hilft die App-Fixierung des Tablets (
 
 ## Die Stimme des Kindes
 
-Alle 208 Sätze sind eingesprochen, von der freien deutschen Frauenstimme „Kerstin“ (Computerstimme Piper), etwas höher gestellt. Die Aufnahmen stecken mit in der Spieldatei und brauchen kein Internet. Das Spiel ist auch ohne Sprache zu verstehen, weil eine Hand und Bilder zeigen, was zu tun ist.
+Alle 234 Sätze sind eingesprochen, von der freien deutschen Frauenstimme „Kerstin“ (Computerstimme Piper), etwas höher gestellt. Die Aufnahmen stecken mit in der Spieldatei und brauchen kein Internet. Das Spiel ist auch ohne Sprache zu verstehen, weil eine Hand und Bilder zeigen, was zu tun ist.
 
 Die Sätze stehen in `stimme/zeilen.json`, jeder mit einem Namen. Zu jedem Namen gehört eine Aufnahme, zum Beispiel `stimme/ei_schau.mp3`.
 

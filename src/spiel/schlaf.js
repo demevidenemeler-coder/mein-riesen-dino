@@ -18,7 +18,7 @@ export class Schlaf {
       // Decke schwebt herbei
       self.phase = 'decke'; self.decke.netz.visible = true; self.fall = 0; self.auf = 0; sp.ton.spiel('decke', { laut: 0.4 }); yield 0.5; sp.sag('decke', { unterbrich: true }); self.zeig(); let t = 0; yield () => (t += sp.dt) > 12 || self.phase === 'zu'; self.phase = 'zu'; sp.ui.hand(null); sp.ton.spiel('decke', { laut: 0.7 }); d.atemT = 0.8; yield* sp.abl.gleite(1.5, (u) => (self.fall = u)); sp.hut.setze('schlaf'); sp.ton.spiel('plopp', { laut: 0.45 }); sp.sterne(6, d.kopfHalter.localToWorld(v.set(0, 0.6, 0.1)), 0.15 * s, { g: 0 }); sp.kind.haltung('streichelt'); yield 0.5; sp.ton.dino('summ', g, { laut: 0.4 });
       self.zeitZiel = 2; self.zeitT = 0.36; sp.ton.schleife('grillen', 0.16); sp.sag(g < 2 ? 'schlaf_1' : 'schlaf_2', { unterbrich: true }); yield 2.6; sp.kind.haltung('schlaeft', 3); self.phase = 'nacht'; self.nachtT = 0; sp.kamera.soll({ x: nx + 0.55 * s, y: hoehe(nx, nz) + mische(0.95, 1.35, klemme(g / 2)) * s, z: nz, ab: mische(9.4, 10.4, klemme(g / 2)) * s, hoch: mische(0.13, 0.06, klemme(g / 2)), gier: 0.36, tempo: 0.5 });
-      yield 5.5; sp.sag('schnarch'); yield () => self.nachtT > 11.5; yield* self.morgen();
+      yield 5.5; sp.sag(sp.krakel.bewohner().length && Math.random() < 0.5 ? 'krakel_schlaf' : 'schnarch'); yield () => self.nachtT > 11.5; yield* self.morgen();
     })());
   }
   zeig() { const sp = this.sp, d = sp.dino; sp.ui.hand((t) => { const q = (t % 2) / 2; v.copy(d.pos); v.y += d.bau.s * mische(1.75, 0.7, weich(0.3, 0.8, q)); const p = sp.aufBild(v, (this.hp ??= {})); p.druck = q > 0.25 && q < 0.85 ? 1 : 0; return p; }, 7); }
