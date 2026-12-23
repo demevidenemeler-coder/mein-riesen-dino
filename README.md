@@ -1,0 +1,102 @@
+# Mein Riesen-Dino
+
+Ein 3D-Spiel für Kinder ab etwa 4 Jahren: Ein Ei schlüpft, der kleine Dino wird gefüttert, gebadet, gekitzelt und schlafen gelegt. Nach jeder Nacht ist er größer, bis er über die Bäume schaut und man auf ihm reiten kann. Beim Ausritt findet er ein zweites Ei, und daraus schlüpft ein kleines Geschwisterchen.
+
+Es gibt nichts zu lesen, nichts zu verlieren, keine Uhr, keine Werbung und keine Links nach draußen.
+
+## Was es zu entdecken gibt
+
+- **Ei:** streicheln, bis es wackelt und aufspringt. Danach Farbe und Muster aussuchen.
+- **Zuhause:** Melonen und Chilis werfen, kitzeln, Ball spielen, Hüte aus der Truhe aufsetzen, Verstecken spielen.
+- **Wetter:** Kommt eine Wolke, darf man sie antippen. Nach dem Regen steht ein Regenbogen am Himmel, auf dem man Musik machen kann.
+- **Schneetag:** Trägt die Wolke eine Bommelmütze, bringt sie Schnee. Dann Schneebälle mit dem Finger groß rollen: Aus drei Kugeln wird ein Schnee-Dino. Viermal antippen, und er bekommt Füße, Gesicht, Möhrenzacken und Schal und tanzt. Tippt man auf Wiese oder Himmel, wirft das Kind Schneebälle, und der Dino wirft manchmal zurück. Geschmolzen ist alles nach der nächsten Regenwolke, nach einer Nacht oder nach dem Neustart.
+- **Baden:** Matsch, Schaum, Dusche und Schütteln.
+- **Schlafen:** zudecken. Am nächsten Morgen ist der Dino gewachsen.
+- **Ausritt (ab dem dritten Tag):** antippen, wohin der Riese stapfen soll. Der Schmetterling zeigt den Weg zum steckengebliebenen Zug und zu den Affen. Baumkronen kann man anfressen. Im See trinkt er sich das Maul voll und spritzt dorthin, wo der Finger hinzeigt.
+- **Zweites Ei:** Waren Zug oder Affen dran, führt der Schmetterling beim Ausritt zu einer Lichtung mit einem Ei. Dreimal antippen, dann trägt der Riese es auf dem Rücken nach Hause. Dort wird es gestreichelt, bis der Kleine schlüpft, und er bekommt eine eigene Farbe und ein eigenes Muster.
+- **Geschwisterchen:** Es lebt mit auf der Wiese und macht dem Großen vieles nach. Antippen: Es hüpft, rutscht den Rücken des Riesen hinunter in den Matsch, dreht sich im Kreis oder kugelt. Kitzelt man den Riesen, bis er umfällt, hüpft es auf seinem Bauch. Man kann es füttern, einseifen und beim Verstecken suchen. Es schläft neben dem Großen, wächst zwei Nächte lang ein Stück und reitet hinten mit.
+
+## Am Rechner spielen
+
+Die fertige Fassung ist eine einzige Datei: `spiel/index.html`. Doppelklick genügt, Internet ist nicht nötig.
+
+## Auf dem Tablet spielen
+
+Rechner und Tablet müssen im selben WLAN sein.
+
+1. Auf dem Rechner im Projektordner:
+
+   ```bash
+   npm start
+   ```
+
+2. Es erscheint eine Adresse wie `http://192.168.1.20:8080`. Diese im Browser des Tablets öffnen. Stehen dort zwei Adressen und die erste geht nicht, die zweite probieren.
+3. Tablet quer halten und auf das Ei mit dem Dreieck tippen. Das Spiel geht dann in den Vollbildmodus.
+
+Ist die Seite einmal geladen, läuft das Spiel ohne Netz weiter, bis der Browser geschlossen wird. Findet das Tablet die Seite nicht, blockiert meist die Firewall des Rechners den Anschluss (die Zahl hinter dem Doppelpunkt).
+
+Ganz ohne Rechner: `spiel/index.html` (6 MB) aufs Tablet kopieren und dort mit Chrome oder Edge öffnen. Manche Browser merken sich bei kopierten Dateien den Spielstand nicht. Dann ist der Weg über `npm start` besser.
+
+## Für Eltern
+
+Oben rechts **etwa zwei Sekunden gedrückt halten**. Dort gibt es Lautstärke, Musik, die Stimme des Kindes und „Spiel neu beginnen“.
+
+Der Spielstand liegt nur im Browser des Geräts. Es werden keine Daten verschickt.
+
+Damit das Kind nicht aus dem Spiel wischt, hilft die App-Fixierung des Tablets (in den Einstellungen unter Sicherheit).
+
+## Die Stimme des Kindes
+
+Alle 162 Sätze sind eingesprochen, von der freien deutschen Frauenstimme „Kerstin“ (Computerstimme Piper), etwas höher gestellt. Die Aufnahmen stecken mit in der Spieldatei und brauchen kein Internet. Das Spiel ist auch ohne Sprache zu verstehen, weil eine Hand und Bilder zeigen, was zu tun ist.
+
+Die Sätze stehen in `stimme/zeilen.json`, jeder mit einem Namen. Zu jedem Namen gehört eine Aufnahme, zum Beispiel `stimme/ei_schau.mp3`.
+
+**Eigene Aufnahme einsetzen:** die mp3-Datei mit demselben Namen ersetzen. Wer `.wav`, `.ogg` oder `.m4a` nimmt, löscht die alte `.mp3`. Danach `npm run build`. Fehlt eine Aufnahme, liest die deutsche Stimme des Geräts den Satz vor. Hat das Gerät keine, plappert das Kind in einer Fantasiesprache.
+
+**Sätze neu sprechen lassen** (nach Änderungen in `zeilen.json` oder für eine andere Stimmhöhe). Einmalig das Sprechprogramm einrichten:
+
+```bash
+python3 -m venv ~/.piper && ~/.piper/bin/pip install piper-tts numpy
+```
+
+Dann alle Sätze sprechen. Die Zahl ist die Stimmhöhe: 1.0 wie aufgenommen, 1.15 wie jetzt, 1.28 deutlich höher. Namen dahinter sprechen nur diese Sätze.
+
+```bash
+~/.piper/bin/python tools/stimme.py tools/kerstin/de_DE-kerstin-medium.onnx stimme 1.15
+```
+
+Das überschreibt die mp3-Dateien in `stimme/`, auch eigene. Klingt ein Wort falsch, kommt es mit Lautschrift in `stimme/aussprache.json`. Zum Speichern als mp3 wird `gst-launch-1.0` (GStreamer) gebraucht.
+
+## Am Spiel weiterbauen
+
+Einmalig:
+
+```bash
+npm install
+```
+
+| Befehl | Wirkung |
+| --- | --- |
+| `npm run dev` | Entwicklungsfassung mit sofortiger Vorschau |
+| `npm run build` | baut `spiel/index.html` neu |
+| `npm run modelle` | berechnet die 3D-Figuren neu (nur nach Änderungen in `tools/*-form.mjs`) |
+
+Wo was steht:
+
+- `src/spiel/`: Ablauf und Spielszenen (Ei, Farbwahl, Zuhause, Ball, Hüte, Verstecken, Wetter, Schneetag, Bad, Schlaf, Ausritt, Zug, Springbrunnen, zweites Ei, Geschwisterchen)
+- `src/dino/`: Dino mit Skelett, Haut, Augen und Bewegungen
+- `src/welt/`: Landschaft, Pflanzen, Himmel, Wasser, Gegenstände
+- `src/ton/`: Klänge und Musik
+- `tools/labor*.js` mit `labor*.html`: Werkbänke zum Ansehen einzelner Teile
+
+## Herkunft und Lizenzen
+
+| Teil | Herkunft | Lizenz |
+| --- | --- | --- |
+| Figuren, Landschaft, Bilder | in diesem Projekt per Programm erzeugt | eigenes Werk |
+| Alle Klänge und die Musik | in diesem Projekt per Programm erzeugt (`src/ton/synth.js`, `src/ton/musik.js`) | eigenes Werk |
+| three.js | [threejs.org](https://threejs.org) | MIT |
+| Schrift „Grandstander“ | [Fontsource](https://fontsource.org/fonts/grandstander) | SIL Open Font License 1.1 |
+| Vite, vite-plugin-singlefile (nur zum Bauen) | npm | MIT |
+| Stimme des Kindes | erzeugt mit der Piper-Stimme [Kerstin](https://huggingface.co/rhasspy/piper-voices/tree/main/de/de_DE/kerstin/medium), Karte in `tools/kerstin/MODEL_CARD` | Sprachaufnahmen CC0 |
+| Piper (nur zum Erzeugen der Stimme, nicht im Spiel) | [piper-tts](https://pypi.org/project/piper-tts/) | GPL-3.0-or-later |

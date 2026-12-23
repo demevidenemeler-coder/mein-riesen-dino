@@ -1,0 +1,7 @@
+import * as THREE from 'three';
+import { Welt, hoehe } from '../src/welt/welt.js';
+import { Dino } from '../src/dino/dino.js'; import { Figur } from '../src/kind/figur.js';
+const t0 = performance.now(); const w = new Welt(document.getElementById('c')); w.groesse(innerWidth, innerHeight, 1); const d = new Dino(); d.boden = hoehe; d.farbe('gruen', 'punkte'); w.szene.add(d.objekt); const k = new Figur('kind'); w.szene.add(k.objekt);
+const L = (window.L = { w, d, k, THREE, bau: performance.now() - t0 });
+L.szene = (g, o = {}) => { d.setzeGroesse(g); d.setzePosition(o.x ?? 0, o.z ?? 0, o.dg ?? 0.25); const s = d.bau.s; w.massstab(s, g); k.objekt.position.set(1.0 * s + 0.75, 0, 1.0 * s + 0.35); k.objekt.position.y = hoehe(k.objekt.position.x, k.objekt.position.z); w.himmel.setze(o.zeit ?? 0); w.kamera.soll({ x: o.kx ?? d.pos.x + 0.1 * s, y: d.pos.y + (o.ky ?? 1.15) * s, z: d.pos.z, ab: (o.ab ?? 9.5) * s, hoch: o.hoch ?? 0.17, gier: o.gier ?? 0.2 }); w.kamera.sofort(); w.fokus.copy(d.pos); w.radius = 4.5 * s; for (let i = 0; i < 60; i++) { d.update(1 / 60); k.update(1 / 60); } w.update(1 / 60, d); w.zeichnen(); return w.r.info.render; };
+L.zeit = (n = 60) => { const gl = w.r.getContext(); const t = performance.now(); for (let i = 0; i < n; i++) { d.update(1 / 60); w.update(1 / 60, d); w.zeichnen(); } gl.finish(); const px = new Uint8Array(4); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); return (performance.now() - t) / n; };

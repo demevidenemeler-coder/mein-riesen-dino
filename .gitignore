@@ -1,0 +1,4 @@
+node_modules/
+.claude/
+# Sprechmodell (61 MB), Bezug siehe README
+tools/kerstin/*.onnx

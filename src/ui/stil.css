@@ -1,0 +1,75 @@
+@font-face { font-family: Grandstander; src: url('@fontsource/grandstander/files/grandstander-latin-800-normal.woff2') format('woff2'); font-weight: 800; }
+@font-face { font-family: Grandstander; src: url('@fontsource/grandstander/files/grandstander-latin-500-normal.woff2') format('woff2'); font-weight: 500; }
+:root { --creme: #fdf3d8; --petrol: #1d5f66; --tuerkis: #38a89e; --mandarine: #fa9a52; --wiese: #6fb04f; --ei: 50% 50% 50% 50% / 60% 60% 40% 40%; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { overscroll-behavior: none; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; font-family: Grandstander, sans-serif; }
+#welt { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+#ui { position: fixed; inset: 0; pointer-events: none; overflow: hidden; color: var(--petrol); }
+#ui button, #ui .an { pointer-events: auto; }
+button { font: inherit; color: inherit; border: 0; background: none; padding: 0; margin: 0; touch-action: none; cursor: pointer; }
+button:focus-visible { outline: 5px solid #fff; outline-offset: 4px; }
+
+/* Eier-Leiste: jede Taste ist ein gesprenkeltes Ei mit einem Bild */
+.leiste { position: absolute; left: 0; right: 0; bottom: max(14px, env(safe-area-inset-bottom)); display: flex; justify-content: center; gap: clamp(12px, 2.4vw, 34px); padding: 0 90px; }
+.taste { --b: clamp(92px, 9.6vw, 128px); position: relative; width: var(--b); height: calc(var(--b) * 1.2); border-radius: var(--ei); background-color: var(--creme); background-size: 200% 100%; background-position: var(--v, 0) 0; box-shadow: inset 0 calc(var(--b) * -.11) calc(var(--b) * .12) rgba(150, 95, 30, .28), inset 0 calc(var(--b) * .07) calc(var(--b) * .08) rgba(255, 255, 255, .95), 0 9px 0 -2px rgba(52, 88, 40, .32); transform: translateY(var(--ty, 0)) scale(var(--sk, 1)); transition: transform .28s cubic-bezier(.3, 1.7, .5, 1), opacity .25s; }
+.taste img { position: absolute; left: -7%; top: 1%; width: 114%; height: auto; pointer-events: none; -webkit-user-drag: none; }
+.taste.zu { --sk: .2; --ty: 120px; opacity: 0; }
+.taste.gedrueckt { --sk: .88; }
+.taste.ruft { animation: ruft 1s ease-in-out infinite; }
+.taste.ruft::before { content: ''; position: absolute; inset: -11px; border-radius: var(--ei); border: 8px solid #ffd84f; animation: schein 1s ease-in-out infinite; }
+.taste.gewaehlt { --sk: 1.13; --ty: -10px; }
+.taste.gewaehlt::before { content: ''; position: absolute; inset: -9px; border-radius: var(--ei); border: 8px solid #fff; }
+.taste.muster { background-size: 100% 100%; }
+.taste.weiter { background: #7cc84f; }
+.taste.weiter svg { position: absolute; inset: 20% 14% 14%; width: 72%; height: 66%; }
+@keyframes ruft { 0%, 100% { transform: translateY(0) scale(1) rotate(-2.5deg); } 50% { transform: translateY(-13px) scale(1.07) rotate(2.5deg); } }
+@keyframes schein { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+
+.ecke { position: absolute; top: max(14px, env(safe-area-inset-top)); left: max(16px, env(safe-area-inset-left)); }
+.ecke .taste { --b: 88px; }
+
+/* Zeigehand und Gedankenblase */
+.hand { position: absolute; left: 0; top: 0; width: 108px; height: 126px; margin: -8px 0 0 -40px; opacity: 0; transition: opacity .35s; will-change: transform; filter: drop-shadow(0 6px 5px rgba(20, 50, 40, .3)); }
+.hand.da { opacity: 1; }
+.blase { position: absolute; left: 0; top: 0; width: 138px; height: 118px; margin: -150px 0 0 -26px; opacity: 0; transform-origin: 20% 100%; transition: opacity .3s; will-change: transform; }
+.blase.da { opacity: 1; }
+.blase svg { position: absolute; inset: 0; width: 100%; height: 125%; overflow: visible; }
+.blase img { position: absolute; left: 24%; top: 6%; width: 56%; }
+.tropfen { position: absolute; inset: 0; width: 100%; height: 100%; }
+.vorhang { position: absolute; inset: 0; background: var(--creme); display: none; }
+.vorhang.da { display: block; pointer-events: auto; }
+.blitz { position: absolute; inset: 0; opacity: 0; background: radial-gradient(circle at 50% 50%, #fffdf0 0, #ffeaa0 38%, #ffd05c 100%); }
+
+/* Startbild */
+.start { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 5vh 0 6vh; transition: opacity .5s, transform .5s; pointer-events: auto; }
+.start.weg { opacity: 0; pointer-events: none; }
+.start h1 { margin: 0; font-weight: 800; font-size: clamp(52px, 9.4vw, 132px); line-height: .9; letter-spacing: -.015em; text-align: center; color: var(--creme); paint-order: stroke fill; -webkit-text-stroke: .16em var(--petrol); text-shadow: 0 .085em 0 var(--petrol); }
+.start h1 span { display: block; font-size: .5em; margin-bottom: .1em; }
+.start .taste { --b: clamp(140px, 16vw, 200px); animation: ruft 1.7s ease-in-out infinite; }
+.start .taste svg { position: absolute; left: 30%; top: 27%; width: 48%; height: 48%; }
+
+/* Elternbereich */
+.elternknopf { position: absolute; right: max(12px, env(safe-area-inset-right)); top: max(12px, env(safe-area-inset-top)); width: 56px; height: 56px; opacity: .62; }
+.elternknopf svg { width: 100%; height: 100%; }
+.elternknopf circle.lauf { stroke-dasharray: 151; stroke-dashoffset: 151; }
+.elternknopf.haelt { opacity: 1; }
+.elternknopf.haelt circle.lauf { transition: stroke-dashoffset 1.6s linear; stroke-dashoffset: 0; }
+.eltern { position: absolute; inset: 0; display: none; place-items: center; background: rgba(29, 95, 102, .55); pointer-events: auto; font-weight: 500; }
+.eltern.da { display: grid; }
+.eltern > div { width: min(620px, 92vw); max-height: 94vh; background: var(--creme); border-radius: 34px; padding: 26px 34px 28px; }
+.eltern h2 { margin: 0 0 14px; font-weight: 800; font-size: 30px; }
+.eltern label { display: grid; grid-template-columns: 200px 1fr; align-items: center; gap: 16px; min-height: 52px; font-size: 20px; }
+.eltern input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; background: none; touch-action: none; margin: 0; }
+.eltern input[type=range]::-webkit-slider-runnable-track { height: 14px; border-radius: 7px; background: linear-gradient(90deg, var(--tuerkis) var(--w, 50%), #dcd0ac var(--w, 50%)); }
+.eltern input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 36px; height: 36px; margin-top: -11px; border-radius: 50%; background: var(--mandarine); border: 4px solid #fff; box-shadow: 0 2px 5px rgba(0, 0, 0, .25); }
+.eltern input[type=range]::-moz-range-track { height: 14px; border-radius: 7px; background: #dcd0ac; }
+.eltern input[type=range]::-moz-range-progress { height: 14px; border-radius: 7px; background: var(--tuerkis); }
+.eltern input[type=range]::-moz-range-thumb { width: 28px; height: 28px; border-radius: 50%; background: var(--mandarine); border: 4px solid #fff; }
+.eltern input[type=checkbox] { width: 30px; height: 30px; accent-color: var(--tuerkis); }
+.eltern p { margin: 10px 0 0; font-size: 16px; line-height: 1.4; }
+.eltern .reihe { display: flex; gap: 14px; margin-top: 20px; flex-wrap: wrap; }
+.eltern .reihe button { flex: 1 1 210px; min-height: 58px; border-radius: 20px; font-size: 20px; font-weight: 800; background: #ecdfb8; }
+.eltern .reihe .haupt { background: var(--petrol); color: var(--creme); }
+.eltern .reihe .achtung { background: #d8482f; color: #fff; }
+@media (max-height: 560px) { .eltern label { min-height: 42px; } .taste { --b: clamp(70px, 9.6vw, 128px); } .eltern h2 { margin-bottom: 4px; } }
+@media (orientation: portrait) { .leiste { gap: 8px; padding: 0 10px; } .taste { --b: min(128px, 15vw); } }
