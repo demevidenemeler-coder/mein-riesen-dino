@@ -18,6 +18,7 @@ const H = {
   hockt: { huefteY: -0.24, arm: [-0.7, 0, -0.45], ell: [-0.7, 0, 0], bein: [-1.35, 0, 0.3], knie: [1.75, 0, 0], fuss: [-0.35, 0, 0], ruecken: [0.25, 0, 0] },
   schlaeft: { huefteY: -0.36, arm: [-0.5, 0, -0.6], ell: [-1.2, 0, 0.4], bein: [-1.35, 0, 0.25], knie: [0.5, 0, 0], kopf: [0.32, 0, 0.3], ruecken: [0.12, 0, 0] },
   rutscht: { huefteY: -0.2, arm: [-0.2, 0, 1.65], ell: [-0.1, 0, 0.3], bein: [-1.25, 0, 0.25], knie: [0.45, 0, 0], ruecken: [-0.15, 0, 0], kopf: [-0.1, 0, 0] },
+  schwimmt: { arm: [-1.5, 0, -0.2], ell: [-0.4, 0, 0], bein: [0.05, 0, 0.1], knie: [0.15, 0, 0], fuss: [0.7, 0, 0], kopf: [-0.55, 0, 0], ruecken: [-0.1, 0, 0] },
   haengt: { arm: [0, 0, 1.9], ell: [0, 0, 0.2], bein: [-0.4, 0, 0.2], knie: [0.9, 0, 0] },
 };
 const RECHTS = { arm: 1, ell: 1, hand: 1, bein: 1, knie: 1, fuss: 1 };
@@ -64,6 +65,7 @@ export class Figur {
     if (this.name === 'streichelt') { this.k.armL.rotation.x += Math.sin(t * 5) * 0.16; this.k.armR.rotation.x += Math.sin(t * 5 + 2) * 0.16; }
     if (this.name === 'rutscht') { this.k.armL.rotation.z += Math.sin(t * 17) * 0.15; this.k.armR.rotation.z += Math.sin(t * 16) * 0.15; }
     if (red > 0.02) { this.k.kopf.rotation.x += Math.sin(t * 6.3) * 0.05 * red; this.k.kopf.rotation.z += Math.sin(t * 3.1) * 0.05 * red; this.k.ellL.rotation.x -= (0.5 + 0.35 * Math.sin(t * 5.1)) * red * (this.name === 'steht' ? 1 : 0.2); this.k.ellR.rotation.x -= (0.35 + 0.35 * Math.sin(t * 4.3 + 1)) * red * (this.name === 'steht' ? 1 : 0.2); }
+    if (this.name === 'schwimmt') { const s = this.schwimmt ?? 0, p = (this.phase += dt * mische(3, 5.2, s)), a = Math.sin(p), b = Math.max(0, Math.cos(p)); this.k.armL.rotation.z += (0.75 + 0.75 * a) * s; this.k.armR.rotation.z -= (0.75 + 0.75 * a) * s; this.k.ellL.rotation.x -= b * 0.9 * s; this.k.ellR.rotation.x -= b * 0.9 * s; const q = Math.sin(p * 2.6) * 0.42 * s; this.k.beinL.rotation.x += q; this.k.beinR.rotation.x -= q; this.k.knieL.rotation.x += Math.max(0, -q); this.k.knieR.rotation.x += Math.max(0, q); }
     if (this.gehen > 0.02) {
       this.phase += dt * 9.5; const s = Math.sin(this.phase), g = this.gehen;
       this.k.beinL.rotation.x += s * 0.62 * g; this.k.beinR.rotation.x -= s * 0.62 * g; this.k.knieL.rotation.x += Math.max(0, Math.cos(this.phase)) * 0.95 * g; this.k.knieR.rotation.x += Math.max(0, -Math.cos(this.phase)) * 0.95 * g;

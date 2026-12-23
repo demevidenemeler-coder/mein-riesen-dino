@@ -17,6 +17,7 @@ Es gibt nichts zu lesen, nichts zu verlieren, keine Uhr, keine Werbung und keine
 - **Malen:** die Staffelei antippen, eine Farbe nehmen und mit dem Finger irgendetwas kritzeln. Tippt man den Dino an, pustet er das Bild auf wie einen Luftballon: Nach drei Pustern hat es Augen und Füße, hüpft vom Blatt und singt sein eigenes Lied. Dann spielen beide zusammen, als Ball, als Hut oder beim Tanzen. Die zwei neuesten Bilder wohnen auf der Wiese, dreimal antippen startet ein Spiel. Die letzten sechs Bilder bleiben gespeichert.
 - **Baden:** Matsch, Schaum, Dusche und Schütteln.
 - **Schlafen:** zudecken. Am nächsten Morgen ist der Dino gewachsen.
+- **Tauchen:** das Ei mit Taucherbrille antippen. Dino und Kind schwimmen dem Finger nach durch ein buntes Riff. Auf Quallen hüpft der Dino wie auf einem Trampolin, die Riesenmuscheln haben Perlen (sind alle drei offen, singen sie ein Lied), im Topf wohnt ein Krake, der Kugelfisch pustet sich auf und der Fischschwarm schwimmt Bilder. Zum Schluss kommt der Wal und trägt alle nach Hause. Das Ei mit dem Nest führt jederzeit zurück.
 - **Ausritt (ab dem dritten Tag):** antippen, wohin der Riese stapfen soll. Der Schmetterling zeigt den Weg zum steckengebliebenen Zug und zu den Affen. Baumkronen kann man anfressen. Im See trinkt er sich das Maul voll und spritzt dorthin, wo der Finger hinzeigt.
 - **Zweites Ei:** Waren Zug oder Affen dran, führt der Schmetterling beim Ausritt zu einer Lichtung mit einem Ei. Dreimal antippen, dann trägt der Riese es auf dem Rücken nach Hause. Dort wird es gestreichelt, bis der Kleine schlüpft, und er bekommt eine eigene Farbe und ein eigenes Muster.
 - **Geschwisterchen:** Es lebt mit auf der Wiese und macht dem Großen vieles nach. Antippen: Es hüpft, rutscht den Rücken des Riesen hinunter in den Matsch, dreht sich im Kreis oder kugelt. Kitzelt man den Riesen, bis er umfällt, hüpft es auf seinem Bauch. Man kann es füttern, einseifen und beim Verstecken suchen. Es schläft neben dem Großen, wächst zwei Nächte lang ein Stück und reitet hinten mit.
@@ -27,7 +28,7 @@ Die fertige Fassung ist eine einzige Datei: `spiel/index.html`. Doppelklick gen�
 
 ## Auf dem Tablet spielen
 
-Am einfachsten den Link oben im Browser des Tablets öffnen, das Tablet quer halten und auf das Ei mit dem Dreieck tippen. Zum Laden wird Internet gebraucht (6 MB).
+Am einfachsten den Link oben im Browser des Tablets öffnen, das Tablet quer halten und auf das Ei mit dem Dreieck tippen. Zum Laden wird Internet gebraucht (8 MB).
 
 Ohne Internet geht es über den Rechner. Rechner und Tablet müssen im selben WLAN sein.
 
@@ -42,7 +43,7 @@ Ohne Internet geht es über den Rechner. Rechner und Tablet müssen im selben WL
 
 Ist die Seite einmal geladen, läuft das Spiel ohne Netz weiter, bis der Browser geschlossen wird. Findet das Tablet die Seite nicht, blockiert meist die Firewall des Rechners den Anschluss (die Zahl hinter dem Doppelpunkt).
 
-Ganz ohne Rechner: `spiel/index.html` (6 MB) aufs Tablet kopieren und dort mit Chrome oder Edge öffnen. Manche Browser merken sich bei kopierten Dateien den Spielstand nicht. Dann ist der Weg über `npm start` besser.
+Ganz ohne Rechner: `spiel/index.html` (8 MB) aufs Tablet kopieren und dort mit Chrome oder Edge öffnen. Manche Browser merken sich bei kopierten Dateien den Spielstand nicht. Dann ist der Weg über `npm start` besser.
 
 ## Für Eltern
 
@@ -54,7 +55,7 @@ Damit das Kind nicht aus dem Spiel wischt, hilft die App-Fixierung des Tablets (
 
 ## Die Stimme des Kindes
 
-Alle 234 Sätze sind eingesprochen, von der freien deutschen Frauenstimme „Kerstin“ (Computerstimme Piper), etwas höher gestellt. Die Aufnahmen stecken mit in der Spieldatei und brauchen kein Internet. Das Spiel ist auch ohne Sprache zu verstehen, weil eine Hand und Bilder zeigen, was zu tun ist.
+Alle 263 Sätze sind eingesprochen, von der freien deutschen Frauenstimme „Kerstin“ (Computerstimme Piper), etwas höher gestellt. Die Aufnahmen stecken mit in der Spieldatei und brauchen kein Internet. Das Spiel ist auch ohne Sprache zu verstehen, weil eine Hand und Bilder zeigen, was zu tun ist.
 
 Die Sätze stehen in `stimme/zeilen.json`, jeder mit einem Namen. Zu jedem Namen gehört eine Aufnahme, zum Beispiel `stimme/ei_schau.mp3`.
 

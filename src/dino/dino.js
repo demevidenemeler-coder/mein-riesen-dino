@@ -23,6 +23,7 @@ export const POSEN = {
   liegt: pose({ h: 0, frei: 1, vx: 0.1, vy: -0.34, vz: 0.52, hx: 0.17, hby: -0.36, hz: 0.34, n1: 0.1, n2: 0.05, sp: 0.12, sy: 0.12 }),
   schlaeft: pose({ h: -0.02, frei: 1, vx: 0.08, vy: -0.34, vz: 0.5, hx: 0.18, hby: -0.36, hz: 0.34, n1: 0.95, n2: 0.62, n3: 0.22, n4: 0.0, hy: -0.62, kp: -0.08, kr: -0.1, lid: 1, sp: 0.05, sy: -0.42, kb: 1 }),
   ruecken: pose({ h: -0.06, frei: 1, roll: 2.55, vx: 0.1, vy: -0.52, vz: 0.26, hx: 0.12, hby: -0.55, hz: 0.12, n1: 0.75, n2: 0.35, n3: 0.1, n4: 0.0, kp: 0.0, kr: 1.05, ky: 0.35, mund: 0.6, froh: 1, sp: 0.25, sy: 0.2, kb: 1 }),
+  schwimmt: pose({ h: 0.86, frei: 1, vx: 0.24, vy: -0.4, vz: 0.26, hx: 0.24, hby: -0.36, hz: -0.42, n1: 0.42, n2: 0.18, n3: -0.12, n4: -0.12, sp: 0.16, froh: 0.25 }),
   schnueffelt: pose({ n1: 0.95, n2: 0.6, n3: 0.12, n4: -0.1, kp: 0.35, schulter: 0.12, kb: 0.8 }),
   wacht: pose({ h: 0, frei: 1, vx: 0.12, vy: -0.34, vz: 0.56, hx: 0.17, hby: -0.36, hz: 0.34, n1: 0.8, n2: 0.62, n3: 0.28, n4: 0.0, kp: 0.02, sp: 0.06, sy: 0.25, kb: 1 }), // liegt lang, Kinn am Boden, und passt auf
   buckt: pose({ h: 0.42, n1: 1.0, n2: 0.62, n3: 0.2, n4: 0.0, kp: 0.1, nick: 0.13, frei: 0, kb: 1 }), // Hals als Treppe zum Aufsteigen
@@ -295,6 +296,7 @@ export class Dino {
       if (frei > 0.001) {
         const k = this.t * 12 + f.ph * 9, st = za;
         v2.set(f.l * (f.vorn ? o[K.vx] : o[K.hx]), (f.vorn ? o[K.vy] : o[K.hby]) * (B.bL * 0.6 + 0.4) + st * Math.sin(k) * 0.1, (f.vorn ? o[K.vz] : o[K.hz]) * (B.bL * 0.6 + 0.4) + st * Math.cos(k * 0.9) * 0.14);
+        if (this.paddel > 0.01) { const k2 = (this.paddelT ?? 0) + f.ph * 6.283, pa = this.paddel; v2.z += Math.sin(k2) * 0.3 * pa; v2.y += (Math.cos(k2) * 0.13 + 0.03) * pa; } // Hundepaddeln
         v1.lerp(v2, frei);
       }
       const u0 = knie.userData.ruhe, l0 = fuss.userData.ruhe, L1 = Math.hypot(u0.y, u0.z) * B.bL, L2 = Math.hypot(l0.y, l0.z) * B.bL;

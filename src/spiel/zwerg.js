@@ -162,6 +162,8 @@ export class Zwerg {
   _reiten() { const g = this.sp.gross; this.sattel(w); this.luft(w, g.gier + 0.12 * Math.sin(this.sp.t * 0.5), Math.tan(klemme(-g.neigung / 0.85, -0.45, 0.45))); if (this.d.haltungName !== 'liegt') this.d.haltung('liegt', 8); }
 
   // ---- Buddeln: gräbt hinter dem Regal sein eigenes Loch ----
+  /** im Riff: schwimmt dem Großen hinterher, die Wege macht das Tauchen selbst */
+  _tauchen() { const d = this.d, i = this.sp.stand.klein.groesse, sz = this.sp.stufen.tauchen; d.extra *= [0.5, 0.58, 0.66][i] / d.bau.s; d.setzeGroesse(d.groesse); this.sp.w.buehne.add(d.objekt); sz.zp = null; d.pflege.fill(0); d.pflegeZeigen(); d.haltung('schwimmt', 60); d.wedeln = 1; sz._zwerg(0.001); for (let k = 0; k < 20; k++) d.update(1 / 60); }
   _buddeln() {
     const sp = this.sp, d = this.d, e = sp.stufen.buddeln.e, self = this; d.haltung('steht', 50); d.setzePosition(1.35 * e, -3.05 * e, -0.12); d.wedeln = 0.8; this.lauf = this.abl.starte((function* () {
       while (true) {

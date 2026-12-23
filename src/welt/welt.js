@@ -29,6 +29,6 @@ export class Welt {
   }
   /** 0 Sommer … 1 tief verschneit */
   winter(x) { if (x === schnee.uSchnee.value) return; schnee.uSchnee.value = x; this.himmel.winter = x; this.funken.winter = x; this.himmel.setze(this.himmel.zeit); this.wiese.blumen.visible = x < 0.5; if (x <= 0) this.spuren.weg(); }
-  zeichnen() { this.r.render(this.szene, this.kamera.c); }
+  zeichnen() { this.r.render(this.buehne ?? this.szene, this.kamera.c); } // buehne: eigene Welt, etwa unter Wasser
 }
 export { hoehe };

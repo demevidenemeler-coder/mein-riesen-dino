@@ -37,7 +37,14 @@ function winter() {
   har.forEach((h, i) => { const p = h.split(','), T = i * 4; p.forEach((x, k) => { const [b, a] = ak(x), t = T + (k * 4) / p.length, l = 4 / p.length; for (let q = 0; q < l; q++) { e.push([t + q, 'bass', q & 1 ? b + (l === 4 && q === 3 ? 7 : 12) : b, q & 1 ? 0.2 : 0.42, 'bass'], [t + q + 0.5, 'zupf', a[1], 0.17, 'zupf'], [t + q + 0.5, 'zupf', a[2], 0.15, 'zupf']); } a.forEach((m) => e.push([t, 'flaeche', m, 0.075, 'fl2', l])); }); for (let q = 0; q < 8; q++) e.push([T + q * 0.5, 'rassel', 0, q & 1 ? 0.07 : 0.13, 'schelle']); for (const q of [0, 1, 2, 3]) e.push([T + q, 'holz', 0, q & 1 ? 0.05 : 0.085, 'schelle']); });
   return { bpm: 108, laenge: 64, e, lagen: [['mel', 'bass', 'zupf', 'schelle'], ['mel', 'fl', 'bass', 'zupf', 'fl2', 'schelle'], ['mel2', 'bass', 'schelle', 'fl2'], ['mel', 'mel2', 'zupf', 'bass', 'fl2', 'schelle']] };
 }
-export const STUECKE = { wiese: wiese(), nacht: nacht(), ritt: ritt(), winter: winter() };
+/** Unter Wasser: ruhige Wellen in 6/4, viel Glitzern */
+function tiefsee() {
+  const mel = lese(`E5:2 G5:1 A5:3 | G5:2 E5:1 D5:3 | C5:2 E5:1 G5:3 | F5:2 E5:1 D5:3 | E5:2 G5:1 C6:3 | B5:2 A5:1 G5:3 | A5:2 G5:1 E5:2 D5:1 | C5:5 -:1 | A5:2 C6:1 A5:3 | G5:2 E5:1 G5:3 | F5:2 A5:1 D5:3 | E5:5 -:1 | A5:2 G5:1 F5:3 | G5:2 C6:1 B5:3 | A5:2 F5:1 D5:2 G5:1 | C5:5 -:1`);
+  const har = 'F C Am G C Em Dm C F CE Dm Am F C Dm C'.split(' '), e = []; for (const [t, m, d] of mel) e.push([t, 'spieluhr', m, 0.3, 'mel'], [t, 'floete', m, 0.12, 'fl', d]);
+  har.forEach((h, i) => { const [b, a] = ak(h), T = i * 6; e.push([T, 'bass', b, 0.3, 'bass'], [T + 3, 'bass', b + 7, 0.17, 'bass']); a.forEach((m) => e.push([T, 'flaeche', m, 0.14, 'fl2', 6])); [0, 1, 2, 1, 2, 0].forEach((k, q) => e.push([T + q, 'kalimba', a[k] + (q === 5 ? 12 : 0), 0.14, 'arp'], [T + q + 0.5, 'kalimba', a[(k + 1) % 3] + 12, 0.07, 'arp'])); if (i % 4 === 3) [0, 1, 2].forEach((k) => e.push([T + 4 + k * 0.5, 'spieluhr', a[k] + 24, 0.08, 'glitzer'])); });
+  return { bpm: 92, laenge: 96, e, lagen: [['arp', 'bass', 'fl2', 'glitzer'], ['mel', 'arp', 'bass', 'fl2', 'glitzer'], ['mel', 'fl', 'bass', 'fl2'], ['arp', 'fl', 'bass', 'fl2', 'glitzer']] };
+}
+export const STUECKE = { wiese: wiese(), nacht: nacht(), ritt: ritt(), winter: winter(), tiefsee: tiefsee() };
 for (const s of Object.values(STUECKE)) s.e.sort((a, b) => a[0] - b[0]);
 const SCHLAG = new Set(['rassel', 'holz', 'rahmen', 'trommel']);
 /** Notwendige Proben: gemeinsame Tonhöhen alle vier Halbtöne */
