@@ -44,7 +44,13 @@ function tiefsee() {
   har.forEach((h, i) => { const [b, a] = ak(h), T = i * 6; e.push([T, 'bass', b, 0.3, 'bass'], [T + 3, 'bass', b + 7, 0.17, 'bass']); a.forEach((m) => e.push([T, 'flaeche', m, 0.14, 'fl2', 6])); [0, 1, 2, 1, 2, 0].forEach((k, q) => e.push([T + q, 'kalimba', a[k] + (q === 5 ? 12 : 0), 0.14, 'arp'], [T + q + 0.5, 'kalimba', a[(k + 1) % 3] + 12, 0.07, 'arp'])); if (i % 4 === 3) [0, 1, 2].forEach((k) => e.push([T + 4 + k * 0.5, 'spieluhr', a[k] + 24, 0.08, 'glitzer'])); });
   return { bpm: 92, laenge: 96, e, lagen: [['arp', 'bass', 'fl2', 'glitzer'], ['mel', 'arp', 'bass', 'fl2', 'glitzer'], ['mel', 'fl', 'bass', 'fl2'], ['arp', 'fl', 'bass', 'fl2', 'glitzer']] };
 }
-export const STUECKE = { wiese: wiese(), nacht: nacht(), ritt: ritt(), winter: winter(), tiefsee: tiefsee() };
+function sterne() {
+  const mel = lese(`G5:3 E5:1 A5:4 | G5:2 C6:2 E5:4 | F5:3 A5:1 G5:4 | E5:2 D5:2 C5:3 -:1 | E5:3 G5:1 C6:4 | B5:2 A5:2 G5:4 | A5:3 C6:1 G5:2 E5:2 | D5:2 E5:2 C5:3 -:1`);
+  const har = 'C Am Em C F Dm C G C Em F C F Am G C'.split(' '), e = []; for (const [t, m, d] of mel) e.push([t, 'spieluhr', m, 0.28, 'mel'], [t, 'floete', m, 0.1, 'fl', d], [t + 0.75, 'spieluhr', m, 0.07, 'mel']);
+  har.forEach((h, i) => { const [b, a] = ak(h), T = i * 4; e.push([T, 'bass', b, 0.26, 'bass'], [T + 2.5, 'bass', b + 7, 0.13, 'bass']); a.forEach((m) => e.push([T, 'flaeche', m, 0.15, 'fl2', 4.4])); [0, 1, 2, 1].forEach((k, q) => e.push([T + q, 'kalimba', a[k] + 12, 0.12, 'arp'], [T + q + 0.5, 'spieluhr', a[(k + 2) % 3] + 12, 0.06, 'arp'])); if (i % 4 === 3) [0, 1, 2, 1].forEach((k, q) => e.push([T + 2 + q * 0.5, 'spieluhr', a[k] + 24, 0.07, 'glitzer'])); });
+  return { bpm: 84, laenge: 64, e, lagen: [['arp', 'bass', 'fl2', 'glitzer'], ['mel', 'arp', 'bass', 'fl2'], ['mel', 'fl', 'arp', 'fl2', 'glitzer'], ['fl', 'bass', 'fl2', 'glitzer']] };
+}
+export const STUECKE = { wiese: wiese(), nacht: nacht(), ritt: ritt(), winter: winter(), tiefsee: tiefsee(), sterne: sterne() };
 for (const s of Object.values(STUECKE)) s.e.sort((a, b) => a[0] - b[0]);
 const SCHLAG = new Set(['rassel', 'holz', 'rahmen', 'trommel']);
 /** Notwendige Proben: gemeinsame Tonhöhen alle vier Halbtöne */

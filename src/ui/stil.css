@@ -71,5 +71,6 @@ button:focus-visible { outline: 5px solid #fff; outline-offset: 4px; }
 .eltern .reihe button { flex: 1 1 210px; min-height: 58px; border-radius: 20px; font-size: 20px; font-weight: 800; background: #ecdfb8; }
 .eltern .reihe .haupt { background: var(--petrol); color: var(--creme); }
 .eltern .reihe .achtung { background: #d8482f; color: #fff; }
+@media (orientation: landscape) { .leiste:has(:nth-child(8)) { gap: clamp(8px, 1.35vw, 22px); padding: 0 84px; } .leiste:has(:nth-child(8)) .taste { --b: clamp(76px, 8.6vw, 122px); } }
 @media (max-height: 560px) { .eltern label { min-height: 42px; } .taste { --b: clamp(70px, 9.6vw, 128px); } .eltern h2 { margin-bottom: 4px; } }
 @media (orientation: portrait) { .leiste { gap: 8px; padding: 0 10px; } .taste { --b: min(128px, 15vw); } }

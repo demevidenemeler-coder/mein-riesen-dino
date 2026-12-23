@@ -18,6 +18,7 @@ Es gibt nichts zu lesen, nichts zu verlieren, keine Uhr, keine Werbung und keine
 - **Baden:** Matsch, Schaum, Dusche und Schütteln.
 - **Schlafen:** zudecken. Am nächsten Morgen ist der Dino gewachsen.
 - **Tauchen:** das Ei mit Taucherbrille antippen. Dino und Kind schwimmen dem Finger nach durch ein buntes Riff. Auf Quallen hüpft der Dino wie auf einem Trampolin, die Riesenmuscheln haben Perlen (sind alle drei offen, singen sie ein Lied), im Topf wohnt ein Krake, der Kugelfisch pustet sich auf und der Fischschwarm schwimmt Bilder. Zum Schluss kommt der Wal und trägt alle nach Hause. Das Ei mit dem Nest führt jederzeit zurück.
+- **Zum Mond:** das Ei mit der Rakete antippen und den dicken roten Knopf drücken (beim ersten Mal pupst sie nur). Im All fliegt die Rakete dem Finger nach und sammelt Sterne, die Planeten kitzelt man, ein Ufo tanzt mit. Auf dem Mond hüpft der Dino ganz hoch und langsam, die bunten Steine machen Musik, und der gelbe Fels schmeckt nach Käse. Aus den Kratern gucken fünf Mondkinder. Sind alle da, singen sie „Funkel, funkel, kleiner Stern“. Ein Tipp auf die Rakete oder auf das Ei mit dem Nest führt nach Hause.
 - **Ausritt (ab dem dritten Tag):** antippen, wohin der Riese stapfen soll. Der Schmetterling zeigt den Weg zum steckengebliebenen Zug und zu den Affen. Baumkronen kann man anfressen. Im See trinkt er sich das Maul voll und spritzt dorthin, wo der Finger hinzeigt.
 - **Zweites Ei:** Waren Zug oder Affen dran, führt der Schmetterling beim Ausritt zu einer Lichtung mit einem Ei. Dreimal antippen, dann trägt der Riese es auf dem Rücken nach Hause. Dort wird es gestreichelt, bis der Kleine schlüpft, und er bekommt eine eigene Farbe und ein eigenes Muster.
 - **Geschwisterchen:** Es lebt mit auf der Wiese und macht dem Großen vieles nach. Antippen: Es hüpft, rutscht den Rücken des Riesen hinunter in den Matsch, dreht sich im Kreis oder kugelt. Kitzelt man den Riesen, bis er umfällt, hüpft es auf seinem Bauch. Man kann es füttern, einseifen und beim Verstecken suchen. Es schläft neben dem Großen, wächst zwei Nächte lang ein Stück und reitet hinten mit.
@@ -55,7 +56,7 @@ Damit das Kind nicht aus dem Spiel wischt, hilft die App-Fixierung des Tablets (
 
 ## Die Stimme des Kindes
 
-Alle 263 Sätze sind eingesprochen, von der freien deutschen Frauenstimme „Kerstin“ (Computerstimme Piper), etwas höher gestellt. Die Aufnahmen stecken mit in der Spieldatei und brauchen kein Internet. Das Spiel ist auch ohne Sprache zu verstehen, weil eine Hand und Bilder zeigen, was zu tun ist.
+Alle 296 Sätze sind eingesprochen, von der freien deutschen Frauenstimme „Kerstin“ (Computerstimme Piper), etwas höher gestellt. Die Aufnahmen stecken mit in der Spieldatei und brauchen kein Internet. Das Spiel ist auch ohne Sprache zu verstehen, weil eine Hand und Bilder zeigen, was zu tun ist.
 
 Die Sätze stehen in `stimme/zeilen.json`, jeder mit einem Namen. Zu jedem Namen gehört eine Aufnahme, zum Beispiel `stimme/ei_schau.mp3`.
 

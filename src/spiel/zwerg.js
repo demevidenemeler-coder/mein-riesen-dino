@@ -163,6 +163,8 @@ export class Zwerg {
 
   // ---- Buddeln: gräbt hinter dem Regal sein eigenes Loch ----
   /** im Riff: schwimmt dem Großen hinterher, die Wege macht das Tauchen selbst */
+  /** auf der Mondreise: sitzt mit im Boot und hüpft hinterher, die Wege macht die Rakete selbst */
+  _rakete() { const d = this.d, i = this.sp.stand.klein.groesse, ra = this.sp.stufen.rakete; d.extra *= [0.5, 0.58, 0.64][i] / d.bau.s; d.setzeGroesse(d.groesse); this.sp.w.buehne.add(d.objekt); d.kopfHalter.add(ra.helmZ); d.pflege.fill(0); d.pflegeZeigen(); d.haltung('liegt', 60); d.wedeln = 1; ra._sitzen(0); for (let k = 0; k < 20; k++) d.update(1 / 60); }
   _tauchen() { const d = this.d, i = this.sp.stand.klein.groesse, sz = this.sp.stufen.tauchen; d.extra *= [0.5, 0.58, 0.66][i] / d.bau.s; d.setzeGroesse(d.groesse); this.sp.w.buehne.add(d.objekt); sz.zp = null; d.pflege.fill(0); d.pflegeZeigen(); d.haltung('schwimmt', 60); d.wedeln = 1; sz._zwerg(0.001); for (let k = 0; k < 20; k++) d.update(1 / 60); }
   _buddeln() {
     const sp = this.sp, d = this.d, e = sp.stufen.buddeln.e, self = this; d.haltung('steht', 50); d.setzePosition(1.35 * e, -3.05 * e, -0.12); d.wedeln = 0.8; this.lauf = this.abl.starte((function* () {
