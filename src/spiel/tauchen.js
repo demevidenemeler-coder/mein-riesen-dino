@@ -7,7 +7,7 @@ const v = new THREE.Vector3(), w = new THREE.Vector3(), n = new THREE.Vector3(),
 const N = 46, NB = 9, MASS = [0.86, 1.06, 1.36], KIND = [1.24, 1.04, 0.86];
 const QUALLEN = [[-6.2, 3.6, '#ff8fc7', 'C5'], [-1.6, 3.3, '#a98bff', 'E5'], [6.6, 3.7, '#6fd6ff', 'G5'], [17.2, 3.4, '#ffb45c', 'C6']], MUSCHELN = [[-15.6, '#ff8f9f', '#ffc9dc', 'C5'], [2.6, '#8f8cf0', '#e4d4ff', 'E5'], [14.0, '#ffb04f', '#ffe3bd', 'G5']], TOPF = [-10.9, 0.2], KUGEL = [9.6, 5.4];
 const RUHE = 5.1; const LIED = 'C5:1 D5:1 E5:1 F5:1 G5:2 G5:2 A5:1 A5:1 A5:1 A5:1 G5:4'.split(' ').map((x) => x.split(':')).map(([a, d]) => [midi(a), +d * 0.3]); // „Alle meine Entchen“
-const BUNT = { zieht: ['#ffb21f', '#ff7a2e', '#ffd84a', '#ff5f7a'], herz: ['#ff4f74', '#ff7d99', '#ff3d63'], stern: ['#ffd83a', '#ffe98a', '#ffc21f'], lach: ['#ffcf33', '#ff9f2e', '#ffe066'] };
+const BUNT = { zieht: ['#ffb21f', '#ff7a2e', '#ffd84a', '#ff5f7a'], herz: ['#ff4f74', '#ff7d99', '#ff3d63'], stern: ['#ffd83a', '#ffe98a', '#ffc21f'], lach: ['#ffcf33', '#ff9f2e', '#ffe066'], dino: ['#6fdc6a', '#a5f08f', '#3fc48a'], blume: ['#ff7ac0', '#ffb0dc', '#ff5aa8'] };
 /** Tauchen im bunten Riff: Dino und Kind schwimmen dem Finger nach, am Ende bringt der Wal sie nach Hause */
 export class Tauchen {
   constructor(sp) { this.sp = sp; this.riff = null; this.p = new THREE.Vector3(); this.vor = new THREE.Vector3(); this.ziel = new THREE.Vector3(); this.phase = null; }
@@ -99,7 +99,7 @@ export class Tauchen {
     o.position.copy(p); this.kfGi = naehern(this.kfGi ?? gz, gz, 6, dt); o.rotation.set(0, this.kfGi, rz); const x = Math.max(0, this.dick); o.scale.setScalar(0.82); u.k.scale.setScalar(mische(0.72, 1.55, x)); u.stachel.scale.setScalar(mische(0.86, 1, klemme(x))); u.ge.scale.setScalar(1); u.fl.forEach((q, i) => (q.rotation.z = (i ? -1 : 1) * Math.sin(t * (this.kfZ === 'dick' ? 26 : 13)) * 0.55)); u.sch.rotation.y = Math.sin(t * 9) * 0.5;
   }
   // ---- Fischschwarm ----
-  schwarm() { const f = ['stern', 'lach', 'herz'][(this.formN = (this.formN ?? -1) + 1) % 3]; if (this.lied) return; this.fund('schwarm', { stern: 'tauchen_stern', lach: 'tauchen_lach', herz: 'tauchen_herz' }[f]); this.oefter.schwarm = 0; this.form(f, 6); this.freu('freude'); }
+  schwarm() { const f = ['stern', 'dino', 'lach', 'blume', 'herz'][(this.formN = (this.formN ?? -1) + 1) % 5]; if (this.lied) return; this.fund('schwarm', { stern: 'tauchen_stern', lach: 'tauchen_lach', herz: 'tauchen_herz', dino: 'tauchen_dino', blume: 'tauchen_blume' }[f]); this.oefter.schwarm = 0; this.form(f, 6); this.freu('freude'); }
   form(f, d) { this.sm = 'form'; this.smF = f; this.smT = d; this.fSeit = this.p.x + this.seit * 3 - this.sp.kamera.p.z.x > 0 ? 1 : -1; this.sp.ton.spiel('zauber', { laut: 0.4 }); for (let i = 0; i < 8; i++) this.sterne(1, this.fp[(i * 5) % N].p, 0.2); }
   _schwarm(dt) {
     const t = this.t, P = this.smP; this.smT -= dt; if (this.sm === 'form' && this.smT < 0) { this.sm = 'folgt'; this.smT = 14; this.smF = 'zieht'; } if (this.sm === 'folgt' && this.smT < 0) this.sm = 'zieht'; const form = this.sm === 'form', nah = this.sm === 'folgt';

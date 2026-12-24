@@ -97,8 +97,8 @@ export class Zwerg {
   /** soll der Kleine das Futter bekommen? */
   will(f) { if (this.modus !== 'heim' || this.beim) return false; v.copy(this.d.kopfWelt); const p = this.sp.aufBild(v, this.p); if (f.weg > 60 && Math.hypot(p.x - f.x, p.y - f.y) < 125) return true; this.wurf = (this.wurf ?? 0) + 1; return this.wurf % 3 === 0; }
   fang() { const d = this.d, sp = this.sp, self = this; this.mach((function* () { self.beim = true; d.wedeln = 1; yield* sp.drehe(0.15, 0.15, d); yield 2.5; })()); }
-  frisst(art) {
-    const sp = this.sp, d = this.d, s = d.bau.s, self = this; sp.ton.spiel('schnapp', { laut: 0.6, rate: 1.35 }); d.maulPunkt(v); sp.funken.stoss(12, v.x, v.y, v.z, { bild: 'kruemel', farbe: { melone: ['#ff5a5f', '#ff7a78', '#5cb85c', '#d9f2c0'], chili: ['#ff5a3c', '#7bc043'], eis: ['#ff8fb4', '#8fdcb4', '#fff1c4', '#e9b063'] }[art], gr: 0.16 * s, leben: 0.8, v: [0, 1.6 * s, 0.6 * s], streu: 1.5 * s, g: 7 * s, dreh: 7 }, 0.08 * s);
+  frisst(art, so) {
+    const sp = this.sp, d = this.d, s = d.bau.s, self = this; sp.ton.spiel('schnapp', { laut: 0.6, rate: 1.35 }); d.maulPunkt(v); sp.funken.stoss(12, v.x, v.y, v.z, { bild: 'kruemel', farbe: so?.farbe ?? ['#ff5a3c', '#7bc043'], gr: 0.16 * s, leben: 0.8, v: [0, 1.6 * s, 0.6 * s], streu: 1.5 * s, g: 7 * s, dreh: 7 }, 0.08 * s);
     this.mach((function* () {
       self.beim = true; d.schau(sp.kamera.c.position, 1); if (art === 'melone') {
         yield* self.abl.gleite(0.2, (u) => (d.backen = 1.3 * u)); if (sp.redetNoch < 0) sp.sag('klein_backen'); for (let i = 0; i < 3; i++) { const t = d.tu('kauen', { tempo: 1.5 }); sp.ton.spiel('schmatz', { laut: 0.45, rate: 1.4 }); yield* self.abl.gleite(t * 0.8, () => (d.backen = 1.3 - i * 0.28 + 0.13 * Math.sin(sp.t * 17))); } d.tu('schluck'); sp.ton.spiel('schluck', { laut: 0.5, rate: 1.4 }); yield* self.abl.gleite(0.35, (u) => (d.backen = 0.74 * (1 - u))); d.backen = 0; self.herzen(3); d.tu('freuen'); self.laut('freude'); yield 1.2; sp.stufe.getan?.('melone');

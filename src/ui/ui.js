@@ -34,6 +34,8 @@ export class Ui {
   // ---- Hand, Blase, Vorhang, Blitz, Tropfen ----
   /** f(t) → {x, y, druck 0…1} oder null */
   hand(f, dauer = 5) { this.handF = f; this.handT = 0; this.handD = dauer; this.handE.classList.toggle('da', !!f); }
+  /** anderes Bild auf eine Taste, die schon da ist */
+  bildVon(id, bild) { const b = this.tasten[id], im = b?.querySelector('img'); if (!im || !BILDER[bild] || im.dataset.b === bild) return; im.dataset.b = bild; im.src = BILDER[bild]; im.animate?.([{ transform: 'scale(.3) rotate(-25deg)' }, { transform: 'scale(1.15) rotate(6deg)', offset: 0.7 }, { transform: 'none' }], { duration: 380, easing: 'ease-out' }); }
   blase(bild, punkt, dauer = 4) { this.blP = bild && BILDER[bild] ? punkt : null; if (this.blP) { this.blaseE.lastChild.src = BILDER[bild]; this.blT = dauer; this.blS = 0.2; } this.blaseE.classList.toggle('da', !!this.blP); }
   vorhang(z) { this.vSoll = z; this.vorhangE.classList.add('da'); }
   blitz(a) { const s = a.toFixed(3); if (s !== this.blA) { this.blA = s; this.blitzE.style.opacity = s; } }

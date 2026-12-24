@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { topf, loeffel, scheibe, zutat, suppe, ZUTATEN, ZFARBE, SUPPE } from '../welt/suppe.js';
+import { topf, loeffel, scheibe, zutat, suppe, ZUTATEN, REIHEN, ZFARBE, SUPPE } from '../welt/suppe.js';
 import { Wirkung } from './wirkung.js';
 import { klemme, naehern, mische, zufall, weich, winkel } from '../mathe.js';
 import { hoehe } from '../welt/gelaende.js';
@@ -14,7 +14,7 @@ export class KochPlatz {
     this.da = naehern(this.da, this.an ? 1 : 0, 7, dt); this.o.visible = this.da > 0.02; if (!this.o.visible) return; const g = this.gr, p = this.o.position; this.wackel = naehern(this.wackel, 0, 3.5, dt); const q = Math.sin(this.sp.t * 22) * this.wackel; this.o.scale.set(g * (1 + q * 0.05), g * this.da * (1 - q * 0.07), g * (1 + q * 0.05)); this.o.rotation.z = q * 0.05; const u = this.s.userData.u; u.t.value += dt; u.uTw.value += dt * 0.5; this.s.userData.blasen(dt, 0.35 + this.wackel * 0.6, this.f);
     if ((this.dampfT -= dt) < 0) { this.dampfT = 0.42; this.sp.funken.neu(p.x + zufall(-0.3, 0.3) * g, p.y + 0.95 * g, p.z + zufall(-0.3, 0.3) * g, Math.random() < 0.35 ? { bild: 'stern', farbe: ['#fff3a8', '#ffc8ee', '#c8f0ff'], gr: 0.16 * g, leben: 1.3, v: [0, 0.6 * g, 0], streu: 0.12 * g, zieh: 0.6, dreh: 2 } : { bild: 'staub', farbe: ['#e8fff6', '#ffe8f8'], gr: 0.4 * g, leben: 1.6, v: [0, 0.55 * g, 0], streu: 0.1 * g, zieh: 0.5, wachs: 0.9, a: 0.45 }); }
   }
-  getroffen(ray) { if (!this.an) return false; v.copy(this.o.position); v.y += 0.6 * this.gr; w.subVectors(v, ray.origin); const t = w.dot(ray.direction); return t > 0 && w.addScaledVector(ray.direction, -t).length() < 0.98 * this.gr; }
+  getroffen(ray) { if (!this.an) return false; v.copy(this.o.position); v.y += 0.6 * this.gr; w.subVectors(v, ray.origin); const t = w.dot(ray.direction); this.nah = w.addScaledVector(ray.direction, -t).length() / (0.98 * this.gr); return t > 0 && this.nah < 1; }
   staub(k = 10) { const g = this.gr, p = this.o.position; this.wackel = 1; this.sp.ton.spiel('blubb', { laut: 0.5 }); this.sp.ton.spiel('blubb', { laut: 0.4, rate: 1.3, verz: 0.12 }); this.sp.funken.stoss(k, p.x, p.y + 1.0 * g, p.z, { bild: 'stern', farbe: ['#ffd23c', '#ff8ad0', '#7fdcff', '#ffffff'], gr: 0.2 * g, leben: 1, v: [0, 1.5 * g, 0], streu: 1.1 * g, g: 2 * g, zieh: 1, dreh: 4 }, 0.3 * g); }
   zeig() { const sp = this.sp; this.staub(6); sp.ui.hand((t) => { v.copy(this.o.position); v.y += 0.6 * this.gr; const p = sp.aufBild(v, (this.hp ??= {})); p.druck = klemme(Math.sin(t * 5) * 1.5); return p; }, 5); }
 }
@@ -23,7 +23,7 @@ export class Suppe {
   constructor(sp) { this.sp = sp; this.gruppe = null; this.phase = null; this.wirk = new Wirkung(sp); this.mix = 0; }
   _bau() {
     if (this.gruppe) return; const sp = this.sp, g = (this.gruppe = new THREE.Group()); sp.szene.add(g); this.topf = topf(); this.s = suppe(); this.u = this.s.userData.u; this.l = loeffel(); this.lp = new THREE.Vector3(); this.lz = new THREE.Vector3(); g.add(this.topf, this.s, this.l);
-    this.z = ZUTATEN.map((art, i) => { const [x, z] = PLATZ[i], b = scheibe(), o = zutat(art); b.position.set(x, 0, z); b.rotation.y = i * 1.7; g.add(b, o); return { art, i, x, z, b, o, da: 1, w: 0 }; }); this.drin = [];
+    this.alle = ZUTATEN.map((art) => { const o = zutat(art); o.visible = false; g.add(o); return { art, o, da: 0, w: 0 }; }); PLATZ.forEach(([x, z], i) => { const b = scheibe(); b.position.set(x, 0, z); b.rotation.y = i * 1.7; g.add(b); }); this.drin = [];
   }
   start() {
     this._bau(); const sp = this.sp, d = sp.dino, s = d.bau.s, g = Math.round(d.groesse), e = (this.e = [0.66, 1.0, 1.55][g]), y = hoehe(0, 0), self = this; this.g = g; this.y = y; this.gruppe.visible = true; this.gruppe.position.set(0, y, 0); this.gruppe.scale.setScalar(e); sp.nest.visible = sp.matsch.visible = false; sp.stufen.heim.ball.weg(); sp.hut.weg(); sp.buddel.weg(); sp.koch.weg(); sp.mal.weg();
@@ -39,8 +39,10 @@ export class Suppe {
   /** Kopf über den Topfrand (schaut zu) oder in die Suppe (schlürft) */
   schaut(tempo = 3) { const d = this.sp.dino; d.haltung(this.g ? 'schnueffelt' : 'steht', tempo); d.kopfZielY = this.g ? this.y + [0, 1.95, 1.98][this.g] * this.e : null; }
   tief(tempo = 3) { const d = this.sp.dino; d.haltung('schnueffelt', tempo); d.kopfZielY = this.y + (SUPPE.rand + 0.3) * this.e; }
+  /** andere Zutaten auf die Baumscheiben legen */
+  decke() { const st = this.sp.stand, R = REIHEN[st.suppen % REIHEN.length]; st.suppen++; this.sp.sichern(); for (const q of this.alle) q.o.visible = false; this.z = R.map((art, i) => { const q = this.alle.find((k) => k.art === art); [q.x, q.z] = PLATZ[i]; q.i = i; q.da = 0; q.w = 0.1 + 0.07 * i; return q; }); }
   /** neue, klare Suppe */
-  frisch() { const u = this.u; for (const q of this.drin) this.gruppe.remove(q.o); this.drin = []; u.uG.value.set(0, 0, 0); u.uMix.value = u.uZ.value = u.uW.value = 0; this.mix = 0; this.ganz = 0; this.stand_ = 1; this.pegel = 1; this.wi = 0; this.gesagt = 0; this.lAn = 0; this.liegt = true; this.selbst = 0; }
+  frisch() { this.decke(); const u = this.u; for (const q of this.drin) this.gruppe.remove(q.o); this.drin = []; u.uG.value.set(0, 0, 0); u.uMix.value = u.uZ.value = u.uW.value = 0; this.mix = 0; this.ganz = 0; this.stand_ = 1; this.pegel = 1; this.wi = 0; this.gesagt = 0; this.lAn = 0; this.liegt = true; this.selbst = 0; }
   welt(p, out) { return out.copy(p).multiplyScalar(this.e).add(this.gruppe.position); }
   suppeY() { return mische(SUPPE.leer, SUPPE.voll, this.pegel); }
   // ---- Eingabe ----

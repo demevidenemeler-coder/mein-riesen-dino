@@ -7,7 +7,8 @@ import { midi, probe } from '../ton/musik.js';
 const v = new THREE.Vector3(), w = new THREE.Vector3(), n = new THREE.Vector3();
 // [x, z, Radius] je Größe: drei Pfützen für den Dino, dann eine fürs Kind, dann eine fürs Geschwisterchen
 const ORTE = [[[-0.88, 0.66, 0.31], [-0.26, 0.9, 0.36], [0.36, 0.74, 0.28], [1.3, 0.92, 0.27]], [[-1.65, 1.35, 0.62], [-0.38, 1.95, 0.74], [0.8, 1.6, 0.54], [2.1, 1.45, 0.36]], [[-4.3, 4.2, 1.65], [-0.6, 5.2, 2.0], [2.9, 4.6, 1.55], [6.0, 3.5, 0.5], [-7.4, 5.2, 0.95]]];
-const LIED = ['F5 G5 A5 Bb5 C6 C6', 'D6 D6 D6 D6 C6', 'D6 D6 D6 D6 C6', 'Bb5 Bb5 Bb5 Bb5 A5 A5', 'C6 C6 C6 C6 F5'].map((z) => z.split(' ').map(midi)); // „Alle meine Entchen“, bei jedem Platsch eine Zeile
+const LIEDER = [['F5 G5 A5 Bb5 C6 C6', 'D6 D6 D6 D6 C6', 'D6 D6 D6 D6 C6', 'Bb5 Bb5 Bb5 Bb5 A5 A5', 'C6 C6 C6 C6 F5'], ['C6 A5 A5 Bb5 G5 G5', 'F5 G5 A5 Bb5 C6 C6 C6', 'C6 A5 A5 Bb5 G5 G5', 'G5 G5 G5 G5 G5 A5 Bb5', 'F5 A5 C6 C6 F5'], ['F5 G5 A5 F5 F5 G5 A5 F5', 'A5 Bb5 C6 A5 Bb5 C6', 'C6 D6 C6 Bb5 A5 F5', 'C6 D6 C6 Bb5 A5 F5', 'F5 C5 F5 F5 C5 F5']].map((l) => l.map((z) => z.split(' ').map(midi))); // „Alle meine Entchen“, „Hänschen klein“, „Bruder Jakob“: bei jedem Platsch eine Zeile
+let LIED = LIEDER[0];
 const TROPF = ['#e6f8ff', '#a9ddf3', '#ffffff', '#8fcbe8'];
 /** Nach dem Regen stehen Pfützen auf der Wiese: hineinhüpfen! In ihnen wohnt ein Frosch */
 export class Pfuetzen {
@@ -15,7 +16,7 @@ export class Pfuetzen {
   get anzahl() { return this.g === 2 && this.sp.zwerg.lebt ? 5 : 4; }
   get da() { return this.an && this.fuell > 0.55 && this.sp.stufeName === 'heim'; }
   /** der Regen füllt sie */
-  regnet() { const sp = this.sp, g = (this.g = Math.round(sp.gross.groesse)); this.an = true; this.fuell = 0; this.ziel = 1; this.rest = 130; this.n = 0; this.spielt = false; this.fWeg(); ORTE[g].forEach((o, i) => this.l[i].auf(...o)); for (const x of ['platsch', 'spritz', 'quak', 'huepf', 'blubb', 'quieklach', 'boing']) sp.ton.hole(['k', x]); for (const z of LIED) for (const m of z) for (const i of ['spieluhr', 'marimba']) sp.ton.hole(probe(i, m).auftrag); }
+  regnet() { const sp = this.sp, g = (this.g = Math.round(sp.gross.groesse)); this.an = true; this.fuell = 0; this.ziel = 1; this.rest = 130; this.n = 0; this.spielt = false; this.fWeg(); LIED = LIEDER[sp.stand.huepflied % LIEDER.length]; sp.stand.huepflied++; sp.sichern(); ORTE[g].forEach((o, i) => this.l[i].auf(...o)); for (const x of ['platsch', 'spritz', 'quak', 'huepf', 'blubb', 'quieklach', 'boing']) sp.ton.hole(['k', x]); for (const z of LIED) for (const m of z) for (const i of ['spieluhr', 'marimba']) sp.ton.hole(probe(i, m).auftrag); }
   weg() { this.an = false; this.fuell = this.ziel = 0; this.halt(); this.fWeg(); this._zeig(); }
   fWeg() { this.f.z = 'weg'; this.fr.visible = false; }
   /** die Wiese wird verlassen */

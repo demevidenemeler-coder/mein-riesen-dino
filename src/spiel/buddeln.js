@@ -11,7 +11,7 @@ export class BuddelPlatz {
   start() { const s = this.sp.dino.bau.s, g = this.sp.dino.groesse, x = [1.95, 3.0, 5.6][Math.round(g)], z = [-2.1, -2.5, -4.6][Math.round(g)]; this.gr = 0.42 * s + 0.36; this.o.position.set(x, hoehe(x, z), z); this.o.rotation.y = -0.15; this.an = true; }
   weg() { this.an = false; this.da = 0; this.o.visible = false; }
   zeigen(dt) { this.da = naehern(this.da, this.an ? 1 : 0, 7, dt); this.o.visible = this.da > 0.02; if (!this.o.visible) return; this.wackel = naehern(this.wackel, 0, 4, dt); const q = Math.sin(this.sp.t * 24) * this.wackel; this.o.scale.set(this.gr * (1 + q * 0.06), this.gr * this.da * (1 - q * 0.08), this.gr * (1 + q * 0.06)); }
-  getroffen(ray) { if (!this.an) return false; v.copy(this.o.position); v.y += 0.4 * this.gr; w.subVectors(v, ray.origin); const t = w.dot(ray.direction); return t > 0 && w.addScaledVector(ray.direction, -t).length() < 0.95 * this.gr; }
+  getroffen(ray) { if (!this.an) return false; v.copy(this.o.position); v.y += 0.4 * this.gr; w.subVectors(v, ray.origin); const t = w.dot(ray.direction); this.nah = w.addScaledVector(ray.direction, -t).length() / (0.95 * this.gr); return t > 0 && this.nah < 1; }
   staub(k = 12) { const g = this.gr, p = this.o.position; this.sp.funken.stoss(k, p.x, p.y + 0.55 * g, p.z, { bild: 'kruemel', farbe: SAND, gr: 0.07 * g, leben: 0.8, v: [0, 1.7 * g, 0], streu: 1.2 * g, g: 5 * g, dreh: 5 }, 0.25 * g); }
   zeig() { const sp = this.sp; this.wackel = 1; this.staub(6); sp.ui.hand((t) => { v.copy(this.o.position); v.y += 0.4 * this.gr; const p = sp.aufBild(v, (this.hp ??= {})); p.druck = klemme(Math.sin(t * 5) * 1.5); return p; }, 5); }
 }
