@@ -103,7 +103,7 @@ export class Dino {
     const f = (n) => Array.from({ length: n }, () => ({ x: 0, v: 0 }));
     this.federSY = f(6); this.federSP = f(6); this.federN = f(4); this.federHY = f(5); this.yFeder = { x: 0, v: 0 };
     this.blick = new THREE.Vector3(0, 1, 5); this.blickW = 0; this.blickZiel = 0; this.bY = 0; this.bE = 0; this.aY = 0; this.aE = 0; this.lidV = 0; this.blinz = 2; this.sakkade = new THREE.Vector2(); this.sakT = 1;
-    this.mundHalt = 0; this.backen = 0; this.kbP = 0; this.wedeln = 0.35; this.atemT = 1; this.zappeln = 0; this.buddelt = 0; this.schlingern = 0;
+    this.mundHalt = 0; this.backen = 0; this.kbP = 0; this.wedeln = 0.35; this.atemT = 1; this.zappeln = 0; this.buddelt = 0; this.schlingern = 0; this.beinH = 0;
     this.beiSchritt = null; this.wach = 1; this.kopfZielY = null; // Höhe, auf die der Kopf gebracht wird (Baumkronen)
     this.setzeGroesse(0); this.setzePosition(0, 0, 0);
   }
@@ -295,7 +295,7 @@ export class Dino {
       m1.copy(el.matrixWorld).invert(); v1.applyMatrix4(m1).sub(hip.position);
       if (frei > 0.001) {
         const k = this.t * 12 + f.ph * 9, st = za;
-        v2.set(f.l * (f.vorn ? o[K.vx] : o[K.hx]), (f.vorn ? o[K.vy] : o[K.hby]) * (B.bL * 0.6 + 0.4) + st * Math.sin(k) * 0.1, (f.vorn ? o[K.vz] : o[K.hz]) * (B.bL * 0.6 + 0.4) + st * Math.cos(k * 0.9) * 0.14);
+        v2.set(f.l * (f.vorn ? o[K.vx] : o[K.hx]), (f.vorn ? o[K.vy] : o[K.hby]) * (B.bL * 0.6 + 0.4) + this.beinH + st * Math.sin(k) * 0.1, (f.vorn ? o[K.vz] : o[K.hz]) * (B.bL * 0.6 + 0.4) + st * Math.cos(k * 0.9) * 0.14);
         if (this.paddel > 0.01) { const k2 = (this.paddelT ?? 0) + f.ph * 6.283, pa = this.paddel; v2.z += Math.sin(k2) * 0.3 * pa; v2.y += (Math.cos(k2) * 0.13 + 0.03) * pa; } // Hundepaddeln
         v1.lerp(v2, frei);
       }
