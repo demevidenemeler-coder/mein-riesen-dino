@@ -11,7 +11,7 @@ export class Kamera {
     const p = this.p, k = this.tempo; this.t += dt; p.z.x = naehern(p.z.x, this.ziel.x, k, dt); p.z.y = naehern(p.z.y, this.ziel.y, k, dt); p.z.z = naehern(p.z.z, this.ziel.z, k, dt);
     p.ab = naehern(p.ab, this.ab, k, dt); p.hoch = naehern(p.hoch, this.hoch, k, dt); let dg = this.gier - p.gier; while (dg > Math.PI) dg -= 6.28318; while (dg < -Math.PI) dg += 6.28318; p.gier += dg * (1 - Math.exp(-k * dt)); p.fov = naehern(p.fov, this.fov, k, dt);
     const g = p.gier + Math.sin(this.t * 0.17) * 0.035, h = p.hoch + Math.sin(this.t * 0.23) * 0.01, c = Math.cos(h); this.c.position.set(p.z.x + Math.sin(g) * c * p.ab, p.z.y + Math.sin(h) * p.ab, p.z.z + Math.cos(g) * c * p.ab);
-    const b = hoehe(this.c.position.x, this.c.position.z) + 0.05 * p.ab + 0.25; if (this.c.position.y < b) this.c.position.y = b;
+    const b = (this.boden ?? hoehe)(this.c.position.x, this.c.position.z) + 0.05 * p.ab + 0.25; if (this.c.position.y < b) this.c.position.y = b;
     this.c.lookAt(p.z); this.beben = naehern(this.beben, 0, 5.5, dt); if (this.beben > 0.002) { const s = this.beben * p.ab * 0.0065; this.c.position.y += Math.sin(this.t * 47) * s; this.c.position.x += Math.sin(this.t * 39) * s * 0.5; this.c.rotation.z += Math.sin(this.t * 43) * this.beben * 0.004; }
     if (Math.abs(this.c.fov - p.fov) > 0.01) this.c.fov = p.fov; this.c.near = Math.max(0.08, p.ab * 0.03); this.c.updateProjectionMatrix();
   }

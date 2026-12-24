@@ -6,7 +6,7 @@ import { gleisAbstand, imBlick } from './gleis.js';
 import { rauschen } from '../dino/haut.js';
 import { schnee, verschneit, SCHNEEWEISS } from './schnee.js';
 
-export const wind = { uZeit: { value: 0 }, uDino: { value: new THREE.Vector4(0, 0, 0, 1) }, uFokus: { value: new THREE.Vector2() }, uKachel: { value: 30 }, uGras: { value: 1 }, uKam: { value: new THREE.Vector4(0, 9, 9, 0) }, uBiss: { value: [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()] }, uLoch: { value: [new THREE.Vector3(0, 0, 0.01), new THREE.Vector3(0, 0, 0.01), new THREE.Vector3(0, 0, 0.01)] }, uSchnee: schnee.uSchnee };
+export const wind = { uZeit: { value: 0 }, uDino: { value: new THREE.Vector4(0, 0, 0, 1) }, uFokus: { value: new THREE.Vector2() }, uKachel: { value: 30 }, uGras: { value: 1 }, uKam: { value: new THREE.Vector4(0, 9, 9, 0) }, uBiss: { value: [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()] }, uLoch: { value: [new THREE.Vector3(0, 0, 0.01), new THREE.Vector3(0, 0, 0.01), new THREE.Vector3(0, 0, 0.01)] }, uPfuetze: { value: Array.from({ length: 5 }, () => new THREE.Vector3(0, 0, 0.01)) }, uSchnee: schnee.uSchnee };
 const farbig = (g, f) => { const p = g.attributes.position, n = g.attributes.normal, c = new Float32Array(p.count * 3), o = new THREE.Color(); for (let i = 0; i < p.count; i++) { f(o, p.getX(i), p.getY(i), p.getZ(i), n.getX(i), n.getY(i), n.getZ(i)); c.set([o.r, o.g, o.b], 3 * i); } g.setAttribute('color', new THREE.BufferAttribute(c, 3)); return g; };
 const nur = (g) => { const o = g.index ? g.toNonIndexed() : g; for (const k of Object.keys(o.attributes)) if (!['position', 'normal', 'color'].includes(k)) o.deleteAttribute(k); return o; };
 const fuegen = (l) => mergeVertices(mergeGeometries(l.map(nur)));
@@ -108,7 +108,7 @@ function teppich(g, n, saat, { bild, hoehenBild }, istBlume) {
   mat.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, wind, { tB: { value: bild }, tH: { value: hoehenBild }, uR: { value: rauschen() } });
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>
-      attribute vec4 aI; attribute float aH; uniform float uZeit,uKachel,uGras,uSchnee; uniform vec2 uFokus; uniform vec4 uDino,uKam; uniform vec3 uLoch[3]; uniform sampler2D tB,tH,uR; varying vec3 vBo; varying float vH; varying float vF;`)
+      attribute vec4 aI; attribute float aH; uniform float uZeit,uKachel,uGras,uSchnee; uniform vec2 uFokus; uniform vec4 uDino,uKam; uniform vec3 uLoch[3],uPfuetze[5]; uniform sampler2D tB,tH,uR; varying vec3 vBo; varying float vH; varying float vF;`)
       .replace('#include <begin_vertex>', `
       vec2 q = aI.xy*uKachel; vec2 w = uFokus + mod(q-uFokus+uKachel*0.5, uKachel)-uKachel*0.5;
       vec2 uvw = w/${GR.toFixed(1)}+0.5; float hh = textureLod(tH, uvw*${(192 / 193).toFixed(6)}+${(0.5 / 193).toFixed(6)}, 0.0).r; vec4 bo = textureLod(tB, uvw, 0.0);
@@ -116,6 +116,7 @@ function teppich(g, n, saat, { bild, hoehenBild }, istBlume) {
       vec4 fl = textureLod(uR, w*0.021, 0.0);
       ${istBlume ? 'gr *= step(0.5, bo.a)*smoothstep(0.52,0.60,fl.g+aI.w*0.10)*1.2/sqrt(max(uGras,0.6))*min(1.0,0.35+uGras*0.6)*smoothstep(0.30,0.52,length(w-uKam.xy)/uKam.z); vF = floor(fl.b*5.0+aI.w*1.6);' : 'gr *= smoothstep(0.25+aI.w*0.5, 0.5+aI.w*0.5, bo.a)*(0.6+0.75*fl.r); vF = aI.w;'}
       for(int i=0;i<2;i++) gr *= smoothstep(uLoch[i].z*0.86, uLoch[i].z*1.06, length(w-uLoch[i].xy));
+      for(int i=0;i<5;i++) if(uPfuetze[i].z>0.02) gr *= smoothstep(0.86,1.08,length((w-uPfuetze[i].xy)*vec2(1.0,1.16))/uPfuetze[i].z);
       ${istBlume ? 'gr *= smoothstep(uLoch[2].z*0.9, uLoch[2].z*1.1, length(w-uLoch[2].xy)) * (1.0-smoothstep(0.05,0.5,uSchnee));' : 'gr *= 1.0-0.62*uSchnee*smoothstep(0.0,0.35,fl.r+aI.z*0.4);'}
       float wi = aI.w*6.283; mat2 dr = mat2(cos(wi),sin(wi),-sin(wi),cos(wi)); vec3 transformed = position*gr; transformed.xz = dr*transformed.xz;
       float bi = aH*aH*gr; float bo2 = sin(uZeit*1.7+w.x*0.35+w.y*0.22)+0.5*sin(uZeit*3.1+w.x*0.9); transformed.xz += bi*vec2(0.075,0.035)*bo2;

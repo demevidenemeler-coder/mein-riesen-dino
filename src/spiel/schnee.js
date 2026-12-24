@@ -30,13 +30,13 @@ export class Schnee {
   /** Grenzen zum Rollen für Radius r: [xMin, xMax, zMin, zMax] */
   feld(r) { const s = this.s, g = Math.round(this.sp.gross.groesse); return [-1.95 * s, (g === 2 ? 2.4 : 2.0) * s, this.sp.platz().kind[1] + 0.2 + r, Math.max(2.15 * s, this.sp.platz().kind[1] + 0.35 + r)]; }
   // ---- Wetterlage ----
-  beginne() { this.soll = 1; this.dichtZ = 1; this.sd.nochmal(); this.nr = 0; this.phase = 'schneit'; this.klN = 0; this._zwergMuetze(); this.sp.stufen.heim.ball.weg(); this.sp.buddel.weg(); this.sp.koch.an = this.sp.mal.an = false; this.sp.ton.hole(['l', 'schnee']); this.flaumZ = 0.85; }
+  beginne() { this.sp.pfuetzen.weg(); this.soll = 1; this.dichtZ = 1; this.sd.nochmal(); this.nr = 0; this.phase = 'schneit'; this.klN = 0; this._zwergMuetze(); this.sp.stufen.heim.ball.weg(); this.sp.buddel.weg(); this.sp.koch.an = this.sp.mal.an = false; this.sp.ton.hole(['l', 'schnee']); this.flaumZ = 0.85; }
   anziehen() { this.klN = 1; const k = this.sp.kind.objekt.position; v.set(k.x, k.y + 1.15, k.z); this.sp.sterne(8, v, 0.1, { g: 0 }); this.sp.ton.spiel('plopp', { laut: 0.5, rate: 1.2 }); this.sp.ton.spiel('funkeln', { laut: 0.25 }); }
   /** nach dem Schneien: die erste Kugel ploppt aus dem Boden */
-  los() { this.sp.ton.schleife('schnee', 0); this.dichtZ = 0.2; this.phase = 'rollt'; this.neueKugel(); this.sp.ton.musik.spiele('winter'); }
+  los() { this.sp.ton.schleife('schnee', 0); this.dichtZ = 0.2; this.phase = 'rollt'; this.sp.rodel.start(); this.sp.rodel.wackel = 1; this.sp.ton.spiel('bimmel', { laut: 0.35 }); this.neueKugel(); this.sp.ton.musik.spiele('winter'); }
   /** Schnee schmilzt; mampf: der Große bekommt die Möhre */
   taue(mampf = true) {
-    if (this.soll === 0) return; const sp = this.sp, self = this, hatte = this.sd.n >= 6; this.soll = 0; this.dichtZ = 0; this.flaumZ = 0; this.klN = 0; this.phase = 'taut'; this.kugelWeg(); sp.ton.schleife('schnee', 0); if (sp.ton.musik.name === 'winter') sp.ton.musik.spiele('wiese');
+    if (this.soll === 0) return; const sp = this.sp, self = this, hatte = this.sd.n >= 6; this.soll = 0; sp.rodel.an = false; this.dichtZ = 0; this.flaumZ = 0; this.klN = 0; this.phase = 'taut'; this.kugelWeg(); sp.ton.schleife('schnee', 0); if (sp.ton.musik.name === 'winter') sp.ton.musik.spiele('wiese');
     if (!this.sd.objekt.visible) return; this.sd.wach = false; sp.abl.starte((function* () { yield 1.6; if (hatte && mampf && sp.stufeName === 'heim') self.moehreWeg(); yield* sp.abl.gleite(4, (u) => (self.sd.taut = u * u * (3 - 2 * u))); self.sd.nochmal(); self.phase = 'aus'; })());
   }
   moehreWeg() { // die Möhre springt aus der Pfütze ins Maul
@@ -44,7 +44,7 @@ export class Schnee {
       o.visible = false; d.mundHalt = 0; sp.ton.spiel('schnapp', { laut: 0.7 }); sp.ton.spiel('knack', { laut: 0.4, rate: 1.3 }); sp.funken.stoss(12, w.x, w.y, w.z, { bild: 'kruemel', farbe: ['#ff8a2a', '#ffa550', '#59b04a'], gr: 0.09 * s, leben: 0.8, v: [0, 0.9 * s, 0.4 * s], streu: 1.0 * s, g: 5 * s, dreh: 7 }, 0.05 * s); d.tu('kauen'); sp.ton.spiel('schmatz', { laut: 0.6 }); sp.sag('schnee_moehre'); yield 1.3; sp.herzen(3); })());
   }
   /** alles sofort weg (neues Spiel) */
-  aus() { this.soll = this.da = this.dicht = this.dichtZ = 0; this.flaum = this.flaumK = this.flaumZ = 0; this.klN = 0; this.kugelWeg(true); this.sd.nochmal(); this.moe.visible = false; this.phase = 'aus'; for (const b of this.baelle) { b.an = false; b.o.visible = false; } this.sp.w.winter(0); }
+  aus() { this.sp.rodel?.weg(); this.soll = this.da = this.dicht = this.dichtZ = 0; this.flaum = this.flaumK = this.flaumZ = 0; this.klN = 0; this.kugelWeg(true); this.sd.nochmal(); this.moe.visible = false; this.phase = 'aus'; for (const b of this.baelle) { b.an = false; b.o.visible = false; } this.sp.w.winter(0); }
   /** Stufenwechsel */
   stufe(name) { this.kugelWeg(true); this.moe.visible = false; this.halte = false; for (const b of this.baelle) { b.an = false; b.o.visible = false; } this.sp.ton.schleife('schnee', 0); if (this.soll === 0) { if (this.phase === 'taut') { this.sd.nochmal(); this.phase = 'aus'; } return; } this.sp.wetter.warte = Math.max(this.sp.wetter.warte, 150); if (this.phase === 'schneit') { this.phase = 'rollt'; this.dichtZ = 0.2; this.klN = 1; } if (this.phase === 'fertigen') { while (this.sd.n < 7) { this.sd.zeig(); } this.sd.wach = true; this.phase = 'fertig'; } this.platzNeu(); if (name === 'heim') { this.kugelT = 1.2; if (this.sp.ton.musik.name === 'wiese') this.sp.ton.musik.spiele('winter'); } }
   platzNeu() { const [x, z, g] = this.bauplatz(), o = this.sd.objekt; o.position.set(x, hoehe(x, z) - 0.03 * this.U, z); o.rotation.set(0, g, 0); o.scale.setScalar(this.U); }

@@ -8,7 +8,7 @@ import { Falter, nest, matsch } from '../welt/dinge.js';
 import { klemme, naehern, winkel, zufall, mische, weich } from '../mathe.js';
 import { Ablauf } from './ablauf.js';
 import { sichern, neuAnfangen } from './stand.js';
-import { Ei } from './ei.js'; import { Farbwahl } from './farbwahl.js'; import { Heim } from './heim.js'; import { Bad } from './bad.js'; import { Schlaf } from './schlaf.js'; import { Ritt } from './ritt.js'; import { Verkleiden } from './verkleiden.js'; import { Wetter } from './wetter.js'; import { Zug } from './zug.js'; import { Zwerg } from './zwerg.js'; import { Schnee } from './schnee.js'; import { Buddeln, BuddelPlatz } from './buddeln.js'; import { Suppe, KochPlatz } from './suppe.js'; import { Malen, MalPlatz } from './malen.js'; import { KrakelSchar } from './krakel.js'; import { Tauchen } from './tauchen.js'; import { Rakete } from './rakete.js'; import { verschneien } from '../welt/schnee.js';
+import { Ei } from './ei.js'; import { Farbwahl } from './farbwahl.js'; import { Heim } from './heim.js'; import { Bad } from './bad.js'; import { Schlaf } from './schlaf.js'; import { Ritt } from './ritt.js'; import { Verkleiden } from './verkleiden.js'; import { Wetter } from './wetter.js'; import { Pfuetzen } from './pfuetzen.js'; import { Zug } from './zug.js'; import { Zwerg } from './zwerg.js'; import { Schnee } from './schnee.js'; import { Buddeln, BuddelPlatz } from './buddeln.js'; import { Suppe, KochPlatz } from './suppe.js'; import { Malen, MalPlatz } from './malen.js'; import { KrakelSchar } from './krakel.js'; import { Tauchen } from './tauchen.js'; import { Rakete } from './rakete.js'; import { Schlittenfahrt, SchlittenPlatz } from './schlitten.js'; import { verschneien } from '../welt/schnee.js';
 
 const TEMPO = [2.0, 1.4, 1.35]; // Körperlängen je Sekunde
 const v = new THREE.Vector3(), v2 = new THREE.Vector3();
@@ -20,14 +20,14 @@ export class Spiel {
     const k = (this.kind = new Figur('kind')); this.szene.add(k.objekt); this.kindGier = 0; this.kindFrei = true; k.blick = new THREE.Vector3(); this.redetNoch = 0; ton.beiReden = (s) => { this.redetNoch = s; };
     this.falter = new Falter('#ffb13d', 0.13); this.szene.add(this.falter.objekt); this.fz = new THREE.Vector3(1, 1, 0); this.falterT = 0;
     this.nest = verschneien(nest(), 0.9); this.szene.add(this.nest); this.matsch = matsch(); this.szene.add(this.matsch);
-    this.hut = new Verkleiden(this); this.buddel = new BuddelPlatz(this); this.koch = new KochPlatz(this); this.mal = new MalPlatz(this); this.krakel = new KrakelSchar(this); this.wetter = new Wetter(this); this.zug = new Zug(this); this.abl = new Ablauf(); this.t = 0; this.ruhe = 0; this.hinweisNr = 0; this.dt = 0; this.pausiert = false; this.vogelT = 3; this.strahl = new THREE.Raycaster(); this.blickT = 0;
+    this.hut = new Verkleiden(this); this.buddel = new BuddelPlatz(this); this.koch = new KochPlatz(this); this.mal = new MalPlatz(this); this.krakel = new KrakelSchar(this); this.wetter = new Wetter(this); this.pfuetzen = new Pfuetzen(this); this.rodel = new SchlittenPlatz(this); this.zug = new Zug(this); this.abl = new Ablauf(); this.t = 0; this.ruhe = 0; this.hinweisNr = 0; this.dt = 0; this.pausiert = false; this.vogelT = 3; this.strahl = new THREE.Raycaster(); this.blickT = 0;
     this.finger = { da: false, x: 0, y: 0, weg: 0, t: 0, dx: 0, dy: 0, vx: 0, vy: 0, taste: null, ray: this.strahl.ray, ndc: new THREE.Vector2(), punkt: new THREE.Vector3() };
-    this.stufen = { ei: new Ei(this), farbe: new Farbwahl(this), heim: new Heim(this), bad: new Bad(this), schlaf: new Schlaf(this), ritt: new Ritt(this), buddeln: new Buddeln(this), suppe: new Suppe(this), malen: new Malen(this), tauchen: new Tauchen(this), rakete: new Rakete(this) }; this.stufe = null; verschneien(this.hut.kiste.objekt, 0.5); this.schnee = new Schnee(this);
+    this.stufen = { ei: new Ei(this), farbe: new Farbwahl(this), heim: new Heim(this), bad: new Bad(this), schlaf: new Schlaf(this), ritt: new Ritt(this), buddeln: new Buddeln(this), suppe: new Suppe(this), malen: new Malen(this), tauchen: new Tauchen(this), rakete: new Rakete(this), schlitten: new Schlittenfahrt(this) }; this.stufe = null; verschneien(this.hut.kiste.objekt, 0.5); this.schnee = new Schnee(this);
     ui.verbinde(this);
   }
   /** ein Zeiger gilt: der zuletzt aufgesetzte (ein aufliegender Handballen stört so nicht) */
   beginn(e, taste) { if (this.finger.da) this.hoch(); this.zeiger = e?.pointerId ?? -1; const b = taste && !e ? this.ui.tasteMitte(taste) : null; this.runter(e?.clientX ?? b?.x ?? 0, e?.clientY ?? b?.y ?? 0, taste); }
-  neu() { this.abl.alleAus(); this.krakel.leeren(); neuAnfangen(this.stand); this.schnee.aus(); this.hut.setze(null); this.hut.weg(); this.buddel.weg(); this.koch.weg(); this.mal.weg(); this.dino.farbe(this.stand.farbe, null); this.wechsel('ei'); }
+  neu() { this.abl.alleAus(); this.krakel.leeren(); neuAnfangen(this.stand); this.schnee.aus(); this.hut.setze(null); this.hut.weg(); this.buddel.weg(); this.koch.weg(); this.mal.weg(); this.pfuetzen.weg(); this.rodel.weg(); this.dino.farbe(this.stand.farbe, null); this.wechsel('ei'); }
   sichern() { sichern(this.stand); }
   // ---- Stufen ----
   /** wohin es beim Laden und nach dem Ausritt geht: ein mitgebrachtes Ei will zuerst ausgebrütet werden */
@@ -74,6 +74,7 @@ export class Spiel {
   _schritt(f, st, d = this.gross) {
     const g = Math.round(klemme(d.groesse, 0, 2)), s = d.bau.s, p = f.p, nass = p.y < SEE.y - 0.12 && Math.hypot(p.x - SEE.x, p.z - SEE.z) < SEE.r * 1.35, se = this.seite(p);
     if (nass) { this.w.see.ring(p.x, p.z, 0.42 * s); this.ton.spiel('platsch', { laut: 0.32 + 0.2 * Math.random(), rate: [1.5, 1.2, 0.95][g], streu: 0.15, seite: se, hall: 0.2 }); this.funken.stoss(12, p.x, SEE.y + 0.1, p.z, { bild: 'tropfen', farbe: ['#dff6ff', '#a9e2f5', '#ffffff'], gr: 0.11 * s, leben: 0.95, v: [0, 2.1 * s, 0], streu: 0.95 * s, g: 9, zieh: 0.3 }, 0.12 * s); if (g === 2) this.kamera.schuettel(0.14); return; }
+    if (this.pfuetzen.an && this.pfuetzen.tritt(p, s, g)) return;
     if (this.schnee.da > 0.35) { this.w.spuren.druck(p.x, p.z, 0.24 * s, 0.6 + 0.4 * st); this.ton.spiel('knirsch', { laut: [0.16, 0.26, 0.42][g], rate: [1.35, 1.05, 0.72][g], seite: se }); }
     this.ton.spiel('schritt' + g, { laut: [0.2, 0.4, 0.8][g] * mische(0.6, 1, st), streu: 0.09, seite: se, hall: [0.04, 0.1, 0.22][g] });
     if (g > 0) this.funken.stoss(g === 2 ? 7 : 3, p.x, p.y + 0.05 * s, p.z, { bild: 'staub', farbe: ['#f2e4bd', '#e2d3a0', '#d9d9a8'], gr: 0.34 * s, leben: 0.9, v: [0, 0.25 * s, 0], streu: 0.42 * s, g: 0, zieh: 2.6, wachs: 1.3, a: 0.42 }, 0.12 * s);
@@ -89,7 +90,7 @@ export class Spiel {
     // Schmetterling
     if (!this.stufe?.falter?.(dt)) { const s = d.bau.s, a = this.t * 0.42, q = this.fz; q.set(d.pos.x + Math.sin(a) * 1.7 * s + Math.sin(a * 2.7) * 0.4 * s, d.pos.y + (1.5 + 0.35 * Math.sin(a * 1.9)) * Math.max(0.6, s), d.pos.z + Math.cos(a * 0.8) * 1.1 * s + 0.4 * s); } this._flieg(dt);
     this.wetter.update(dt); this.schnee.update(dt); d.update(dt); this.zwerg.update(dt); this.stufe?.nach?.(dt); k.update(dt); this.w.fokus.copy(d.pos); this.w.update(dt, d); this.matsch.userData.u.t.value += dt; if (this.stufeName !== 'ritt' && this.matsch.visible) this.matsch.userData.blasen(dt);
-    if (!this.w.buehne) { this.stufen.ritt._enten(dt); this.zug.update(dt); } this.stufen.heim.ball.zeigen(dt); this.hut.zeigen(dt); this.buddel.zeigen(dt); this.koch.zeigen(dt); this.mal.zeigen(dt); this.krakel.zeigen(dt);
+    if (!this.w.buehne) { this.stufen.ritt._enten(dt); this.zug.update(dt); } this.stufen.heim.ball.zeigen(dt); this.hut.zeigen(dt); this.buddel.zeigen(dt); this.koch.zeigen(dt); this.mal.zeigen(dt); this.pfuetzen.zeigen(dt); this.rodel.zeigen(dt); this.krakel.zeigen(dt);
     // Vögel, wenn es hell ist
     this.vogelT -= dt; if (this.vogelT < 0) { this.vogelT = zufall(3.5, 9); if (this.w.himmel.hell > 0.9 && !this.w.buehne) ton.spiel('vogel', { laut: zufall(0.05, 0.13), rate: zufall(0.85, 1.2), seite: zufall(-0.8, 0.8), hall: 0.5 }); }
     ton.takt(); this.ui.update(dt);
