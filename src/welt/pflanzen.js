@@ -64,6 +64,7 @@ function instanzen(g, mat, orte, schatten = false) {
   const m = new THREE.InstancedMesh(g, mat, orte.length); orte.forEach(([x, z, s, w = 0, dy = 0, hell = 1], i) => { o3.position.set(x, hoehe(x, z) - 0.06 * s + dy, z); o3.rotation.set(0, w, 0); o3.scale.setScalar(s); o3.updateMatrix(); m.setMatrixAt(i, o3.matrix); m.setColorAt(i, fa.setRGB(hell * (0.94 + zf() * 0.12), hell, hell * (0.92 + zf() * 0.14))); });
   m.computeBoundingSphere(); m.boundingSphere.radius += 4; m.castShadow = schatten; m.receiveShadow = schatten; return m;
 }
+const FREI = [[40, -4, 11], [29, -12, 12], [-42, -8, 12], [-27, -8, 11]]; // Mitte und Halbmesser baumfreier Plätze
 export function pflanzenBauen() {
   const gr = new THREE.Group(), z = saatZufall(5), frei = (x, zz, r, l) => l.every((q) => (q[0] - x) ** 2 + (q[1] - zz) ** 2 > (r + q[2] * 0.9) ** 2);
   const mat = windig(new THREE.MeshLambertMaterial({ vertexColors: true }), 1), matBlatt = windig(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }), 1.5), matFest = verschneit(new THREE.MeshLambertMaterial({ vertexColors: true }));
@@ -79,10 +80,13 @@ export function pflanzenBauen() {
     if (z() > 0.10 + w * 0.9 + (r > 108 ? 0.35 : 0)) continue; const s = 0.95 + z() * 0.65; if (!frei(x, zz, s * 2.0, alle)) continue;
     const see = Math.hypot(x - SEE.x, zz - SEE.z) < SEE.r * 1.9; setze(x, zz, s, see && z() < 0.7 ? 4 : w > 0.4 ? (z() < 0.42 ? 3 : z() < 0.75 ? 0 : 1) : z() < 0.35 ? 0 : z() < 0.5 ? 1 : z() < 0.55 ? 2 : h > 7 ? 3 : 4);
   }
+  // Platz für Windmühle, Riesenpilze und den Blick darauf; erst hinterher, damit alle anderen Bäume bleiben, wo sie sind
+  const weg = ([x, zz]) => FREI.some(([a, b, q]) => Math.hypot(x - a, zz - b) < q); for (const l of [...nah, ...fern, alle]) for (let i = l.length - 1; i >= 0; i--) if (weg(l[i])) l.splice(i, 1); for (let i = schattenPunkte.length - 1; i >= 0; i--) { const q = schattenPunkte[i], s = q[2] / 1.75; if (weg([q[0] + 1.1 * s, q[1] + 0.8 * s])) schattenPunkte.splice(i, 1); }
   const sektor = (l, n = 6) => { const m = {}; for (const e of l) (m[Math.floor(((Math.atan2(e[1], e[0]) + Math.PI) / 6.2832) * n)] ??= []).push(e); return Object.values(m); };
   sorten.forEach((g, i) => { for (const l of sektor(nah[i])) gr.add(instanzen(g, i === 4 ? matBlatt : mat, l)); if (sortenFern[i]) for (const l of sektor(fern[i])) gr.add(instanzen(sortenFern[i], mat, l)); });
   const bu = [], st = [], pi = [], BU = busch(1), ST = stein(2);
   for (let v = 0; v < 620; v++) { const x = (z() - 0.5) * 220, zz = (z() - 0.5) * 220, r = Math.hypot(x, zz), h = hoehe(x, zz); if (r < 26 || h < SEE.y + 0.5 || Math.hypot(x - FELSEN.x, zz - FELSEN.z) < 13 || (r < 95 && gleisAbstand(x, zz) < 3.6)) continue; const q = z(); if (q < 0.33) bu.push([x, zz, 0.9 + z() * 1.3, z() * 6]); else if (q < 0.5) st.push([x, zz, 0.35 + z() * z() * 2.2, z() * 6]); else if (imWald(x, zz) > 0.3 && pi.length < 90) pi.push([x, zz, 0.8 + z() * 1.6, z() * 6]); }
+  for (const l of [bu, st, pi]) for (let i = l.length - 1; i >= 0; i--) if (FREI.some(([a, b, q]) => Math.hypot(l[i][0] - a, l[i][1] - b) < q * 0.62)) l.splice(i, 1);
   // Lichtung mit dem zweiten Nest: innen frei, hinten Büsche, rundherum Pilze
   for (const l of [bu, st]) for (let i = l.length - 1; i >= 0; i--) if (Math.hypot(l[i][0] - LICHTUNG.x, l[i][1] - LICHTUNG.z) < 8) l.splice(i, 1);
   bu.push(...[[4.2, 3.2, 2.1, 1], [6.1, 0.4, 1.7, 3], [1.2, 5.4, 1.8, 5]].map(([a, b, s, w]) => [LICHTUNG.x + a, LICHTUNG.z + b, s, w])); st.push([LICHTUNG.x + 5.6, LICHTUNG.z + 2.4, 1.0, 2]); pi.push(...[[2.9, 1.3, 2.3], [3.4, 0.5, 1.5], [2.2, 2.5, 1.8], [-0.4, 3.3, 2.1], [3.0, -1.5, 1.7], [-1.3, 3.5, 1.3]].map(([a, b, s], i) => [LICHTUNG.x + a, LICHTUNG.z + b, s, i * 2]));

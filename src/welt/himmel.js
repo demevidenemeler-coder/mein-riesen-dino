@@ -6,7 +6,7 @@ import { fbm } from './gelaende.js';
 // Tageszeiten: 0 Tag, 1 Abend, 2 Nacht, 3 Morgen, 4 Tag
 const Z = [
   { o: '#3f9fe0', m: '#9fdcf0', u: '#fff0c8', sonne: '#fff0cf', si: 3.1, hh: '#d4efff', hb: '#b4b57c', hi: 1.75, nebel: '#c3e8ea', stern: 0, wolke: '#ffffff', ws: '#b9d3e6', sy: 0.85 },
-  { o: '#4b63ac', m: '#f2a38c', u: '#ffd38a', sonne: '#ffcfb4', si: 2.2, hh: '#cfc6ff', hb: '#8aa49a', hi: 2.3, nebel: '#f0bda4', stern: 0.15, wolke: '#ffd2b0', ws: '#b57fa6', sy: 0.36 },
+  { o: '#4b63ac', m: '#f7a78c', u: '#ffd38a', sonne: '#ffb887', si: 2.7, hh: '#e2c4e6', hb: '#b0977e', hi: 2.05, nebel: '#f3bfa2', stern: 0.15, wolke: '#ffd2b0', ws: '#b57fa6', sy: 0.36 },
   { o: '#0f1d4d', m: '#2b4486', u: '#5b73ab', sonne: '#c3d4ff', si: 1.35, hh: '#94a8e0', hb: '#4c6478', hi: 1.85, nebel: '#38538d', stern: 1, wolke: '#5d74b3', ws: '#33467f', sy: 0.7 },
   { o: '#5d95d2', m: '#ffcdb8', u: '#fff0b8', sonne: '#ffd49a', si: 2.7, hh: '#ffe1da', hb: '#9aa86c', hi: 1.55, nebel: '#f8dccb', stern: 0, wolke: '#fff1e4', ws: '#e0b3bd', sy: 0.45 },
 ];
