@@ -30,7 +30,7 @@ export class Schnee {
   /** Grenzen zum Rollen für Radius r: [xMin, xMax, zMin, zMax] */
   feld(r) { const s = this.s, g = Math.round(this.sp.gross.groesse); return [-1.95 * s, (g === 2 ? 2.4 : 2.0) * s, this.sp.platz().kind[1] + 0.2 + r, Math.max(2.15 * s, this.sp.platz().kind[1] + 0.35 + r)]; }
   // ---- Wetterlage ----
-  beginne() { this.sp.pfuetzen.weg(); this.soll = 1; this.dichtZ = 1; this.sd.nochmal(); this.nr = 0; this.phase = 'schneit'; this.klN = 0; this._zwergMuetze(); this.sp.stufen.heim.ball.weg(); this.sp.buddel.weg(); this.sp.koch.an = this.sp.mal.an = this.sp.bahn.an = false; this.sp.ton.hole(['l', 'schnee']); this.flaumZ = 0.85; }
+  beginne() { this.sp.pfuetzen.weg(); this.soll = 1; this.dichtZ = 1; this.sd.nochmal(); this.nr = 0; this.phase = 'schneit'; this.klN = 0; this._zwergMuetze(); this.sp.stufen.heim.ball.weg(); this.sp.buddel.weg(); this.sp.koch.an = this.sp.mal.an = this.sp.bahn.an = this.sp.beet.an = false; this.sp.ton.hole(['l', 'schnee']); this.flaumZ = 0.85; }
   anziehen() { this.klN = 1; const k = this.sp.kind.objekt.position; v.set(k.x, k.y + 1.15, k.z); this.sp.sterne(8, v, 0.1, { g: 0 }); this.sp.ton.spiel('plopp', { laut: 0.5, rate: 1.2 }); this.sp.ton.spiel('funkeln', { laut: 0.25 }); }
   /** nach dem Schneien: die erste Kugel ploppt aus dem Boden */
   los() { this.sp.ton.schleife('schnee', 0); this.dichtZ = 0.2; this.phase = 'rollt'; this.sp.rodel.start(); this.sp.rodel.wackel = 1; this.sp.ton.spiel('bimmel', { laut: 0.35 }); this.neueKugel(); this.sp.ton.musik.spiele('winter'); }

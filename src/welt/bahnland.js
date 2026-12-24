@@ -93,7 +93,7 @@ export function lok() {
 export function wagen(L, f, rand, h = 0.62, muster = 0) { const o = new THREE.Group(), l = [rund(L, 0.22, 1.24, 0.08, 0, 0.52, 0, '#2c5d6b'), rund(L - 0.1, 0.06, 1.16, 0.02, 0, 0.63, 0, '#d99a5b')]; for (const s of [1, -1]) { l.push(rund(L, h, 0.1, 0.045, 0, 0.62 + h / 2, s * 0.63, f), rund(L + 0.08, 0.12, 0.16, 0.05, 0, 0.64 + h, s * 0.63, rand), rund(0.1, h, 1.2, 0.045, s * (L / 2 - 0.05), 0.62 + h / 2, 0, f), rund(0.16, 0.12, 1.34, 0.05, s * (L / 2 - 0.05), 0.64 + h, 0, rand), rohr(0.06, 0.06, 0.34, s * (L / 2 + 0.14), 0.5, 0, '#22303a', 10).rotateZ(0)); const n = Math.round(L / 0.62); for (let i = 0; i < n; i++) { const x = (i + 0.5) * (L / n) - L / 2, y = 0.62 + h / 2; if (muster === 0) l.push(kugel(0.13, x, y, s * 0.68, rand, 1, 1, 0.3, 12)); else if (muster === 1) l.push(...Array.from({ length: 5 }, (_, k) => kugel(0.075, x + Math.cos(k * 1.257) * 0.09, y + Math.sin(k * 1.257) * 0.09, s * 0.68, rand, 1, 1, 0.3, 8)), kugel(0.06, x, y, s * 0.7, '#ffd23f', 1, 1, 0.4, 8)); else l.push(rund(0.07, h * 0.86, 0.05, 0.02, x, y, s * 0.68, rand)); } } o.add(netz(l)); o.userData.raeder = L > 3 ? [L / 2 - 0.6, 0, -L / 2 + 0.6] : [L / 2 - 0.55, -L / 2 + 0.55]; return o; }
 export const heuG = () => netz(Array.from({ length: 9 }, (_, i) => kugel(0.36, -1.15 + i * 0.29, 0.66, (i % 3 - 1) * 0.3, i & 1 ? '#f0c95a' : '#e4b645', 1.2, 0.5, 1, 10)));
 export const raeder = (n) => { const m = new THREE.InstancedMesh(rad4(), BUNT, n); m.frustumCulled = false; m.castShadow = true; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); return m; };
-export { RAD };
+export { RAD, BUNT, GRAS, netz, kasten, rund, rohr, wiegen, reiheI, bueschelG, blumeG, haus, zaun, himmel, regenbogen, wasser };
 
 /** Die ganze Strecke */
 export class Bahnland {

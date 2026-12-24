@@ -1,0 +1,7 @@
+// Werkbank: Riesengarten (npm run dev, dann labor7.html)
+import * as THREE from 'three';
+import { pflanzenBauen } from '../src/welt/pflanzen.js'; void pflanzenBauen;
+import { Gartenland, ORTE, beetKlein } from '../src/welt/gartenland.js';
+const c = document.getElementById('c'), r = new THREE.WebGLRenderer({ canvas: c, antialias: true, preserveDrawingBuffer: true }); r.setSize(1280, 800, false); r.shadowMap.enabled = true; r.toneMapping = THREE.NeutralToneMapping;
+const t0 = performance.now(), b = new Gartenland(), s = b.szene, k = new THREE.PerspectiveCamera(34, 1.6, 0.1, 500), bk = beetKlein(); console.log('bau', Math.round(performance.now() - t0)); s.add(bk); bk.position.set(11.5, 0, 2.6);
+window.b = b; window.zeig = (g, x, y, z, ab, hoch = 0.2, gier = 0, extra = {}) => { b.P.forEach((q, i) => { const w = Array.isArray(g) ? g[i] : g; q.keim.visible = w < 0.35; q.keim.scale.setScalar(0.6 + w * 2); q.o.visible = w > 0.05; if (extra.auf) b.P[3].auf = extra.auf; q.stelle(w, 1, 0, 0.2, 0); b.stellen[i].loch.visible = false; }); for (const q of Object.values(bk.userData).slice(2)) q.stelle(1, 1, 0); b.maus.position.set(ORTE[3], 0.3, 1.75); k.position.set(x + Math.sin(gier) * Math.cos(hoch) * ab, y + Math.sin(hoch) * ab, z + Math.cos(gier) * Math.cos(hoch) * ab); k.lookAt(x, y, z); b.update(0.016, x, k); r.render(s, k); return [r.info.render.calls, r.info.render.triangles]; }; window.fertig = true;

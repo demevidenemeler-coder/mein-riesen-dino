@@ -15,6 +15,7 @@ Es gibt nichts zu lesen, nichts zu verlieren, keine Uhr, keine Werbung und keine
 - **Schneetag:** Trägt die Wolke eine Bommelmütze, bringt sie Schnee. Dann Schneebälle mit dem Finger groß rollen: Aus drei Kugeln wird ein Schnee-Dino. Viermal antippen, und er bekommt Füße, Gesicht, Möhrenzacken und Schal und tanzt. Tippt man auf Wiese oder Himmel, wirft das Kind Schneebälle, und der Dino wirft manchmal zurück. Geschmolzen ist alles nach der nächsten Regenwolke, nach einer Nacht oder nach dem Neustart.
 - **Schlittenfahrt:** Am Schneetag steht ein Schlitten auf der Wiese. Antippen, und es geht durch den Winterwald hinunter. Die Glöckchen auf der Strecke spielen von allein „Jingle Bells“, Bäume gehen im Vorbeifahren an, Schneemänner winken, Hasen hüpfen mit. Tippen lässt den Schlitten springen, noch ein Tipp in der Luft dreht ihn einmal rundherum. Unten landen alle im Schneehaufen, man gräbt den Dino aus, und der große Baum leuchtet in immer neuen Farben. Man kann nichts falsch machen, der Schlitten kommt auch ohne Tippen an.
 - **Zugfahrt mit den Tieren:** Auf der Wiese steht eine kleine Lok. Antippen, alle steigen ein, das Kind fährt. Unterwegs warten Kuh, Schwein, Schaf und eine Entenfamilie und wollen mit. Mit jedem Tier wächst das Lied „Old MacDonald“ um einen Laut. Es geht durch einen Glitzertunnel, über eine Brücke, am See entlang und unter dem Regenbogen durch bis zum Bauernhof. Dort singen alle zusammen, und jeder Tipp auf ein Tier spielt den nächsten Ton. Tippen während der Fahrt lässt die Lok tuten; am Berg hilft es beim Schieben.
+- **Riesengarten:** Auf der Wiese ist ein kleines Beet. Antippen, dann sät das Kind fünf Samen und der Dino trinkt sich am Wasserfass voll. Finger aufs Beet halten: Der Dino spritzt Wasser dorthin und alles wird riesig: Erdbeeren, Sonnenblume, Möhren, ein Kürbis mit Tür und eine Rübe. Die Rübe sitzt fest. Mit jedem Tipp ziehen alle am Seil, erst das Kind, dann Schwein, Schaf und Dino. Aber erst als die kleine Maus mithilft, macht es plopp. Danach wird getanzt, genascht und gespritzt, und wer in den Himmel spritzt, bekommt einen Regenbogen.
 - **Buddeln:** den kleinen Sandhaufen antippen und den Sand mit dem Finger wegschieben. Darin stecken acht Schätze, die danach im Regal stehen und beim Antippen etwas machen. Manchmal kommt ein Maulwurf oder eine Wasserquelle zum Vorschein. Ist alles gefunden, schiebt der Dino den Haufen wieder zusammen.
 - **Zaubersuppe:** den lila Topf antippen, drei Zutaten hineinwerfen und mit dem Finger umrühren. Der Dino schlürft die Suppe, und dann passiert etwas: Mit der Wolke schwebt er, mit dem Lolli wird er regenbogenbunt, mit dem Keks winzig und riesig, mit dem Stern leuchtet er in der Nacht, mit der Chili niest er Funken und mit dem Tropfen kommen Seifenblasen. Alles lässt sich mischen, drei gleiche Zutaten wirken besonders stark. Danach ist er wieder wie vorher.
 - **Malen:** die Staffelei antippen, eine Farbe nehmen und mit dem Finger irgendetwas kritzeln. Tippt man den Dino an, pustet er das Bild auf wie einen Luftballon: Nach drei Pustern hat es Augen und Füße, hüpft vom Blatt und singt sein eigenes Lied. Dann spielen beide zusammen, als Ball, als Hut oder beim Tanzen. Die zwei neuesten Bilder wohnen auf der Wiese, dreimal antippen startet ein Spiel. Die letzten sechs Bilder bleiben gespeichert.
@@ -32,7 +33,7 @@ Die fertige Fassung ist eine einzige Datei: `spiel/index.html`. Doppelklick gen�
 
 ## Auf dem Tablet spielen
 
-Am einfachsten den Link oben im Browser des Tablets öffnen, das Tablet quer halten und auf das Ei mit dem Dreieck tippen. Zum Laden wird Internet gebraucht (8 MB).
+Am einfachsten den Link oben im Browser des Tablets öffnen, das Tablet quer halten und auf das Ei mit dem Dreieck tippen. Zum Laden wird Internet gebraucht (gut 10 MB).
 
 Ohne Internet geht es über den Rechner. Rechner und Tablet müssen im selben WLAN sein.
 
@@ -47,7 +48,7 @@ Ohne Internet geht es über den Rechner. Rechner und Tablet müssen im selben WL
 
 Ist die Seite einmal geladen, läuft das Spiel ohne Netz weiter, bis der Browser geschlossen wird. Findet das Tablet die Seite nicht, blockiert meist die Firewall des Rechners den Anschluss (die Zahl hinter dem Doppelpunkt).
 
-Ganz ohne Rechner: `spiel/index.html` (8 MB) aufs Tablet kopieren und dort mit Chrome oder Edge öffnen. Manche Browser merken sich bei kopierten Dateien den Spielstand nicht. Dann ist der Weg über `npm start` besser.
+Ganz ohne Rechner: `spiel/index.html` (gut 10 MB) aufs Tablet kopieren und dort mit Chrome oder Edge öffnen. Manche Browser merken sich bei kopierten Dateien den Spielstand nicht. Dann ist der Weg über `npm start` besser.
 
 ## Für Eltern
 
@@ -59,7 +60,7 @@ Damit das Kind nicht aus dem Spiel wischt, hilft die App-Fixierung des Tablets (
 
 ## Die Stimme des Kindes
 
-Alle 361 Sätze sind eingesprochen, von der freien deutschen Frauenstimme „Kerstin“ (Computerstimme Piper), etwas höher gestellt. Die Aufnahmen stecken mit in der Spieldatei und brauchen kein Internet. Das Spiel ist auch ohne Sprache zu verstehen, weil eine Hand und Bilder zeigen, was zu tun ist.
+Alle 394 Sätze sind eingesprochen, von der freien deutschen Frauenstimme „Kerstin“ (Computerstimme Piper), etwas höher gestellt. Die Aufnahmen stecken mit in der Spieldatei und brauchen kein Internet. Das Spiel ist auch ohne Sprache zu verstehen, weil eine Hand und Bilder zeigen, was zu tun ist.
 
 Die Sätze stehen in `stimme/zeilen.json`, jeder mit einem Namen. Zu jedem Namen gehört eine Aufnahme, zum Beispiel `stimme/ei_schau.mp3`.
 
@@ -97,7 +98,7 @@ npm install
 
 Wo was steht:
 
-- `src/spiel/`: Ablauf und Spielszenen (Ei, Farbwahl, Zuhause, Ball, Hüte, Wetter, Schneetag, Buddeln, Zaubersuppe, Bad, Schlaf, Ausritt, Zug, Springbrunnen, zweites Ei, Geschwisterchen, Sternbilder, Tauchen, Mondflug, Pfützen, Schlittenfahrt, Zugfahrt mit Tieren)
+- `src/spiel/`: Ablauf und Spielszenen (Ei, Farbwahl, Zuhause, Ball, Hüte, Wetter, Schneetag, Buddeln, Zaubersuppe, Bad, Schlaf, Ausritt, Zug, Springbrunnen, zweites Ei, Geschwisterchen, Sternbilder, Tauchen, Mondflug, Pfützen, Schlittenfahrt, Zugfahrt mit Tieren, Riesengarten)
 - `src/dino/`: Dino mit Skelett, Haut, Augen und Bewegungen
 - `src/welt/`: Landschaft, Pflanzen, Himmel, Wasser, Gegenstände
 - `src/ton/`: Klänge und Musik

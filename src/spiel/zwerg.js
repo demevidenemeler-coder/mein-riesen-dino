@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { Dino } from '../dino/dino.js';
+import { gland } from '../welt/gartenland.js';
 import { hoehe } from '../welt/gelaende.js';
 import { klemme, mische, naehern, weich, winkel, zufall, waehle } from '../mathe.js';
 import { Ablauf } from './ablauf.js';
@@ -171,6 +172,7 @@ export class Zwerg {
   /** auf dem eigenen kleinen Schlitten hinterher */
   _schlitten() { const d = this.d, i = this.sp.stand.klein.groesse, b = this.sp.stufen.schlitten; d.extra *= [0.5, 0.56, 0.62][i] / d.bau.s; d.setzeGroesse(d.groesse); this.sp.w.buehne.add(d.objekt); d.pflege.fill(0); d.pflegeZeigen(); d.haltung('liegt', 60); d.wedeln = 1; b._stellen(0); for (let k = 0; k < 20; k++) d.update(1 / 60); }
   /** im rosa Wagen gleich hinter der Lok */
+  _garten() { const d = this.d, i = this.sp.stand.klein.groesse; d.extra *= [0.6, 0.68, 0.76][i] / d.bau.s; d.setzeGroesse(d.groesse); this.sp.w.buehne.add(d.objekt); d.pflege.fill(0); d.pflegeZeigen(); d.boden = gland; d.setzePosition(-6.0, 3.0, 0.9); d.haltung('steht', 60); d.wedeln = 1; for (let k = 0; k < 20; k++) d.update(1 / 60); }
   _zugfahrt() { const d = this.d, i = this.sp.stand.klein.groesse, b = this.sp.stufen.zugfahrt; d.extra *= [0.6, 0.68, 0.76][i] / d.bau.s; d.setzeGroesse(d.groesse); this.sp.w.buehne.add(d.objekt); d.pflege.fill(0); d.pflegeZeigen(); d.haltung('liegt', 60); d.wedeln = 1; b._reihe(); b._stellen(0); b._kamera(true); for (let k = 0; k < 20; k++) d.update(1 / 60); }
   _tauchen() { const d = this.d, i = this.sp.stand.klein.groesse, sz = this.sp.stufen.tauchen; d.extra *= [0.5, 0.58, 0.66][i] / d.bau.s; d.setzeGroesse(d.groesse); this.sp.w.buehne.add(d.objekt); sz.zp = null; d.pflege.fill(0); d.pflegeZeigen(); d.haltung('schwimmt', 60); d.wedeln = 1; sz._zwerg(0.001); for (let k = 0; k < 20; k++) d.update(1 / 60); }
   _buddeln() {
