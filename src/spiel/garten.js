@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { jeder } from '../welt/netze.js';
 import { RF } from '../dino/dino.js';
 import { Gartenland, gland, ORTE, ERDE, FASS, SACK, beetKlein } from '../welt/gartenland.js';
 import { schwein, schaf, hund, katze } from '../welt/hoftiere.js';
@@ -26,10 +27,11 @@ export class GartenPlatz {
 /** Riesengarten: säen, gießen, und dann ziehen alle zusammen die Rübe heraus */
 export class Garten {
   constructor(sp) { this.sp = sp; this.pi = null; this.phase = null; }
-  _bau() {
-    if (this.pi) return; const p = (this.pi = new Gartenland()), s = p.szene, T = (o, laut, h) => { s.add(o); o.rotation.order = 'YXZ'; return { o, laut, h, x: 0, y: 0, zz: 0, gier: 0, roll: 0, hopp: 0, vh: 0, druck: 0, sing: 0, zieht: 0, da: false }; }; this.TT = [[T(schwein(), 'grunz', 1.1), T(schaf(), 'maeh', 1.1)], [T(hund(), 'wuff', 1.2), T(katze(), 'miau', 1.2)]]; this.T = this.TT[0]; for (const b of p.bewohner) { b.scale.setScalar(1.25); b.rotation.order = 'YXZ'; }
-    this.tuete = SAMEN.map((l) => l.map((f, i) => { const m = netz([kugel(0.15, 0, 0, 0, f, i === 1 ? 0.65 : 0.85, 1.15, 0.8, 14), kugel(0.045, 0.05, 0.08, 0.1, '#ffffff', 1, 1, 0.5, 8)]); m.visible = false; s.add(m); return m; })); this.samen = this.tuete[0];
-    this.knoten = netz([farbig(new THREE.TorusGeometry(0.34, 0.06, 8, 26).rotateX(Math.PI / 2), '#e6c07a', 0.8), farbig(new THREE.TorusGeometry(0.33, 0.06, 8, 26).rotateX(Math.PI / 2 + 0.14).translate(0, 0.11, 0), '#d8ad62', 0.8)]); this.knoten.visible = false; s.add(this.knoten); this.ziel = new THREE.Vector3(); this.zielA = new THREE.Vector3(); this.seilP = Array.from({ length: 9 }, () => new THREE.Vector3());
+  _bau() { for (const _ of (this.baut ??= this.bauen())); }
+  *bauen() {
+    const p = (this.pi = new Gartenland(true)); yield; yield* p.bauen(); const s = p.szene, T = (o, laut, h) => { s.add(o); o.rotation.order = 'YXZ'; return { o, laut, h, x: 0, y: 0, zz: 0, gier: 0, roll: 0, hopp: 0, vh: 0, druck: 0, sing: 0, zieht: 0, da: false }; }; this.TT = [[T(schwein(), 'grunz', 1.1), T(schaf(), 'maeh', 1.1)], [T(hund(), 'wuff', 1.2), T(katze(), 'miau', 1.2)]]; yield; this.T = this.TT[0]; for (const b of p.bewohner) { yield; b.scale.setScalar(1.25); b.rotation.order = 'YXZ'; }
+    this.tuete = yield* jeder(SAMEN, (l) => jeder(l, (f, i) => { const m = netz([kugel(0.15, 0, 0, 0, f, i === 1 ? 0.65 : 0.85, 1.15, 0.8, 14), kugel(0.045, 0.05, 0.08, 0.1, '#ffffff', 1, 1, 0.5, 8)]); m.visible = false; s.add(m); return m; })); this.samen = this.tuete[0];
+    this.knoten = netz([farbig(new THREE.TorusGeometry(0.34, 0.06, 8, 26).rotateX(Math.PI / 2), '#e6c07a', 0.8), farbig(new THREE.TorusGeometry(0.33, 0.06, 8, 26).rotateX(Math.PI / 2 + 0.14).translate(0, 0.11, 0), '#d8ad62', 0.8)]); yield; this.knoten.visible = false; s.add(this.knoten); this.ziel = new THREE.Vector3(); this.zielA = new THREE.Vector3(); this.seilP = Array.from({ length: 9 }, () => new THREE.Vector3());
   }
   get lebtKl() { const z = this.sp.zwerg; return z.lebt && z.d; }
   start() {

@@ -24,7 +24,7 @@ async function los() {
   let laeuft = false, alt = 0, roh = 0; const takte = new Float32Array(24).fill(16.7), sort = new Float32Array(24); let ti = 0, takt = 16.7; const bild = (jetzt) => {
     requestAnimationFrame(bild); if (!sichtbar || sp.hand) return; // Wie schnell ist der Bildschirm? Bei 120 oder 144 Hz genügt jedes zweite Bild, und zwar gleichmäßig
     if (roh) { takte[ti++ % 24] = Math.min(jetzt - roh, 40); if (ti % 12 === 0) { sort.set(takte); sort.sort(); takt = sort[6]; } } roh = jetzt; const ms = alt ? jetzt - alt : 16.7;
-    if (takt < 10 && ms < takt * 1.5) return; alt = jetzt; if (!sp.pausiert) sp.update(Math.min(ms / 1000, 0.05)); else ton.takt(); sp.w.zeichnen(); messen(ms);
+    if (takt < 10 && ms < takt * 1.5) return; alt = jetzt; if (!sp.pausiert) sp.update(Math.min(ms / 1000, 0.05)); else ton.takt(); sp.w.zeichnen(); messen(ms); if (!laeuft) sp.vorbau.weiter(22); else if (sp.ruhe > 1.5 && !sp.finger.da && !sp.wechselt && ms < 20) sp.vorbau.weiter(4);
   };
   // ---- Los geht es ----
   { const s = sp.zuhause(); sp.setze(s, s === 'heim' ? { wieder: true } : undefined); }

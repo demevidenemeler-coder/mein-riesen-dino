@@ -18,3 +18,5 @@ export function verein(liste) {
   const aus = new THREE.BufferGeometry(); for (const k of nam) { const v = liste[0].attributes[k], s = v.itemSize, a = new v.array.constructor(n * s); let o = 0; for (const { g, erst, z } of teile) { const q = g.attributes[k]; if (!q) { console.error('verein: fehlt', k); return null; } if (!erst) a.set(z * s === q.array.length ? q.array : q.array.subarray(0, z * s), o); else { const r = q.array; for (let i = 0; i < z; i++) for (let j = 0, e = erst[i] * s, p = o + i * s; j < s; j++) a[p + j] = r[e + j]; } o += z * s; } aus.setAttribute(k, new THREE.BufferAttribute(a, s, v.normalized)); }
   const I = n > 65535 ? new Uint32Array(ni) : new Uint16Array(ni); let o = 0, b = 0; for (const { I: q, z } of teile) { for (let i = 0; i < q.length; i++) I[o++] = q[i] + b; b += z; } aus.setIndex(new THREE.BufferAttribute(I, 1)); return aus;
 }
+/** wie map, aber mit einer Pause nach jedem Teil; f darf selbst wieder stückweise bauen */
+export function* jeder(l, f) { const a = []; let i = 0; for (const x of l) { let r = f(x, i++, l); if (typeof r?.next === 'function') r = yield* r; a.push(r); yield; } return a; }

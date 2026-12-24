@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { jeder } from '../welt/netze.js';
 import { Riff, Krake, qualle, muschel, kugelfisch, seepferd, wal, schwarmNetz, blasenNetz, FORMEN, taucherbrille, schnorchel, std, topf, grund, Y, WEIT, HOCH } from '../welt/riff.js';
 import { klemme, mische, naehern, weich, winkel, zufall, waehle } from '../mathe.js';
 import { hoehe } from '../welt/gelaende.js';
@@ -11,12 +12,13 @@ const BUNT = { zieht: ['#ffb21f', '#ff7a2e', '#ffd84a', '#ff5f7a'], herz: ['#ff4
 /** Tauchen im bunten Riff: Dino und Kind schwimmen dem Finger nach, am Ende bringt der Wal sie nach Hause */
 export class Tauchen {
   constructor(sp) { this.sp = sp; this.riff = null; this.p = new THREE.Vector3(); this.vor = new THREE.Vector3(); this.ziel = new THREE.Vector3(); this.phase = null; }
-  _bau() {
-    if (this.riff) return; const r = (this.riff = new Riff()), g = r.g; this.q = QUALLEN.map(([x, y, f, t], i) => { const o = qualle(f); g.add(o); return { o, x, y, f, t: midi(t), ph: i * 1.9, dr: 0, drV: 0, zu: 0, p: new THREE.Vector3(x, y, 0) }; });
-    this.mu = MUSCHELN.map(([x, f, i, t]) => { const o = muschel(f, i), z = -0.35; o.position.set(x, grund(x, z) + 0.14, z); o.rotation.set(0.3, 0.12, 0); o.scale.setScalar(1.08); g.add(o); return { o, t: midi(t), auf: 0, aufV: 0, soll: 0, p: o.position.clone().setY(o.position.y + 0.7) }; });
-    this.kr = new Krake(); this.tp = topf(); this.tp.position.set(TOPF[0], grund(...TOPF) - 0.12, TOPF[1]); g.add(this.tp, this.kr.o); this.kf = kugelfisch(); g.add(this.kf); this.sf = [['#ffa93a', '#fff0a8', 1.0], ['#ff7fb8', '#ffe0ee', 0.5], ['#8f8bff', '#e4dcff', 0.46], ['#4fd0c0', '#dcfff2', 0.42]].map(([a, b, gr], i) => { const o = seepferd(a, b); g.add(o); return { o, i, gr, p: new THREE.Vector3(), g: 1, seit: 1, loop: 0, q: 0 }; }); this.wal = wal(); g.add(this.wal); this.wal.visible = false;
-    this.fi = schwarmNetz(N); g.add(this.fi); this.fp = Array.from({ length: N }, (_, i) => ({ p: new THREE.Vector3(), v: new THREE.Vector3(), gier: 0, a: i * 2.4, r: 0.35 + 1.15 * Math.sqrt((i + 0.5) / N), h: Math.sin(i * 5.3), c: new THREE.Color(), g: 0.36 + 0.1 * Math.sin(i * 3.7) }));
-    this.bl = blasenNetz(NB); g.add(this.bl); this.bp = Array.from({ length: NB }, () => ({ p: new THREE.Vector3(), r: 0, t: 0, da: false })); this.brille = taucherbrille(); this.schn = schnorchel(); this.formP = {}; for (const f in FORMEN) this.formP[f] = FORMEN[f](N);
+  _bau() { for (const _ of (this.baut ??= this.bauen())); }
+  *bauen() {
+    const r = (this.riff = new Riff(true)); yield; yield* r.bauen(); const g = r.g; this.q = yield* jeder(QUALLEN, ([x, y, f, t], i) => { const o = qualle(f); g.add(o); return { o, x, y, f, t: midi(t), ph: i * 1.9, dr: 0, drV: 0, zu: 0, p: new THREE.Vector3(x, y, 0) }; });
+    this.mu = yield* jeder(MUSCHELN, ([x, f, i, t]) => { const o = muschel(f, i), z = -0.35; o.position.set(x, grund(x, z) + 0.14, z); o.rotation.set(0.3, 0.12, 0); o.scale.setScalar(1.08); g.add(o); return { o, t: midi(t), auf: 0, aufV: 0, soll: 0, p: o.position.clone().setY(o.position.y + 0.7) }; });
+    this.kr = new Krake(); yield; this.tp = topf(); yield; this.tp.position.set(TOPF[0], grund(...TOPF) - 0.12, TOPF[1]); yield; g.add(this.tp, this.kr.o); this.kf = kugelfisch(); yield; g.add(this.kf); this.sf = yield* jeder([['#ffa93a', '#fff0a8', 1.0], ['#ff7fb8', '#ffe0ee', 0.5], ['#8f8bff', '#e4dcff', 0.46], ['#4fd0c0', '#dcfff2', 0.42]], ([a, b, gr], i) => { const o = seepferd(a, b); g.add(o); return { o, i, gr, p: new THREE.Vector3(), g: 1, seit: 1, loop: 0, q: 0 }; }); this.wal = wal(); yield; g.add(this.wal); this.wal.visible = false;
+    this.fi = schwarmNetz(N); yield; g.add(this.fi); this.fp = Array.from({ length: N }, (_, i) => ({ p: new THREE.Vector3(), v: new THREE.Vector3(), gier: 0, a: i * 2.4, r: 0.35 + 1.15 * Math.sqrt((i + 0.5) / N), h: Math.sin(i * 5.3), c: new THREE.Color(), g: 0.36 + 0.1 * Math.sin(i * 3.7) }));
+    this.bl = blasenNetz(NB); yield; g.add(this.bl); this.bp = Array.from({ length: NB }, () => ({ p: new THREE.Vector3(), r: 0, t: 0, da: false })); this.brille = taucherbrille(); yield; this.schn = schnorchel(); yield; this.formP = {}; for (const f in FORMEN) this.formP[f] = FORMEN[f](N);
   }
   start() {
     this._bau(); const sp = this.sp, d = sp.dino, g = (this.g = Math.round(d.groesse)), self = this, sz = this.riff.szene; sp.stufen.heim.ball.weg(); sp.hut.weg(); sp.buddel.weg(); sp.koch.weg(); sp.mal.weg();

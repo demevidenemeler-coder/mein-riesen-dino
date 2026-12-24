@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { jeder } from '../welt/netze.js';
 import { Pizzaland, pland, ofenKlein, kochmuetze, BELAG, FORMEN, KEILE, DA, RP, BRETT, TISCH, OFEN, IMOFEN, SOSSE, HOCKER } from '../welt/pizzaland.js';
 import { kuh, schwein, schaf, hund, elefant, katze } from '../welt/hoftiere.js';
 import { Fest } from './fest.js';
@@ -28,9 +29,10 @@ export class PizzaPlatz {
 /** Pizza: kneten, hochwerfen, Soße, Käse, belegen, Feuer, backen, schneiden und zusammen essen */
 export class Pizza extends Fest {
   constructor(sp) { super(sp); this.land = pland; }
-  _bau() {
-    if (this.pi) return; const p = (this.pi = new Pizzaland()), s = p.szene; this.TT = WER.map((l) => l.map(([name, bau, laut, hy, h]) => { const o = bau(), hu = kochmuetze(); hu.position.set(0, hy - 0.05, 0); hu.rotation.set(-0.12, 0, 0.1); hu.scale.setScalar(0.92); o.userData.kopf.add(hu); s.add(o); o.rotation.order = 'YXZ'; o.visible = false; o.userData.dreck?.forEach((q) => { q.visible = false; }); o.scale.setScalar(GAST); return { o, name, laut, h: h * GAST, x: 0, y: 0, zz: 0, gier: 0, hopp: 0, vh: 0, druck: 0, sing: 0, da: false, isst: 0 }; }));
-    this.dHut = kochmuetze(); this.dHut.position.set(0, 0.44, 0.05); this.dHut.rotation.set(-0.14, 0, 0.1); this.dHut.scale.setScalar(1.25); this.kHut = kochmuetze(); this.klHut = kochmuetze(); this.klHut.scale.setScalar(1.2);
+  _bau() { for (const _ of (this.baut ??= this.bauen())); }
+  *bauen() {
+    const p = (this.pi = new Pizzaland(true)); yield; yield* p.bauen(); const s = p.szene; this.TT = yield* jeder(WER, (l) => jeder(l, ([name, bau, laut, hy, h]) => { const o = bau(), hu = kochmuetze(); hu.position.set(0, hy - 0.05, 0); hu.rotation.set(-0.12, 0, 0.1); hu.scale.setScalar(0.92); o.userData.kopf.add(hu); s.add(o); o.rotation.order = 'YXZ'; o.visible = false; o.userData.dreck?.forEach((q) => { q.visible = false; }); o.scale.setScalar(GAST); return { o, name, laut, h: h * GAST, x: 0, y: 0, zz: 0, gier: 0, hopp: 0, vh: 0, druck: 0, sing: 0, da: false, isst: 0 }; }));
+    this.dHut = kochmuetze(); yield; this.dHut.position.set(0, 0.44, 0.05); this.dHut.rotation.set(-0.14, 0, 0.1); this.dHut.scale.setScalar(1.25); this.kHut = kochmuetze(); yield; this.klHut = kochmuetze(); yield; this.klHut.scale.setScalar(1.2);
   }
   start() {
     this._bau(); const sp = this.sp, d = sp.dino, g = (this.g = Math.round(d.groesse)), p = this.pi, sz = p.szene, k = sp.kind, nr = sp.stand.pizzen ?? 0; this.satz = nr % 2; this.form = nr % 3; this.F = FORMEN[this.form]; sp.stand.pizzen = nr + 1; sp.sichern(); this.T = this.TT[this.satz]; this.D = BELAG[this.satz]; this.N = p.belag[this.satz]; sp.stufen.heim.ball.weg(); sp.hut.weg();

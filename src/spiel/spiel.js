@@ -10,6 +10,7 @@ import { Ablauf } from './ablauf.js';
 import { sichern, neuAnfangen } from './stand.js';
 import { Ei } from './ei.js'; import { Pizza, PizzaPlatz } from './pizza.js'; import { Farbwahl } from './farbwahl.js'; import { Heim } from './heim.js'; import { Bad } from './bad.js'; import { Schlaf } from './schlaf.js'; import { Ritt } from './ritt.js'; import { Besuch } from './besuch.js';
 import { Verkleiden } from './verkleiden.js'; import { Wetter } from './wetter.js'; import { Pfuetzen } from './pfuetzen.js'; import { Zug } from './zug.js'; import { Zwerg } from './zwerg.js'; import { Schnee } from './schnee.js'; import { Buddeln, BuddelPlatz } from './buddeln.js'; import { Suppe, KochPlatz } from './suppe.js'; import { Malen, MalPlatz } from './malen.js'; import { KrakelSchar } from './krakel.js'; import { Tauchen } from './tauchen.js'; import { Rakete } from './rakete.js'; import { Schlittenfahrt, SchlittenPlatz } from './schlitten.js'; import { Zugfahrt, BahnPlatz } from './zugfahrt.js'; import { Garten, GartenPlatz } from './garten.js'; import { Fest, FestPlatz } from './fest.js'; import { verschneien } from '../welt/schnee.js';
+import { Vorbau } from './vorbau.js';
 
 const TEMPO = [2.0, 1.4, 1.35]; // Körperlängen je Sekunde
 const v = new THREE.Vector3(), v2 = new THREE.Vector3();
@@ -24,7 +25,7 @@ export class Spiel {
     this.besuch = new Besuch(this); this.hut = new Verkleiden(this); this.buddel = new BuddelPlatz(this); this.koch = new KochPlatz(this); this.mal = new MalPlatz(this); this.krakel = new KrakelSchar(this); this.wetter = new Wetter(this); this.pfuetzen = new Pfuetzen(this); this.rodel = new SchlittenPlatz(this); this.bahn = new BahnPlatz(this); this.beet = new GartenPlatz(this); this.feier = new FestPlatz(this); this.ofen = new PizzaPlatz(this); this.zug = new Zug(this); this.abl = new Ablauf(); this.t = 0; this.ruhe = 0; this.hinweisNr = 0; this.dt = 0; this.pausiert = false; this.vogelT = 3; this.strahl = new THREE.Raycaster(); this.blickT = 0;
     this.finger = { da: false, x: 0, y: 0, weg: 0, t: 0, dx: 0, dy: 0, vx: 0, vy: 0, taste: null, ray: this.strahl.ray, ndc: new THREE.Vector2(), punkt: new THREE.Vector3() };
     this.stufen = { ei: new Ei(this), farbe: new Farbwahl(this), heim: new Heim(this), bad: new Bad(this), schlaf: new Schlaf(this), ritt: new Ritt(this), buddeln: new Buddeln(this), suppe: new Suppe(this), malen: new Malen(this), tauchen: new Tauchen(this), rakete: new Rakete(this), schlitten: new Schlittenfahrt(this), zugfahrt: new Zugfahrt(this), garten: new Garten(this), fest: new Fest(this), pizza: new Pizza(this) }; this.stufe = null; verschneien(this.hut.kiste.objekt, 0.5); this.schnee = new Schnee(this);
-    ui.verbinde(this);
+    this.vorbau = new Vorbau(this); ui.verbinde(this);
   }
   /** ein Zeiger gilt: der zuletzt aufgesetzte (ein aufliegender Handballen stört so nicht) */
   beginn(e, taste) { if (this.finger.da) this.hoch(); this.zeiger = e?.pointerId ?? -1; const b = taste && !e ? this.ui.tasteMitte(taste) : null; this.runter(e?.clientX ?? b?.x ?? 0, e?.clientY ?? b?.y ?? 0, taste); }

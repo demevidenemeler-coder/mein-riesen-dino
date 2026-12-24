@@ -21,8 +21,9 @@ export class SchlittenPlatz {
 /** Schlittenfahrt: hinunter durch den Winterwald, die Glöckchen auf der Strecke spielen das Lied */
 export class Schlittenfahrt {
   constructor(sp) { this.sp = sp; this.pi = null; this.phase = null; this.hist = []; }
-  _bau() {
-    if (this.pi) return; const p = (this.pi = new Piste()), g = p.g; this.sl = schlitten(); this.sl.rotation.order = 'YXZ'; g.add(this.sl); this.kl = schlitten('#2f9aa0', '#fff0d0', 2.1, 0.44); this.kl.rotation.order = 'YXZ'; g.add(this.kl); this.seil = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 1, 7).rotateZ(Math.PI / 2), new THREE.MeshStandardMaterial({ color: '#ffd257', roughness: 0.8 })); this.seil.castShadow = true; g.add(this.seil); this.gl = glocken(NG); g.add(this.gl); this.gs = Array.from({ length: NG }, () => ({ i: -1, z: 'aus', y: 0, t: 0 }));
+  _bau() { for (const _ of (this.baut ??= this.bauen())); }
+  *bauen() {
+    const p = (this.pi = new Piste(true)); yield; yield* p.bauen(); const g = p.g; this.sl = schlitten(); yield; this.sl.rotation.order = 'YXZ'; g.add(this.sl); this.kl = schlitten('#2f9aa0', '#fff0d0', 2.1, 0.44); yield; this.kl.rotation.order = 'YXZ'; g.add(this.kl); this.seil = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 1, 7).rotateZ(Math.PI / 2), new THREE.MeshStandardMaterial({ color: '#ffd257', roughness: 0.8 })); this.seil.castShadow = true; g.add(this.seil); this.gl = glocken(NG); yield; g.add(this.gl); this.gs = Array.from({ length: NG }, () => ({ i: -1, z: 'aus', y: 0, t: 0 }));
   }
   start() {
     this._bau(); const sp = this.sp, d = sp.dino, g = (this.g = Math.round(d.groesse)), p = this.pi, sz = p.szene, self = this; sp.stufen.heim.ball.weg(); sp.hut.weg();
