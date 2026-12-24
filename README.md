@@ -55,7 +55,9 @@ Ganz ohne Rechner: `spiel/index.html` (gut 10 MB) aufs Tablet kopieren und dort 
 
 ## Für Eltern
 
-Oben rechts **etwa zwei Sekunden gedrückt halten**. Dort gibt es Lautstärke, Musik, die Stimme des Kindes und „Spiel neu beginnen“.
+Oben rechts **etwa zwei Sekunden gedrückt halten**. Dort gibt es Lautstärke, Musik, die Stimme des Kindes, die Bildschärfe und „Spiel neu beginnen“.
+
+**Bildschärfe:** Das Spiel stellt sich selbst so scharf ein, wie es auf dem Gerät flüssig läuft. Mit dem Haken „Immer volle Schärfe“ nutzt es immer die ganze Auflösung, dann kann es auf schwächeren Geräten ruckeln. Darunter steht, mit wie vielen Bildpunkten das Spiel gerade läuft.
 
 Der Spielstand liegt nur im Browser des Geräts. Es werden keine Daten verschickt.
 

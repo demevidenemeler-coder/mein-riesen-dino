@@ -17,7 +17,7 @@ export class Welt {
   /** Maßstab der Umgebung an den Dino anpassen (s = Weltgröße des Dinos) */
   massstab(s, gross) { wind.uKachel.value = s > 2.2 ? 70 : gross > 1.5 ? 46 : gross > 0.5 ? 34 : 20; wind.uGras.value = s > 2.2 ? 1.8 : gross > 1.5 ? 1.24 : gross > 0.5 ? 1.0 : 0.68; this.pflanzen.klein.visible = gross < 1.5; }
   /** Reserve für schwache Geräte, Schritt für Schritt: kleinere Schattenkarte, dann lichteres Gras */
-  sparen() { const s = this.himmel.sonne.shadow, n = (this.gespart = (this.gespart ?? 0) + 1), w = this.wiese; if (n === 1) { s.mapSize.set(512, 512); s.map?.dispose(); s.map = null; } else if (n === 2) w.dichte = 0.66; else if (n === 3) w.dichte = 0.42; this.frisch = true; }
+  sparen(n) { const s = this.himmel.sonne.shadow, g = n ? 512 : (this.schattenG ??= s.mapSize.x); this.schattenG ??= s.mapSize.x; this.gespart = n; if (s.mapSize.x !== g) { s.mapSize.set(g, g); s.map?.dispose(); s.map = null; } this.wiese.dichte = [1, 1, 0.66, 0.42][n]; this.frisch = true; }
   groesse(b, h, pr) { this.r.setPixelRatio(pr); this.r.setSize(b, h, false); this.kamera.c.aspect = b / h; this.kamera.c.updateProjectionMatrix(); const px = (h * pr) / (2 * Math.tan((17 * Math.PI) / 180)); this.funken.u.px.value = px; this.himmel.gu.px.value = px; }
   update(dt, dino) {
     wind.uZeit.value += dt; this.kamera.update(dt); const c = this.kamera.c, p = this.kamera.p;

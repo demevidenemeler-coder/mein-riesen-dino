@@ -1,7 +1,9 @@
+import './welt/milde.js';
 import { Ton } from './ton/ton.js';
 import { Ui } from './ui/ui.js';
 import { Spiel } from './spiel/spiel.js';
 import { laden } from './spiel/stand.js';
+import { Schaerfe } from './schaerfe.js';
 
 const leinwand = document.getElementById('welt'), uiW = document.getElementById('ui'), ladenE = document.getElementById('laden');
 const stand = laden(), TEST = location.hash.includes('test');
@@ -11,9 +13,7 @@ async function los() {
   await naechstesBild(); const ton = new Ton(stand.regler), ui = new Ui(uiW, ton, stand); await naechstesBild();
   const sp = new Spiel({ leinwand, ui, ton, stand });
   // ---- Bildgröße und selbstregelnde Qualität ----
-  const DPR = Math.min(window.devicePixelRatio || 1, 2), STUFEN = [0.7, 0.85, 1, 1.2, 1.4, 1.6, 1.8].filter((x) => x <= DPR + 0.01); let q = Math.max(0, STUFEN.findIndex((x) => x >= Math.min(DPR, 1.4) - 0.01)); let deckel = STUFEN.length - 1; try { const m = parseFloat(localStorage.getItem('mein-riesen-dino-bild')), i = STUFEN.findIndex((x) => Math.abs(x - m) < 0.01); if (i >= 0) q = i; } catch { /* ohne Speicher eben von vorn */ } const merken = () => { try { localStorage.setItem('mein-riesen-dino-bild', STUFEN[q]); } catch { /* egal */ } };
-  const groesse = () => sp.bild(window.innerWidth, window.innerHeight, TEST ? 1 : STUFEN[q]); groesse(); window.addEventListener('resize', groesse); window.addEventListener('orientationchange', () => setTimeout(groesse, 200));
-  let summe = 0, n = 0, gut = 0; const messen = (ms) => { if (ms > 120 || sp.wechselt) return; summe += ms; if (++n < 45) return; const m = summe / n; summe = n = 0; sp.ms = m; if (m > 19.5) { gut = 0; if (q > 0) { deckel = Math.max(0, q - 1); q--; groesse(); merken(); } else sp.w.sparen(); } else if (m < 17.6 && ++gut > 14 && q < deckel) { gut = 0; q++; groesse(); merken(); } };
+  const ECHT = location.hash.includes('echt'), schaerfe = (sp.schaerfe = new Schaerfe({ dichte: window.devicePixelRatio, regler: stand.regler, fest: TEST && !ECHT ? 1 : 0, setze: (pr) => sp.bild(window.innerWidth, window.innerHeight, pr), spar: (n) => sp.w.sparen(n) })); schaerfe.vorBild(); const groesse = () => { schaerfe.neu = true; schaerfe.pause(); }; window.addEventListener('resize', groesse); window.addEventListener('orientationchange', () => setTimeout(groesse, 200));
   // ---- Eingabe: ein Finger, kein Zoomen, kein Scrollen ----
   leinwand.addEventListener('pointerdown', (e) => { if (!laeuft) return; e.preventDefault(); ton.starten(); sp.beginn(e); });
   window.addEventListener('pointermove', (e) => { if (e.pointerId === sp.zeiger) { const l = e.getCoalescedEvents?.() ?? []; const p = l[l.length - 1] ?? e; sp.zieh(p.clientX, p.clientY); } }, { passive: true }); const auf = (e) => { ui.los(); if (e.pointerId === sp.zeiger) sp.hoch(); }; window.addEventListener('pointerup', auf); window.addEventListener('pointercancel', auf);
@@ -24,7 +24,8 @@ async function los() {
   let laeuft = false, alt = 0, roh = 0; const takte = new Float32Array(24).fill(16.7), sort = new Float32Array(24); let ti = 0, takt = 16.7; const bild = (jetzt) => {
     requestAnimationFrame(bild); if (!sichtbar || sp.hand) return; // Wie schnell ist der Bildschirm? Bei 120 oder 144 Hz genügt jedes zweite Bild, und zwar gleichmäßig
     if (roh) { takte[ti++ % 24] = Math.min(jetzt - roh, 40); if (ti % 12 === 0) { sort.set(takte); sort.sort(); takt = sort[6]; } } roh = jetzt; const ms = alt ? jetzt - alt : 16.7;
-    if (takt < 10 && ms < takt * 1.5) return; alt = jetzt; if (!sp.pausiert) sp.update(Math.min(ms / 1000, 0.05)); else ton.takt(); sp.w.zeichnen(); messen(ms); if (!laeuft) sp.vorbau.weiter(22); else if (sp.ruhe > 1.5 && !sp.finger.da && !sp.wechselt && ms < 20) sp.vorbau.weiter(4);
+    if (takt < 10 && ms < takt * 1.5) return; alt = jetzt; if (!sp.pausiert) sp.update(Math.min(ms / 1000, 0.05)); else ton.takt(); schaerfe.vorBild(); sp.w.zeichnen(); if (!laeuft || sp.wechselt || sp.pausiert) schaerfe.pause(); else schaerfe.messen(ms);
+    if (sp.vorbau.fertig) return; if (!laeuft) sp.vorbau.weiter(22); else if (sp.ruhe > 1.5 && !sp.finger.da && !sp.wechselt && ms < 20) { sp.vorbau.weiter(4); schaerfe.pause(2); }
   };
   // ---- Los geht es ----
   { const s = sp.zuhause(); sp.setze(s, s === 'heim' ? { wieder: true } : undefined); }
