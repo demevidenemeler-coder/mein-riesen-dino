@@ -50,7 +50,15 @@ function sterne() {
   har.forEach((h, i) => { const [b, a] = ak(h), T = i * 4; e.push([T, 'bass', b, 0.26, 'bass'], [T + 2.5, 'bass', b + 7, 0.13, 'bass']); a.forEach((m) => e.push([T, 'flaeche', m, 0.15, 'fl2', 4.4])); [0, 1, 2, 1].forEach((k, q) => e.push([T + q, 'kalimba', a[k] + 12, 0.12, 'arp'], [T + q + 0.5, 'spieluhr', a[(k + 2) % 3] + 12, 0.06, 'arp'])); if (i % 4 === 3) [0, 1, 2, 1].forEach((k, q) => e.push([T + 2 + q * 0.5, 'spieluhr', a[k] + 24, 0.07, 'glitzer'])); });
   return { bpm: 84, laenge: 64, e, lagen: [['arp', 'bass', 'fl2', 'glitzer'], ['mel', 'arp', 'bass', 'fl2'], ['mel', 'fl', 'arp', 'fl2', 'glitzer'], ['fl', 'bass', 'fl2', 'glitzer']] };
 }
-export const STUECKE = { wiese: wiese(), nacht: nacht(), ritt: ritt(), winter: winter(), tiefsee: tiefsee(), sterne: sterne() };
+/** Festmusik: eine kleine Polka zum Hüpfen */
+function fest() {
+  const mel = lese(`E5:.5 G5:.5 E5:.5 G5:.5 C6:1 G5:1 | A5:.5 F5:.5 A5:.5 C6:.5 G5:2 | F5:.5 A5:.5 F5:.5 D5:.5 E5:.5 G5:.5 E5:.5 C5:.5 | D5:.5 E5:.5 F5:.5 D5:.5 G5:1 -:1 | E5:.5 G5:.5 E5:.5 G5:.5 C6:1 E5:1 | F5:.5 A5:.5 C6:.5 A5:.5 G5:2 | A5:.5 G5:.5 F5:.5 D5:.5 E5:.5 D5:.5 C5:.5 B4:.5 | C5:1 E5:1 C5:1 -:1
+    A5:1.5 G5:.5 F5:1 A5:1 | G5:1.5 F5:.5 E5:1 G5:1 | F5:.5 E5:.5 D5:.5 F5:.5 A5:1 F5:1 | E5:.5 D5:.5 E5:.5 F5:.5 G5:2 | A5:1.5 B5:.5 C6:1 A5:1 | G5:.5 E5:.5 G5:.5 E5:.5 C5:1 E5:1 | D5:.5 F5:.5 A5:.5 F5:.5 G5:.5 F5:.5 E5:.5 D5:.5 | C5:1 G5:1 C6:1 -:1`);
+  const har = 'C F,C Dm,C G C F,C Dm,G C F C Dm C F C Dm,G C'.split(' '), e = []; for (const [t, m, d] of mel) e.push([t, 'marimba', m, 0.36, 'mel'], [t, 'floete', m, 0.17, 'fl', d], [t, 'spieluhr', m, 0.16, 'glo'], [t, 'horn', m - 12, 0.2, 'horn', d]);
+  har.forEach((h, i) => { const p = h.split(','), T = i * 4; p.forEach((x, k) => { const [b, a] = ak(x), t = T + (k * 4) / p.length, l = 4 / p.length; for (let q = 0; q < l; q++) { e.push([t + q, 'bass', q & 1 ? b + 7 : b, q & 1 ? 0.36 : 0.52, 'bass'], [t + q + 0.5, 'zupf', a[0], 0.17, 'zupf'], [t + q + 0.5, 'zupf', a[1], 0.17, 'zupf'], [t + q + 0.5, 'zupf', a[2], 0.17, 'zupf']); } a.forEach((m) => e.push([t, 'flaeche', m, 0.06, 'fl2', l])); }); for (const q of [0, 1, 2, 3]) e.push([T + q, 'trommel', 0, q & 1 ? 0.24 : 0.42, 'schlag'], [T + q + 0.5, 'rassel', 0, 0.13, 'schlag'], [T + q, 'rassel', 0, 0.06, 'schlag']); e.push([T + 1, 'holz', 0, 0.1, 'schlag'], [T + 3, 'holz', 0, 0.12, 'schlag'], [T + 3.5, 'holz', 0, 0.07, 'schlag']); if (i % 4 === 3) e.push([T + 2.5, 'rahmen', 0, 0.2, 'schlag'], [T + 3.5, 'rahmen', 0, 0.24, 'schlag']); });
+  return { bpm: 120, laenge: 64, e, lagen: [['mel', 'bass', 'zupf', 'schlag'], ['mel', 'fl', 'glo', 'bass', 'zupf', 'schlag', 'fl2'], ['fl', 'horn', 'bass', 'zupf', 'schlag'], ['mel', 'glo', 'bass', 'schlag', 'fl2']] };
+}
+export const STUECKE = { fest: fest(), wiese: wiese(), nacht: nacht(), ritt: ritt(), winter: winter(), tiefsee: tiefsee(), sterne: sterne() };
 for (const s of Object.values(STUECKE)) s.e.sort((a, b) => a[0] - b[0]);
 const SCHLAG = new Set(['rassel', 'holz', 'rahmen', 'trommel']);
 /** Notwendige Proben: gemeinsame Tonhöhen alle vier Halbtöne */
