@@ -59,7 +59,7 @@ button:focus-visible { outline: 5px solid #fff; outline-offset: 4px; }
 .elternknopf.haelt circle.lauf { transition: stroke-dashoffset 1.6s linear; stroke-dashoffset: 0; }
 .eltern { position: absolute; inset: 0; display: none; place-items: center; background: rgba(29, 95, 102, .55); pointer-events: auto; font-weight: 500; }
 .eltern.da { display: grid; }
-.eltern > div { width: min(620px, 92vw); max-height: 94vh; background: var(--creme); border-radius: 34px; padding: 26px 34px 28px; }
+.eltern > div { position: relative; overflow-y: auto; touch-action: pan-y; overscroll-behavior: contain; width: min(620px, 92vw); max-height: 94vh; background: var(--creme); border-radius: 34px; padding: 26px 34px 28px; }
 .eltern h2 { margin: 0 0 14px; font-weight: 800; font-size: 30px; }
 .eltern label { display: grid; grid-template-columns: 200px 1fr; align-items: center; gap: 16px; min-height: 52px; font-size: 20px; }
 .eltern input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; background: none; touch-action: none; margin: 0; }
@@ -70,6 +70,9 @@ button:focus-visible { outline: 5px solid #fff; outline-offset: 4px; }
 .eltern input[type=range]::-moz-range-thumb { width: 28px; height: 28px; border-radius: 50%; background: var(--mandarine); border: 4px solid #fff; }
 .eltern input[type=checkbox] { width: 30px; height: 30px; accent-color: var(--tuerkis); }
 .eltern p { margin: 10px 0 0; font-size: 16px; line-height: 1.4; }
+.elternzu { position: absolute; right: 18px; top: 16px; width: 60px; height: 60px; border-radius: 50%; background: var(--petrol); }
+.elternzu svg { width: 100%; height: 100%; display: block; }
+.eltern button { touch-action: manipulation; }
 .eltern .reihe { display: flex; gap: 14px; margin-top: 20px; flex-wrap: wrap; }
 .eltern .reihe button { flex: 1 1 210px; min-height: 58px; border-radius: 20px; font-size: 20px; font-weight: 800; background: #ecdfb8; }
 .eltern .reihe .haupt { background: var(--petrol); color: var(--creme); }
