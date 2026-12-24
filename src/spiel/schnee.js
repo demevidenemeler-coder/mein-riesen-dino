@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { RF } from '../dino/dino.js';
 import { klemme, naehern, mische, weich, zufall, winkel } from '../mathe.js';
 import { hoehe } from '../welt/gelaende.js';
 import { flocken } from '../welt/schnee.js';
@@ -26,7 +27,7 @@ export class Schnee {
   get U() { return 0.5 * this.s + 0.2; }
   get spielt() { return this.sp.stufeName === 'heim' && this.liegt && this.phase !== 'aus'; }
   /** hier entsteht der Schnee-Dino: [x, z, Blickrichtung] */
-  bauplatz() { const g = Math.round(this.sp.gross.groesse); return [[-0.98, 0.36, 0.42], [3.3, 1.2, -0.42], [7.1, 2.3, -0.4]][g]; }
+  bauplatz() { const g = Math.round(this.sp.gross.groesse); return [[-0.98, 0.36, 0.42], [3.3, 1.2, -0.42], [7.1 * RF, 2.3 * RF, -0.4]][g]; }
   /** Grenzen zum Rollen für Radius r: [xMin, xMax, zMin, zMax] */
   feld(r) { const s = this.s, g = Math.round(this.sp.gross.groesse); return [-1.95 * s, (g === 2 ? 2.4 : 2.0) * s, this.sp.platz().kind[1] + 0.2 + r, Math.max(2.15 * s, this.sp.platz().kind[1] + 0.35 + r)]; }
   // ---- Wetterlage ----

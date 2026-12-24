@@ -10,9 +10,13 @@ import { klemme, mische, weich, naehern, winkel, zufall, kurve } from '../mathe.
 const BAU = [
   { s: 0.47, kx: 0.98, ky: 0.94, kz: 0.84, hL: 0.42, hR: 0.94, ko: 1.46, bL: 0.6, bR: 0.92, sL: 0.56, sR: 0.86, au: 1.16, fu: 0.96 },
   { s: 1.02, kx: 1, ky: 1, kz: 0.97, hL: 0.92, hR: 1.0, ko: 1.12, bL: 0.95, bR: 1, sL: 0.95, sR: 1, au: 1.04, fu: 1 },
-  { s: 2.75, kx: 1, ky: 1, kz: 1, hL: 1.36, hR: 1.06, ko: 0.96, bL: 1.14, bR: 1.1, sL: 1.25, sR: 1.08, au: 0.98, fu: 1.08 },
+  { s: 1.8, kx: 1, ky: 1, kz: 1, hL: 1.36, hR: 1.06, ko: 0.96, bL: 1.14, bR: 1.1, sL: 1.25, sR: 1.08, au: 0.98, fu: 1.08 },
 ];
 const BK = Object.keys(BAU[0]);
+/** Maßstab je Größe */
+export const MASSSTAB = BAU.map((b) => b.s);
+/** Die Plätze rund um den Riesen sind für den Maßstab 2.75 ausgemessen, damit werden sie umgerechnet */
+export const RF = MASSSTAB[2] / 2.75;
 
 // Kanäle der Pose
 export const K = { h: 0, nick: 1, roll: 2, gier: 3, n1: 4, n2: 5, n3: 6, n4: 7, hy: 8, kp: 9, ky: 10, kr: 11, mund: 12, lid: 13, froh: 14, sp: 15, sy: 16, frei: 17, vx: 18, vy: 19, vz: 20, hx: 21, hby: 22, hz: 23, quetsch: 24, schulter: 25, kb: 26 };

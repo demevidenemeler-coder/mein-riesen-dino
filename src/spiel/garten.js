@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { RF } from '../dino/dino.js';
 import { Gartenland, gland, ORTE, ERDE, FASS, SACK, beetKlein } from '../welt/gartenland.js';
 import { schwein, schaf, hund, katze } from '../welt/hoftiere.js';
 import { farbig, kugel, netz } from '../welt/riff.js';
@@ -14,7 +15,7 @@ const DX = [-7.75, -8.0, -8.5], DZ = 0.0, DG = 1.3, KX = 8.1, KZ = 1.0, SEILZ = 
 /** Das kleine Beet auf der Wiese */
 export class GartenPlatz {
   constructor(sp) { this.sp = sp; this.stufe = 'garten'; this.los = 'garten_los'; this.an = false; this.da = 0; this.gr = 1; this.wackel = 0; this.o = beetKlein(); this.o.visible = false; sp.szene.add(this.o); }
-  start() { const s = this.sp.gross.bau.s, g = Math.round(this.sp.gross.groesse), x = [0.35, 2.3, 5.2][g], z = [-4.4, -7.2, -9.6][g]; this.gr = [0.52, 0.74, 1.55][g]; this.o.position.set(x, hoehe(x, z) + 0.17 * this.gr, z); this.o.rotation.set(0, 0.06, 0); this.an = true; const u = this.o.userData, b = !!this.sp.stand.getan.garten; u.bl.visible = b; u.k.forEach((q) => { q.visible = !b; }); }
+  start() { const s = this.sp.gross.bau.s, g = Math.round(this.sp.gross.groesse), x = [0.35, 2.3, 5.2 * RF][g], z = [-4.4, -7.2, -9.6 * RF][g]; this.gr = [0.52, 0.74, 1.55 * RF][g]; this.o.position.set(x, hoehe(x, z) + 0.17 * this.gr, z); this.o.rotation.set(0, 0.06, 0); this.an = true; const u = this.o.userData, b = !!this.sp.stand.getan.garten; u.bl.visible = b; u.k.forEach((q) => { q.visible = !b; }); }
   weg() { this.an = false; this.da = 0; this.o.visible = false; }
   zeigen(dt) { if (!this.an && this.da < 0.02) { this.o.visible = false; return; } const t = this.sp.t, u = this.o.userData; this.da = naehern(this.da, this.an ? 1 : 0, 6, dt); this.o.visible = true; this.wackel = naehern(this.wackel, 0, 2.4, dt); this.o.scale.setScalar(this.gr * this.da); if (u.bl.visible) { u.S.stelle(1, t, this.wackel * 0.7, 0.15 * Math.sin(t * 0.6), 0); u.E.stelle(1, t, this.wackel * 0.6); u.M.stelle(1, t, this.wackel * 0.6); } else u.k.forEach((q, i) => { q.rotation.set(0, 0.4 * i, 0.12 * Math.sin(t * 2 + i) + this.wackel * 0.35 * Math.sin(t * 14 + i)); q.scale.setScalar((i === 1 ? 1.75 : 1.35) * (1 + 0.1 * Math.sin(t * 2.6 + i * 2))); }); }
   _p(o) { return o.copy(this.o.position).setY(this.o.position.y + (this.o.userData.bl.visible ? 1.0 : 0.6) * this.gr); }
@@ -58,7 +59,7 @@ export class Garten {
   zeigAuf(p, d = 4.5) { const sp = this.sp; sp.ui.hand((t) => { typeof p === 'function' ? p(n) : n.copy(p); const b = sp.aufBild(n, (this.hp ??= {})); b.x = klemme(b.x, 90, sp.breite - 110); b.y = klemme(b.y, 120, sp.hoeheB - 120); b.druck = this.phase === 'giessen' ? 1 : klemme(Math.sin(t * 5) * 1.5); return b; }, d); }
   naechste() { return this.phase === 'saeen' ? this.S.find((s) => s.z === 'loch') : this.S.filter((s) => s.w < 1).sort((a, b) => b.w - a.w)[0]; }
   zeigNaechste(d = 5) { const s = this.naechste(); if (s) this.zeigAuf((o) => { const q = this.naechste() ?? s; return o.set(q.x, ERDE + 0.15 + (this.phase === 'giessen' ? 0.4 * q.g : 0), 0.35); }, d); }
-  _kamera(sofort = false) { const k = this.sp.kamera, z = (this.kz ??= {}); Object.assign(z, { x: 0.35, y: 2.95, z: 0, ab: 18.6 + 0.3 * this.g, hoch: 0.17, gier: 0.02, tempo: 1.8 }); if (this.phase === 'frei') Object.assign(z, { x: 1.0, ab: 19.4 + 0.3 * this.g, y: 2.95 }); if (this.blick) Object.assign(z, this.blick); k.soll(z); if (sofort) k.sofort(); }
+  _kamera(sofort = false) { const k = this.sp.kamera, z = (this.kz ??= {}); Object.assign(z, { x: [0.35, 0.2, -0.1][this.g], y: 2.95, z: 0, ab: 18.6 + 0.75 * this.g, hoch: 0.17, gier: 0.02, tempo: 1.8 }); if (this.phase === 'frei') Object.assign(z, { x: 1.0, ab: 19.4 + 0.3 * this.g, y: 2.95 }); if (this.blick) Object.assign(z, this.blick); k.soll(z); if (sofort) k.sofort(); }
   // ---- Eingabe ----
   taste(id) { if (id === 'heim') { this.sp.ton.spiel('tipp', { laut: 0.6 }); this.sp.wechsel('heim', { begaertnert: this.fertigN > 0 || this.voll ? 1 : 0 }); } }
   runter(f) {

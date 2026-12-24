@@ -33,6 +33,17 @@ export function maulwurf() {
 /** nasse Stelle im Sand, unter der die Quelle wartet */
 export function quelle() { const o = new THREE.Group(); o.add(netz([tint(new THREE.SphereGeometry(0.2, 26, 12, 0, 6.2832, 0, 1.6).scale(1, 0.75, 1), (c, x, y) => c.copy(C('#2f9fe0')).lerp(C('#c8f2ff'), weich(0, 0.16, y)))], std({ vertexColors: true, roughness: 0.06, emissive: '#1c7fc4', emissiveIntensity: 0.3 }))); return o; }
 
+/** drei Eier im Sand; userData.eier zum Wackeln */
+export function gelege() {
+  const o = new THREE.Group(), eier = []; [[-0.15, 0.02, 0.12], [0.15, 0.04, -0.16], [0.01, -0.13, 0.06]].forEach(([x, z, k], i) => { const e = new THREE.Group(), g = new THREE.SphereGeometry(0.135, 24, 18), p = g.attributes.position; for (let j = 0; j < p.count; j++) { const y = p.getY(j); p.setXYZ(j, p.getX(j) * (1 - y * 0.9), y * 1.28 + 0.16, p.getZ(j) * (1 - y * 0.9)); } g.computeVertexNormals(); const l = [farbig(g, '#fff4dc', 0.8)], z0 = saatZufall(11 + i); for (let j = 0; j < 9; j++) { const a = z0() * 6.28, h = -0.6 + z0() * 1.3, r = Math.cos(h) * 0.135, y = Math.sin(h) * 0.135; l.push(kugel(0.018 + z0() * 0.013, Math.cos(a) * r * (1 - y * 0.9), y * 1.28 + 0.16, Math.sin(a) * r * (1 - y * 0.9), '#8fcf9a', 1, 1, 1, 8)); } e.add(netz(l, std({ vertexColors: true, roughness: 0.5 }))); e.position.set(x, 0, z); e.rotation.z = k; o.add(e); eier.push(e); }); o.userData.eier = eier; return o;
+}
+/** Schildkröten-Baby, Blick nach +z, 0,4 lang; userData.fl = Flossen, kopf */
+export function schildi(f = '#57b56a', p = '#2f8a5a') {
+  const o = new THREE.Group(), haut = '#a9dd7c', l = [farbig(new THREE.SphereGeometry(0.15, 26, 12, 0, 6.2832, 0, 1.65).scale(1, 0.74, 1.18).translate(0, 0.055, 0), f), farbig(new THREE.TorusGeometry(0.147, 0.02, 8, 30).rotateX(Math.PI / 2).scale(1, 1, 1.18).translate(0, 0.055, 0), '#ffe0a0'), kugel(0.13, 0, 0.045, 0, '#ffeebf', 1, 0.35, 1.15, 16), kugel(0.03, 0, 0.05, -0.19, haut, 0.7, 0.6, 1.3, 10)];
+  for (const [x, z, r] of [[0, 0, 0.052], [0, 0.098, 0.034], [0, -0.098, 0.034], [0.082, 0.052, 0.034], [-0.082, 0.052, 0.034], [0.082, -0.052, 0.034], [-0.082, -0.052, 0.034]]) { const y = 0.055 + 0.111 * Math.sqrt(Math.max(0, 1 - (x / 0.15) ** 2 - (z / 0.177) ** 2)); l.push(farbig(new THREE.SphereGeometry(r, 12, 8).scale(1, 0.4, 1).rotateZ(-x * 6).rotateX(z * 5).translate(x, y - 0.004, z), p)); } o.add(netz(l));
+  const kopf = new THREE.Group(); kopf.position.set(0, 0.085, 0.16); kopf.add(netz([kugel(0.078, 0, 0.035, 0.05, haut, 1, 0.95, 1, 20), kugel(0.045, 0, 0, -0.01, haut, 1, 0.8, 1.2, 12), ...[1, -1].flatMap((s) => [kugel(0.028, s * 0.04, 0.062, 0.104, '#ffffff', 1, 1.1, 0.7, 12), kugel(0.019, s * 0.038, 0.062, 0.12, '#1f1a26', 1, 1.15, 0.6, 10), kugel(0.0065, s * 0.038 + 0.007, 0.071, 0.131, '#ffffff', 1, 1, 0.6, 6), kugel(0.017, s * 0.062, 0.028, 0.098, '#ff9d8a', 1, 0.65, 0.5, 8)]), farbig(new THREE.TorusGeometry(0.022, 0.0055, 6, 14, 2.4).rotateZ(-Math.PI / 2 - 1.2).translate(0, 0.03, 0.124), '#3a6a34')])); o.add(kopf);
+  const fl = [[1, 0.1], [-1, 0.1], [1, -0.12], [-1, -0.12]].map(([s, z], i) => { const g = new THREE.Group(); g.position.set(s * 0.115, 0.045, z); const v = i < 2; g.add(netz([kugel(v ? 0.078 : 0.052, s * (v ? 0.075 : 0.045), 0, v ? -0.012 : -0.02, haut, 1.15, 0.26, 0.62, 14)])); o.add(g); return g; }); o.userData = { fl, kopf }; return o;
+}
 /** Regalbrett auf zwei Stämmen, 8 Plätze */
 export const BRETT = { y: 0.4, x: (i) => (i - 3.5) * 0.41 };
 export function regal() {

@@ -38,6 +38,9 @@ button:focus-visible { outline: 5px solid #fff; outline-offset: 4px; }
 .tropfen { position: absolute; inset: 0; width: 100%; height: 100%; }
 .vorhang { position: absolute; inset: 0; background: var(--creme); display: none; }
 .vorhang.da { display: block; pointer-events: auto; }
+/* Wackel-Ei, solange hinter dem Vorhang eine neue Welt entsteht. Nur transform und opacity: läuft auch weiter, wenn das Spiel gerade rechnet */
+.vorhang i { position: absolute; left: 50%; top: 50%; width: 120px; height: 154px; margin: -77px 0 0 -60px; opacity: 0; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: radial-gradient(circle at 30% 38%, #38a89e 0 9px, transparent 10px), radial-gradient(circle at 66% 52%, #38a89e 0 13px, transparent 14px), radial-gradient(circle at 32% 72%, #38a89e 0 11px, transparent 12px), radial-gradient(circle at 58% 24%, #fa9a52 0 6px, transparent 7px), radial-gradient(circle at 62% 80%, #fa9a52 0 8px, transparent 9px), #fffdf6; box-shadow: 0 0 0 7px #f3dfb0; transform-origin: 50% 92%; will-change: transform, opacity; animation: wackel 1.1s ease-in-out infinite; }
+.vorhang.zu i { opacity: 1; transition: opacity .3s .35s; }
 .blitz { position: absolute; inset: 0; opacity: 0; background: radial-gradient(circle at 50% 50%, #fffdf0 0, #ffeaa0 38%, #ffd05c 100%); }
 
 /* Startbild */

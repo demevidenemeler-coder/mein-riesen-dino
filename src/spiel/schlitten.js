@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { RF } from '../dino/dino.js';
 import { Piste, schlitten, glocken, spur, U, bahn, hang, FLUG, LIED, AKKORDE, TOENE, SCHLAG, V, LIEDX, ZIEL, BAUMX, BAUMZ, GRAV, HOPS, SCHANZE, SITZ } from '../welt/piste.js';
 import { klemme, mische, naehern, weich, zufall, waehle } from '../mathe.js';
 import { hoehe } from '../welt/gelaende.js';
@@ -10,7 +11,7 @@ const LEITER = ['C5', 'D5', 'E5', 'G5', 'A5', 'C6', 'D6', 'E6'].map((x) => midi(
 /** Der Schlitten auf der verschneiten Wiese */
 export class SchlittenPlatz {
   constructor(sp) { this.sp = sp; this.stufe = 'schlitten'; this.los = 'schlitten_los'; this.an = false; this.da = 0; this.gr = 1; this.wackel = 0; this.o = schlitten(); this.o.visible = false; sp.szene.add(this.o); }
-  start() { const s = this.sp.gross.bau.s, g = Math.round(this.sp.gross.groesse), x = [2.15, 3.6, 7.2][g], z = [-1.7, -2.3, -4.4][g]; this.gr = 0.24 * s + 0.24; this.o.position.set(x, hoehe(x, z), z); this.o.rotation.set(0, -2.6, 0); this.an = true; }
+  start() { const s = this.sp.gross.bau.s, g = Math.round(this.sp.gross.groesse), x = [2.15, 3.6, 7.2 * RF][g], z = [-1.7, -2.3, -4.4 * RF][g]; this.gr = 0.24 * s + 0.24; this.o.position.set(x, hoehe(x, z), z); this.o.rotation.set(0, -2.6, 0); this.an = true; }
   weg() { this.an = false; this.da = 0; this.o.visible = false; }
   zeigen(dt) { if (!this.an && this.da < 0.02) { this.o.visible = false; return; } this.da = naehern(this.da, this.an ? 1 : 0, 6, dt); this.o.visible = true; this.wackel = naehern(this.wackel, 0, 3, dt); this.o.scale.setScalar(this.gr * this.da); this.o.rotation.z = Math.sin(this.sp.t * 17) * 0.13 * this.wackel; this.o.position.y = hoehe(this.o.position.x, this.o.position.z) + Math.abs(Math.sin(this.sp.t * 9)) * 0.12 * this.wackel * this.gr; }
   getroffen(ray) { if (!this.an) return false; v.copy(this.o.position); v.y += 0.5 * this.gr; w.subVectors(v, ray.origin); const t = w.dot(ray.direction); this.nah = w.addScaledVector(ray.direction, -t).length() / (Math.max(1.5 * this.gr, t * 0.05)); return t > 0 && this.nah < 1; }

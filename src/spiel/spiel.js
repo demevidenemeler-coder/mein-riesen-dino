@@ -38,7 +38,8 @@ export class Spiel {
   /** Farbe und Muster dessen, der gerade die Hauptrolle hat */
   get profil() { return this.zweites ? this.stand.klein : this.stand; }
   /** weicher Wechsel durch ein Ei-förmiges Loch */
-  wechsel(name, arg) { if (this.wechselt) return; this.wechselt = true; this.merkt = null; this.ui.hand(null); this.ui.blase(null); this.ui.vorhang(1); const l = new Ablauf(), self = this; this.wAbl = l; l.starte((function* () { yield () => self.ui.vh > 0.995; self.setze(name, arg); yield 0.25; self.ui.vorhang(0); yield 0.3; self.wechselt = false; self.wAbl = null; const t = self.merkt; self.merkt = null; if (t && self.ui.tasten[t]) self.stufe.taste?.(t, self.finger); })()); }
+  wechsel(name, arg) { if (this.wechselt) return; this.wechselt = true; this.merkt = null; this.ui.hand(null); this.ui.blase(null); this.ui.vorhang(1); const l = new Ablauf(), self = this; this.wAbl = l; l.starte((function* () { yield () => self.ui.vh > 0.995; yield 0; yield 0; self.setze(name, arg);
+    if (!self.hand) { let ok = false; const bis = performance.now() + 9000; self.w.wartet = true; self.w.bereit().then(() => { ok = true; }); yield () => ok || performance.now() > bis; self.w.wartet = false; } yield 0.2; self.ui.vorhang(0); yield 0.3; self.wechselt = false; self.wAbl = null; const t = self.merkt; self.merkt = null; if (t && self.ui.tasten[t]) self.stufe.taste?.(t, self.finger); })()); }
   setze(name, arg) { this.krakel.szeneAus(); this.stufe?.ende?.(); this.abl.alleAus(); this.ui.leiste(null); this.ui.hand(null); this.ruhe = 0; this.hinweisNr = 0; this._rolle(name); this.stufe = this.stufen[name]; this.stufeName = name; if (name !== 'heim') this.koch.an = this.mal.an = this.bahn.an = this.beet.an = this.feier.an = this.ofen.an = false; this.stufe.start(arg); this.zwerg.stufe(name, arg); this.krakel.stufe(name, arg); this.schnee.stufe(name); }
   // ---- Eingabe ----
   _finger(x, y) { const f = this.finger, b = this.breite, h = this.hoeheB; f.x = x; f.y = y; f.ndc.set((x / b) * 2 - 1, 1 - (y / h) * 2); this.strahl.setFromCamera(f.ndc, this.kamera.c); }
@@ -54,7 +55,7 @@ export class Spiel {
   sag(id, o) { return this.ton.sag(id, o); }
   /** Größe des Dinos samt Umgebung */
   groesse(g) { const d = this.dino; d.setzeGroesse(g); this.w.massstab(d.bau.s, g); this.w.radius = 4.6 * d.bau.s; }
-  platz(s = this.dino.bau.s) { return { kind: [1.02 * s + 0.6, 0.55 * s + 0.12], nest: [-3.0 * s - 1.6, -0.9 * s], matsch: [3.1 * s + 1.5, -0.7 * s], rm: 1.55 * s + 0.35 }; }
+  platz(s = this.dino.bau.s) { return { kind: [1.02 * s + 0.6, 0.55 * s + 0.12 + 0.9 * Math.max(0, s - 1.02)], nest: [-3.0 * s - 1.6, -0.9 * s], matsch: [3.1 * s + 1.5, -0.7 * s], rm: 1.55 * s + 0.35 }; }
   /** Gras aussparen: Nest, Schlammloch; Blumen auch rund um den Dino */
   loecher(a, b, c) { [a, b, c].forEach((l, i) => wind.uLoch.value[i].set(l?.[0] ?? 0, l?.[1] ?? 0, l?.[2] ?? 0.01)); }
   heimKamera(o = {}) { const s = this.dino.bau.s, g = this.dino.groesse; this.kamera.soll({ x: 0.34 * s + 0.1, y: hoehe(0, 0) + mische(0.9, 1.2, klemme(g / 2)) * s + 0.02, z: 0, ab: mische(8.0, 9.6, klemme(g / 2)) * s, hoch: mische(0.17, 0.05, klemme(g / 2)), gier: 0.12, ...o }); }
@@ -83,6 +84,7 @@ export class Spiel {
   }
   // ---- Bild für Bild ----
   update(dt) {
+    if (this.w.wartet) { this.wAbl?.update(dt); this.ui.update(dt); this.ton.takt(); return; } // hinter dem Vorhang
     this.dt = dt; this.t += dt; const { dino: d, kind: k, ton, finger: f } = this; f.t += dt; this.wAbl?.update(dt); this.abl.update(dt); this.stufe?.update?.(dt);
     if (!f.da && !this.wechselt) { this.ruhe += dt; const n = this.hinweisNr ? 13 : 7.5; if (this.ruhe > n) { this.ruhe = 0; if (this.stufe?.hinweis?.(this.hinweisNr) !== false) this.hinweisNr++; } }
     // Kind: Blick, Reden, Drehen

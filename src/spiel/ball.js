@@ -22,7 +22,7 @@ export class BallSpiel {
   getroffen(ray) { if (!this.an) return false; w.subVectors(this.p, ray.origin); const t = w.dot(ray.direction); return t > 0 && w.addScaledVector(ray.direction, -t).length() < this.r * 1.35 + 0.05 * this.s; }
   schubs(f) { const sp = this.sp; if (this.z === 'hin') return; if (this.z === 'kunst') { this.ton(0.4, 1.5); this.schwung = 1; sp.sterne(4, this.p, 0.09 * this.s + 0.03); return; } this.ton(0.7, 1.1); sp.sterne(4, this.p, 0.09 * this.s + 0.03); this.platt = 0.3; this.zumDino(0.85); this.nr++; if (this.nr === 3) sp.stufe.getan?.('ball'); }
   ton(laut, rate = 1) { const [k, r, l] = KLANG[this.sorte]; this.sp.ton.spiel(k, { laut: laut * l, rate: rate * r * [1.35, 1.1, 0.75][Math.round(klemme(this.sp.dino.groesse, 0, 2))], seite: this.sp.seite(this.p) }); }
-  zumDino(d) { this.z = 'hin'; this.t = 0; this.d = d * (this.s > 2 ? 1.25 : 1) * (this.leicht ? 1.5 : 1); this.von.copy(this.p); this.hoch = (0.55 + 0.25 * Math.random()) * this.s + 0.15; this.genickt = false; }
+  zumDino(d) { this.z = 'hin'; this.t = 0; this.d = d * (this.s > 1.4 ? 1.25 : 1) * (this.leicht ? 1.5 : 1); this.von.copy(this.p); this.hoch = (0.55 + 0.25 * Math.random()) * this.s + 0.15; this.genickt = false; }
   /** Wurf mit Schwerkraft, der nach zeit Sekunden am Ziel ankommt */
   wurf(ziel, zeit) { this.z = 'frei'; this.g = (6.5 * Math.sqrt(this.s) + 2) * (this.leicht ? 0.28 : 1); if (this.leicht) zeit *= 1.7; this.v.subVectors(ziel, this.p).divideScalar(zeit); this.v.y += 0.5 * this.g * zeit; this.ruhig = 0; }
   update(dt) {

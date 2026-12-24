@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { RF } from '../dino/dino.js';
 import { Festland, festland, festKlein, etage, partyhut, KUCHEN, DEKO, FARBEN, R, H, KEILE, TELLER, BRETT } from '../welt/festland.js';
 import { kuh, schwein, schaf, hund, elefant, katze } from '../welt/hoftiere.js';
 import { hut } from '../welt/huete.js';
@@ -15,7 +16,7 @@ const WER = [[['kuh', kuh, 'muh', 0.5, 1.9], ['schaf', schaf, 'maeh', 0.4, 1.55]
 /** Das Päckchen, das zu Hause an seinen Luftballons schwebt */
 export class FestPlatz {
   constructor(sp) { this.sp = sp; this.stufe = 'fest'; this.los = 'fest_los'; this.an = false; this.da = 0; this.gr = 1; this.wackel = 0; this.o = festKlein(); this.o.visible = false; this.p = new THREE.Vector3(); sp.szene.add(this.o); }
-  start() { const g = Math.round(this.sp.gross.groesse); this.p.set([-1.72, -3.05, -7.4][g], [0.78, 2.15, 7.4][g], [-3.9, -3.23, -7.5][g]); this.gr = [0.28, 0.4, 1.05][g]; this.an = true; }
+  start() { const g = Math.round(this.sp.gross.groesse); this.p.set([-1.72, -3.05, -7.4 * RF][g], [0.78, 2.15, 7.4 * RF][g], [-3.9, -3.23, -7.5 * RF][g]); this.gr = [0.28, 0.4, 1.05 * RF][g]; this.an = true; }
   weg() { this.an = false; this.da = 0; this.o.visible = false; }
   /** Kommt die Wetterwolke, steigt das Päckchen so lange aus dem Bild */
   get frei() { return this.an && this.sp.wetter.phase === 'weg'; }

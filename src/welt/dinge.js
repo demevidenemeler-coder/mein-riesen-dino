@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { verein } from './netze.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { entpacken } from '../modelle/laden.js';
 import enteModell from '../modelle/ente.js';
@@ -9,8 +9,8 @@ import { rauschen } from '../dino/haut.js';
 import { hoehe, fbm } from './gelaende.js';
 export const std = (o) => new THREE.MeshStandardMaterial({ roughness: 0.65, ...o });
 const bild = (b, h, f) => { const c = document.createElement('canvas'); c.width = b; c.height = h; f(c.getContext('2d'), b, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
-export const tint = (g, f) => { const p = g.attributes.position, n = g.attributes.normal, c = new Float32Array(p.count * 3), o = new THREE.Color(); for (let i = 0; i < p.count; i++) { f(o, p.getX(i), p.getY(i), p.getZ(i), n.getX(i), n.getY(i), n.getZ(i)); c.set([o.r, o.g, o.b], 3 * i); } g.setAttribute('color', new THREE.BufferAttribute(c, 3)); return g; };
-export const zus = (l) => mergeGeometries(l.map((g) => { const o = g.index ? g.toNonIndexed() : g; o.deleteAttribute('uv'); return o; }));
+export const tint = (g, f) => { const p = g.attributes.position, n = g.attributes.normal, P = p.array, N = n.array, c = new Float32Array(p.count * 3), o = new THREE.Color(); for (let i = 0, k = 0; k < c.length; i++, k += 3) { f(o, P[k], P[k + 1], P[k + 2], N[k], N[k + 1], N[k + 2]); c[k] = o.r; c[k + 1] = o.g; c[k + 2] = o.b; } g.setAttribute('color', new THREE.BufferAttribute(c, 3)); return g; };
+export const zus = verein;
 
 // ---- Futter ----
 export function melone() {

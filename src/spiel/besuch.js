@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { RF } from '../dino/dino.js';
 import { kuh, schwein, schaf, hund, elefant, katze } from '../welt/hoftiere.js';
 import { hoehe, strahlBoden } from '../welt/gelaende.js';
 import { probe } from '../ton/musik.js';
@@ -12,7 +13,7 @@ export class Besuch {
   _stelle(x, y, o) { ndc.set(x * 2 - 1, 1 - y * 2); ray.setFromCamera(ndc, this.sp.kamera.c); return strahlBoden(ray.ray.origin, ray.ray.direction, o); }
   darf() { const sp = this.sp, h = sp.stufen.heim; return sp.stufeName === 'heim' && !sp.wechselt && h.frei() && !sp.schnee.soll && !sp.pfuetzen.da && !sp.krakel.spiel && (sp.stand.groesse > 0 || Object.keys(sp.stand.getan).length > 0); }
   kommt() {
-    const sp = this.sp, G = Math.round(sp.dino.groesse); /* dort, wo gerade Platz ist: links vom kleinen, rechts vom großen Dino */ if (!this._stelle([0.31, 0.738, 0.7][G], [0.755, 0.77, 0.765][G], this.ort) || !this._stelle(G ? 1.16 : -0.16, G ? 0.9 : 0.82, this.tor)) return false; const i = this.nr++ % WER.length, W = WER[i]; if (!this.tiere[i]) { const o = W[0](); o.rotation.order = 'YXZ'; o.visible = false; sp.szene.add(o); for (const m of o.userData.dreck ?? []) m.visible = false; this.tiere[i] = o; } this.o = this.tiere[i]; this.laut = W[1]; sp.ton.hole(['k', this.laut]); const g = klemme(sp.dino.groesse, 0, 2); this.gr = (g < 1 ? 0.43 + 0.25 * g : 0.68 + 0.72 * (g - 1)) * W[2]; this.p.copy(this.tor); this.modus = 'kommt'; this.da = 1; this.zeit = 0; this.taps = 0; this.hopp = this.hv = 0; this.sing = 0; this.q = 0; this.gier = Math.atan2(this.ort.x - this.p.x, this.ort.z - this.p.z); this.takt = -1; return true;
+    const sp = this.sp, G = Math.round(sp.dino.groesse); /* dort, wo gerade Platz ist: links vom kleinen, rechts vom großen Dino */ if (!this._stelle([0.31, 0.738, 0.7][G], [0.755, 0.77, 0.765][G], this.ort) || !this._stelle(G ? 1.16 : -0.16, G ? 0.9 : 0.82, this.tor)) return false; const i = this.nr++ % WER.length, W = WER[i]; if (!this.tiere[i]) { const o = W[0](); o.rotation.order = 'YXZ'; o.visible = false; sp.szene.add(o); for (const m of o.userData.dreck ?? []) m.visible = false; this.tiere[i] = o; } this.o = this.tiere[i]; this.laut = W[1]; sp.ton.hole(['k', this.laut]); const g = klemme(sp.dino.groesse, 0, 2); this.gr = (g < 1 ? 0.43 + 0.25 * g : 0.68 + (1.45 * RF - 0.68) * (g - 1)) * W[2]; this.p.copy(this.tor); this.modus = 'kommt'; this.da = 1; this.zeit = 0; this.taps = 0; this.hopp = this.hv = 0; this.sing = 0; this.q = 0; this.gier = Math.atan2(this.ort.x - this.p.x, this.ort.z - this.p.z); this.takt = -1; return true;
   }
   ruf(laut = 0.4, rate = 1) { this.sp.ton.spiel(this.laut, { laut, rate: rate * zufall(0.96, 1.05), seite: this.sp.seite(this.p) }); this.sing = 1; }
   get an() { return this.modus !== 'weg' && this.da > 0.5; }

@@ -1,13 +1,14 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { verein } from './netze.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { saatZufall } from '../mathe.js';
 // Verkleidungen in den Maßen des Dinokopfs (Ursprung = Kopfgelenk, z nach vorn). Scheitel liegt bei y ≈ 0.5
 export const HUETE = ['krone', 'brille', 'stroh', 'party', 'blumen', 'zauber', 'muetze'];
 const std = (o) => new THREE.MeshStandardMaterial({ roughness: 0.7, ...o });
 const bild = (b, h, f) => { const c = document.createElement('canvas'); c.width = b; c.height = h; f(c.getContext('2d'), b, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.anisotropy = 4; return t; };
-const faerbe = (g, farbe) => { const n = g.attributes.position.count, c = new Float32Array(n * 3), o = new THREE.Color(farbe); for (let i = 0; i < n; i++) c.set([o.r, o.g, o.b], 3 * i); g.setAttribute('color', new THREE.BufferAttribute(c, 3)); g.deleteAttribute('uv'); return g.index ? g.toNonIndexed() : g; };
-const eins = (l, o = {}) => new THREE.Mesh(mergeGeometries(l), std({ vertexColors: true, ...o }));
+const faerbe = (g, farbe) => { const n = g.attributes.position.count, c = new Float32Array(n * 3), o = new THREE.Color(farbe); for (let i = 0; i < n; i++) c.set([o.r, o.g, o.b], 3 * i); g.setAttribute('color', new THREE.BufferAttribute(c, 3)); g.deleteAttribute('uv'); return g; };
+const eins = (l, o = {}) => new THREE.Mesh(verein(l), std({ vertexColors: true, ...o }));
 const kugel = (r, x, y, z, sx = 1, sy = 1, sz = 1, n = 14) => { const g = new THREE.SphereGeometry(r, n, (n * 0.7) | 0); g.scale(sx, sy, sz); g.translate(x, y, z); return g; };
 const stern = (x, X, Y, r) => { x.beginPath(); for (let k = 0; k < 10; k++) { const q = k & 1 ? r * 0.45 : r, a = (k / 10) * 6.283 - 1.571; x.lineTo(X + Math.cos(a) * q, Y + Math.sin(a) * q); } x.closePath(); x.fill(); };
 /** Schlauch mit wechselndem Radius entlang einer Kurve */
@@ -35,7 +36,7 @@ const BAU = {
   },
   brille() {
     const l = [], gl = []; for (const s of [1, -1]) { const q = new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(-0.1, s * 0.4, 0)).setPosition(s * 0.186, 0.31, 0.315), r = new THREE.TorusGeometry(0.16, 0.028, 10, 36); r.scale(1, 1.06, 1); r.translate(0, 0, 0.128); r.applyMatrix4(q); l.push(faerbe(r, '#ff3f74')); const g = new THREE.SphereGeometry(0.165, 24, 12, 0, 6.2832, 0, 1.2); g.rotateX(Math.PI / 2); g.scale(1, 1.06, 0.3); g.translate(0, 0, 0.118); g.applyMatrix4(q); gl.push(g.toNonIndexed()); const b = new THREE.CapsuleGeometry(0.018, 0.34, 4, 8); b.rotateX(Math.PI / 2 - 0.05); b.translate(s * 0.345, 0.33, 0.18); l.push(faerbe(b, '#ff3f74')); } const br = new THREE.TorusGeometry(0.07, 0.024, 8, 16, Math.PI * 0.8); br.rotateZ(0.31); br.translate(0, 0.31, 0.47); l.push(faerbe(br, '#ff3f74')); for (const g of gl) { g.deleteAttribute('uv'); }
-    const g = new THREE.Mesh(mergeGeometries(gl), new THREE.MeshStandardMaterial({ color: '#2a1650', roughness: 0.08, transparent: true, opacity: 0.62, emissive: '#5b3bd6', emissiveIntensity: 0.15, depthWrite: false })); g.renderOrder = 2; return [eins(l, { roughness: 0.3 }), g];
+    const g = new THREE.Mesh(verein(gl), new THREE.MeshStandardMaterial({ color: '#2a1650', roughness: 0.08, transparent: true, opacity: 0.62, emissive: '#5b3bd6', emissiveIntensity: 0.15, depthWrite: false })); g.renderOrder = 2; return [eins(l, { roughness: 0.3 }), g];
   },
   schlaf() {
     const t = bild(256, 256, (x, b) => { x.fillStyle = '#5b86e0'; x.fillRect(0, 0, b, b); for (let i = 0; i < 8; i++) { x.fillStyle = i % 2 ? '#f6f1ff' : '#5b86e0'; x.fillRect(0, i * 32, b, 32); } }), g = zipfel([[0, 0, 0], [0, 0.17, -0.02], [0.1, 0.33, -0.05], [0.29, 0.3, -0.05], [0.42, 0.12, -0.02], [0.45, -0.04, 0.02]], (u) => 0.23 * Math.pow(1 - u, 0.62) + 0.022); { const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getY(i), uv.getX(i)); } const l = []; for (let i = 0; i < 20; i++) { const a = (i / 20) * 6.283; l.push(faerbe(kugel(0.05, Math.cos(a) * 0.225, 0, Math.sin(a) * 0.225, 1, 0.9, 1, 8), '#ffffff')); } l.push(faerbe(kugel(0.075, 0.455, -0.09, 0.025), '#ffffff')); return [new THREE.Mesh(g, std({ map: t, roughness: 0.95 })), eins(l, { roughness: 1 })];

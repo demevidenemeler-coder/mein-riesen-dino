@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { Blasen, bluemchen, ZFARBE } from '../welt/suppe.js';
+import { Blasen, Popcorn, bluemchen, ZFARBE } from '../welt/suppe.js';
 import { probe } from '../ton/musik.js';
 import { klemme, winkel, mische, naehern, zufall, waehle } from '../mathe.js';
 import { hoehe } from '../welt/gelaende.js';
@@ -10,7 +10,7 @@ const JAKOB = (() => { let t = 0; return [[65,1],[67,1],[69,1],[65,1],[65,1],[67
 const KLEIN = [0.55, 0.45, 0.32], GROSS = [1.75, 1.5, 1.2];
 /** Was die Zaubersuppe mit dem Dino macht. Alle Wirkungen können gleichzeitig laufen; k = 1–3 (wie oft die Zutat im Topf war) */
 export class Wirkung {
-  constructor(sp) { this.sp = sp; this.an = {}; this.lift = 0; this.liftV = 0; this.gr = 1; this.grV = 0; this.bunt = 0; this.nacht = 0; this.glut = 0; this.blasen = new Blasen(sp.szene); this.blu = bluemchen(NB); sp.szene.add(this.blu); this.bl = []; this._schein(); this.boden = (x, z) => hoehe(x, z) + this.lift; }
+  constructor(sp) { this.sp = sp; this.an = {}; this.lift = 0; this.liftV = 0; this.gr = 1; this.grV = 0; this.bunt = 0; this.nacht = 0; this.glut = 0; this.blasen = new Blasen(sp.szene); this.pop = new Popcorn(sp.szene); this.blu = bluemchen(NB); sp.szene.add(this.blu); this.bl = []; this._schein(); this.boden = (x, z) => hoehe(x, z) + this.lift; }
   /** goldener Schein um den Dino und auf der Wiese */
   _schein() {
     const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 0, 64, 64, 64); for (const [p, a] of [[0, 1], [0.25, 0.62], [0.55, 0.2], [0.8, 0.05], [1, 0]]) g.addColorStop(p, `rgba(255,255,255,${a})`); x.fillStyle = g; x.fillRect(0, 0, 128, 128); const t = new THREE.CanvasTexture(c), o = { map: t, color: '#ffb23c', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0, fog: false };
@@ -25,7 +25,7 @@ export class Wirkung {
     if (art === 'wolke') { d.boden = this.boden; d.haltung('schwebt', 4); sp.ton.spiel('hui', { laut: 0.4, rate: [1.3, 1.1, 0.9][Math.round(d.groesse)] }); d.wedeln = 1; }
     if (art === 'keks') { q.ziel = 'klein'; q.w = 3.4; this._boing(); }
     if (art === 'chili') q.w = 0.1; if (art === 'tropfen') q.w = 0.1; if (art === 'stern') sp.ton.spiel('funkeln', { laut: 0.4 }); if (art === 'lolli') sp.ton.spiel('funkeln', { laut: 0.3, rate: 0.8 });
-    if (art === 'feder') { q.w = 0.15; d.boden = this.boden; } if (art === 'note') { q.b = -0.6; q.i = 0; q.j = 0; q.tempo = 1; sp.ton.musik.spiele(null); for (const [, m] of JAKOB) for (const n of ['spieluhr', 'marimba']) sp.ton.hole(probe(n, m).auftrag); } if (art === 'blume') this._saeen(k);
+    if (art === 'feder') { q.w = 0.15; d.boden = this.boden; } if (art === 'note') { q.b = -0.6; q.i = 0; q.j = 0; q.tempo = 1; sp.ton.musik.spiele(null); for (const [, m] of JAKOB) for (const n of ['spieluhr', 'marimba']) sp.ton.hole(probe(n, m).auftrag); } if (art === 'blume') this._saeen(k); if (art === 'mais') { q.w = 0.25; q.satt = 0; }
   }
   _boing() { const q = this.an.keks, g = q.ziel === 'gross'; this.sp.ton.spiel('huepf', { laut: 0.6, rate: g ? 0.6 : 1.5 }); if (g) { this.sp.ton.spiel('wachsen', { laut: 0.18, rate: 2.4 }); if (this.d.groesse > 1.5) this.sp.kamera.schuettel(0.6); } }
   /** Blumen sprießen auf Kopf, Rücken und Schwanz */
@@ -45,17 +45,27 @@ export class Wirkung {
     const q = this.an.note, d = this.d, sp = this.sp, s = d.bau.s; q.schnell = naehern(q.schnell ?? 0, 0, 0.6, dt); q.b += dt * (2.5 + 1.8 * q.schnell); const spiel = (v0, laut, okt, kopf) => { const b = q.b - v0 * 8, i = 'i' + v0; if (b < 0) return; q[i] ??= 0; while (JAKOB[q[i] % 32][0] + 32 * Math.floor(q[i] / 32) <= b) { const m = JAKOB[q[i] % 32][1] + okt; q[i]++; for (const [ins, l] of v0 ? [['spieluhr', laut]] : [['marimba', laut], ['spieluhr', 0.6 * laut]]) { const p = probe(ins, m); sp.ton.spiel(p.auftrag, { laut: l, rate: p.rate, hall: 0.25, streu: 0 }); } d.maulPunkt(v); d.kopfHalter.getWorldDirection(w); sp.funken.neu(v.x + w.x * 0.25 * s, v.y, v.z + w.z * 0.25 * s, { bild: 'note', farbe: [['#9a63ff', '#c9a6ff'], ['#ff6fb5'], ['#3fb4f0']][v0], gr: 0.32 * s, leben: 1.6, v: [w.x * 0.8 * s + 0.2 * s, (0.6 + 0.05 * (m - 65)) * s, w.z * 0.8 * s], streu: 0.25 * s, zieh: 0.7, dreh: 0.8 }); if (kopf) { q.mund = 0.5; d.yFeder.v += 0.7; if (sp.kind.akt === null && q[i] % 8 === 1) sp.kind.huepf(1); } } };
     spiel(0, 0.5, 0, true); if (q.k > 1) spiel(1, 0.32, 12); if (q.k > 2) spiel(2, 0.3, -12); q.mund = naehern(q.mund ?? 0, 0, 5, dt); d.mundHalt = q.mund; if (!this.an.wolke) d.gierV = 0.5 * Math.sin(q.b * Math.PI) ; d.wedeln = 1;
   }
+  /** Mais: Überall am Dino ploppt Popcorn heraus, erst langsam, dann immer schneller */
+  _poppen(dt, s0) {
+    const q = this.an.mais, d = this.d, sp = this.sp, s = d.bau.s; if ((q.w -= dt) > 0) return; const voll = mische(0.35, 1, klemme(q.t / 2.5)) * (0.72 + 0.28 * Math.sin(q.t * 1.3)); q.w = zufall(0.13, 0.3) / (voll * (0.7 + 0.3 * q.k)); let j = 0; do d.hautPunkt((Math.random() * d.NP) | 0, v, n); while (++j < 12 && (n.y < 0.2 || v.y - d.hoeheG < 0.8 * s)); q.n++;
+    const a = zufall(-0.9, 1.0), t = zufall(0.7, 1.9) * s0; w.set(Math.sin(a) * t, zufall(2.6, 4.1) * s0, Math.cos(a) * t); if (this.pop.neu(v, w, zufall(0.12, 0.17) * s0 * [1, 0.95, 0.85][Math.round(d.groesse)])) { sp.ton.spiel('plopp', { laut: zufall(0.22, 0.42), rate: zufall(1.1, 1.9), seite: sp.seite(v) }); sp.funken.stoss(2, v.x, v.y, v.z, { bild: 'staub', farbe: '#fff6dc', gr: 0.2 * s0, leben: 0.5, v: [0, 0.6 * s0, 0], streu: 0.5 * s0, zieh: 2, wachs: 1, a: 0.5 }); if (q.n % 3 === 0) d.yFeder.v += 0.5; }
+    if (q.n === 14 && sp.redetNoch < 0.2) sp.sag('suppe_popcorn'); if (q.n % 26 === 25) this.laut('lach', { laut: 0.4 });
+  }
+  /** angetipptes Popcorn fliegt ins Maul */
+  _popTipp(ray) {
+    let b = null, bd = 1e9; const s = this.d.bau.s; for (const q of this.pop.l) { if (!q.z || q.z === 'maul') continue; w.subVectors(q.p, ray.origin); const t = w.dot(ray.direction); if (t > 0 && t < bd && w.addScaledVector(ray.direction, -t).length() < q.r * 1.5 + 0.07 * s) { bd = t; b = q; } } if (!b) return false; let k = 0; const o = b.p; for (const q of this.pop.l.filter((x) => x.z && x.z !== 'maul' && x.p.distanceTo(o) < 0.75 * s).sort((x, y) => x.p.distanceTo(o) - y.p.distanceTo(o)).slice(0, 4)) { q.z = 'maul'; q.t = -0.09 * k++; q.von.copy(q.p); } this.sp.ton.spiel('huepf', { laut: 0.35, rate: 1.5 }); this.d.schau(o, 1); this.d.tu('schnappen'); return true;
+  }
   _stumm() { this.d.mundHalt = 0; if (!this.an.wolke) this.d.gierV = 0; this.sp.ton.musik.spiele('wiese'); }
   /** alles klingt ab; danach ist er wieder wie vorher */
   aus() { if (this.an.note) this._stumm(); for (const a in this.an) if (a === 'wolke') this.d.haltung('steht', 5); this.an = {}; }
   /** sofort alles zurücksetzen */
   weg() {
-    const d = this.sp.gross, u = d.material.userData.u; this.an = {}; this.bl = []; this.blu.visible = false; this.lift = this.liftV = 0; this.bunt = this.glut = 0; u.uBunt.value = u.uLicht.value = 0; this.hof.visible = this.fleck.visible = false; if (d.boden === this.boden) d.boden = hoehe; if (this.gr !== 1) { this.gr = 1; this.grV = 0; d.extra = 1; d.setzeGroesse(d.groesse); } if (this.nacht > 0) { this.nacht = 0; this.sp.w.himmel.setze(0); this.sp.ton.schleife('grillen', 0); } this.blasen.weg(); d.gierV = 0; d.zappeln = 0; }
+    const d = this.sp.gross, u = d.material.userData.u; this.an = {}; this.bl = []; this.blu.visible = false; this.pop.weg(); this.lift = this.liftV = 0; this.bunt = this.glut = 0; u.uBunt.value = u.uLicht.value = 0; this.hof.visible = this.fleck.visible = false; if (d.boden === this.boden) d.boden = hoehe; if (this.gr !== 1) { this.gr = 1; this.grV = 0; d.extra = 1; d.setzeGroesse(d.groesse); } if (this.nacht > 0) { this.nacht = 0; this.sp.w.himmel.setze(0); this.sp.ton.schleife('grillen', 0); } this.blasen.weg(); d.gierV = 0; d.zappeln = 0; }
   // ---- Antippen ----
   /** true, wenn der Finger etwas getroffen hat */
   tippe(ray) {
     const sp = this.sp, d = this.d, s = d.bau.s; let b = null, bd = 1e9; for (const q of this.blasen.l) { if (!q.an) continue; w.subVectors(q.p, ray.origin); const t = w.dot(ray.direction); if (t > 0 && t < bd && w.addScaledVector(ray.direction, -t).length() < q.r * 1.35 + 0.05 * s) { bd = t; b = q; } } if (b) { this.platz(b, 1); return true; }
-    const h = d.treffer(ray, 1.25); if (!h) return false; const a = this.an; sp.herzen(2, h.punkt); d.schau(sp.kamera.c.position, 1); if ((this.lachT ?? 0) <= 0) { this.lachT = 0.9; this.laut('lach', { laut: 0.55 }); if (!d.tut('niesen')) d.tu('kichern'); }
+    if (this._popTipp(ray)) return true; const h = d.treffer(ray, 1.25); if (!h) return false; const a = this.an; if (a.mais) { a.mais.w = 0; a.mais.t = Math.max(a.mais.t, 3); for (let i = 0; i < 6; i++) { a.mais.w = 0; this._poppen(0, d.bau.s / this.gr); } } sp.herzen(2, h.punkt); d.schau(sp.kamera.c.position, 1); if ((this.lachT ?? 0) <= 0) { this.lachT = 0.9; this.laut('lach', { laut: 0.55 }); if (!d.tut('niesen')) d.tu('kichern'); }
     if (a.wolke) { this.liftV += 1.5 * s; this.dreh = (this.dreh ?? 0) + (Math.random() < 0.5 ? -1 : 1) * 5.5; sp.ton.spiel('huepf', { laut: 0.35 }); }
     if (a.lolli) { a.lolli.schub = 1; } if (a.stern) { this.stoss = 1; sp.sterne(14, h.punkt, 0.22 * s, { g: -0.2 * s, leben: 1.6, streu: 2 * s }); sp.ton.spiel('stern', { laut: 0.4, rate: zufall(0.9, 1.5) }); }
     if (a.keks && a.keks.t > 0.8) { a.keks.ziel = a.keks.ziel === 'klein' ? 'gross' : 'klein'; a.keks.w = Math.max(a.keks.w, 2.6); a.keks.t = 0; this._boing(); } if (a.tropfen) this.blubb(2); if (a.feder) a.feder.hoch = true; if (a.note) { a.note.schnell = 1; sp.funken.stoss(7, h.punkt.x, h.punkt.y, h.punkt.z, { bild: 'note', farbe: ['#9a63ff', '#ff6fb5', '#3fb4f0', '#ffd23c'], gr: 0.3 * s, leben: 1.4, v: [0, 1.1 * s, 0], streu: 1.1 * s, zieh: 0.8, dreh: 2 }); } if (a.blume) { this.bl.forEach((q, i) => { q.g *= 0.2; q.auf = false; q.w = 0.035 * i; }); sp.funken.stoss(16, h.punkt.x, h.punkt.y, h.punkt.z, { bild: 'blatt', farbe: ['#ffb3d6', '#ffffff', '#c9b8ff', '#a9e4ff'], gr: 0.18 * s, leben: 1.7, v: [0, 1.5 * s, 0], streu: 1.4 * s, g: 1.5 * s, zieh: 1, dreh: 4 }, 0.2 * s); } if (a.chili) a.chili.w = Math.min(a.chili.w, 0.35); return true;
@@ -84,6 +94,7 @@ export class Wirkung {
     if (a.chili && (a.chili.w -= dt) < 0) { a.chili.w = this.niesen() + zufall(1.2, 2) / a.chili.k; }
     // Seifenblasen
     if (a.tropfen && (a.tropfen.w -= dt) < 0) { const q = a.tropfen; q.w = zufall(1.0, 1.6) / (0.7 + 0.3 * q.k); if (!d.tut('niesen')) { d.tu('ruelpsen', { tempo: 1.7, staerke: 0.75 }); const self = this; sp.abl.starte((function* () { yield 0.3 / (1.7 * d._at()); if (self.an.tropfen) self.blubb(1 + q.k); })()); } }
+    if (a.mais) this._poppen(dt, s0); if (a.mais || this.pop.m.visible) { d.maulPunkt(v); this.pop.update(dt, 8.5 * s0, hoehe, v, a.mais ? 6 : 0.5, () => { sp.ton.spiel('schnapp', { laut: 0.3, rate: zufall(1.3, 1.7) }); if (!d.tut('niesen')) d.tu('kauen', { tempo: 1.7 }); if (a.mais && ++a.mais.satt === 3) { sp.herzen(3); if (sp.redetNoch < 0.3) sp.sag('suppe_lecker'); } }, (q) => { if (Math.random() < 0.3) sp.ton.spiel('plopp', { laut: 0.08, rate: 2.2, seite: sp.seite(q.p) }); }); }
     this.blasen.update(dt, 0.3 * s0, (q) => this.platz(q, 0.35));
   }
 }

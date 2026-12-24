@@ -3,11 +3,11 @@ import { std, tint, zus, chili } from './dinge.js';
 import { rauschen } from '../dino/haut.js';
 import { weich, mische } from '../mathe.js';
 // Zaubertopf, Löffel, Zutaten, Suppe und Seifenblasen. Der Topf steht bei y = 0, Rand bei y = 0,92
-export const ZUTATEN = ['wolke', 'lolli', 'keks', 'stern', 'chili', 'tropfen', 'blume', 'feder', 'note'];
+export const ZUTATEN = ['wolke', 'lolli', 'keks', 'stern', 'chili', 'tropfen', 'blume', 'feder', 'note', 'mais'];
 /** sechs Zutaten liegen da, jede Suppe andere */
-export const REIHEN = [['feder', 'lolli', 'blume', 'note', 'wolke', 'keks'], ['wolke', 'lolli', 'keks', 'stern', 'chili', 'tropfen'], ['blume', 'stern', 'feder', 'chili', 'note', 'tropfen']];
+export const REIHEN = [['feder', 'lolli', 'blume', 'note', 'wolke', 'keks'], ['wolke', 'lolli', 'keks', 'stern', 'chili', 'tropfen'], ['mais', 'stern', 'feder', 'chili', 'note', 'tropfen'], ['mais', 'wolke', 'blume', 'keks', 'lolli', 'stern']];
 export const SUPPE = { r: 0.63, voll: 0.76, leer: 0.4, rand: 0.92 };
-export const ZFARBE = { wolke: ['#ffffff', '#dcecff'], lolli: ['#ff6fb5', '#ffd23c'], keks: ['#c98a4b', '#8a5428'], stern: ['#ffd23c', '#fff3a8'], chili: ['#ff4a30', '#ff9a3c'], tropfen: ['#3fb4f0', '#a5e4ff'], blume: ['#ff8fc4', '#8fe07a'], feder: ['#ff7a3c', '#ffd9a0'], note: ['#9a63ff', '#dcc4ff'] };
+export const ZFARBE = { wolke: ['#ffffff', '#dcecff'], lolli: ['#ff6fb5', '#ffd23c'], keks: ['#c98a4b', '#8a5428'], stern: ['#ffd23c', '#fff3a8'], chili: ['#ff4a30', '#ff9a3c'], tropfen: ['#3fb4f0', '#a5e4ff'], blume: ['#ff8fc4', '#8fe07a'], feder: ['#ff7a3c', '#ffd9a0'], note: ['#9a63ff', '#dcc4ff'], mais: ['#ffcf3a', '#fff3c4'] };
 const C = (h) => new THREE.Color(h), farbig = (g, f, tief = 0.7) => { const c = C(f), d = c.clone().multiplyScalar(tief); return tint(g, (o, x, y, z, nx, ny) => o.copy(c).lerp(d, weich(0.3, -0.9, ny) * 0.8)); };
 const BUNT = std({ vertexColors: true, roughness: 0.42 }), TOPF = std({ vertexColors: true, roughness: 0.34, side: THREE.DoubleSide });
 const netz = (l, m = BUNT) => { const n = new THREE.Mesh(l.length > 1 ? zus(l) : l[0], m); n.castShadow = n.receiveShadow = true; return n; };
@@ -40,6 +40,9 @@ const BAU = {
   chili() { const o = chili(), a = new THREE.Group(); o.scale.setScalar(0.235); o.position.set(-0.01, -0.03, 0); a.add(o); return a; },
   blume() { const l = []; for (let i = 0; i < 6; i++) { const a = i * 1.047, g = new THREE.SphereGeometry(0.105, 18, 12).scale(1, 0.72, 0.42).translate(0.135, 0, 0); g.rotateZ(a); l.push(tint(g, (o, x, y) => o.set('#ff5fa8').lerp(C('#ffc4e2'), weich(0.06, 0.22, Math.hypot(x, y))))); } l.push(kugel(0.085, 0, 0, 0.02, '#ffd23c', 1, 1, 0.75), farbig(new THREE.CapsuleGeometry(0.02, 0.2, 4, 8).translate(0, -0.25, -0.02), '#5cb84a')); for (const s of [-1, 1]) l.push(farbig(new THREE.SphereGeometry(0.07, 14, 10).scale(1.25, 0.5, 0.3).rotateZ(s * 0.6).translate(s * 0.085, -0.27, -0.02), '#7ed25e')); const m = netz(l, std({ vertexColors: true, roughness: 0.5 })); m.position.y = 0.06; const o = new THREE.Group(); o.add(m); return o; },
   feder() { const p = []; for (let i = 0; i <= 90; i++) { const u = i / 90, a = u * 6.283 * 4; p.push(new THREE.Vector3(Math.cos(a) * 0.135, -0.17 + 0.34 * u, Math.sin(a) * 0.135)); } const l = [farbig(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p), 110, 0.03, 8), '#ff8a3c', 0.75)]; for (const y of [-0.2, 0.2]) l.push(farbig(new THREE.CylinderGeometry(0.185, 0.185, 0.055, 28).translate(0, y, 0), '#3fb4f0')); return netz(l, std({ vertexColors: true, roughness: 0.28, side: THREE.DoubleSide })); },
+  mais() { // Kolben mit runden Körnern, unten in grünen Blättern
+    const l = [kugel(0.105, 0, 0.02, 0, '#f0b322', 1, 2.35, 1, 18)]; for (let j = 0; j < 12; j++) { const y = -0.2 + j * 0.038, r = 0.108 * Math.sqrt(Math.max(0.05, 1 - ((y - 0.02) / 0.262) ** 2)), k = 11; for (let i = 0; i < k; i++) { const a = ((i + (j & 1) * 0.5) / k) * 6.2832; l.push(farbig(new THREE.SphereGeometry(0.031, 8, 6).scale(1, 0.78, 0.8).rotateY(Math.PI / 2 - a).translate(Math.cos(a) * r, y, Math.sin(a) * r), (i * 3 + j * 5) % 7 ? '#ffd23c' : '#ffe88a', 0.82)); } }
+    for (const [a, h, n] of [[0.3, 0.34, 0.5], [2.4, 0.3, 0.62], [4.5, 0.32, 0.55]]) l.push(farbig(new THREE.SphereGeometry(0.115, 14, 12).scale(0.95, h / 0.115 * 0.62, 0.22).translate(0, 0.12, 0).rotateX(n).translate(0, -0.24, 0.05).rotateY(a), '#7fcb52', 0.6)); l.push(farbig(new THREE.CylinderGeometry(0.03, 0.035, 0.09, 10).translate(0, -0.28, 0), '#5aa63c')); const m = netz(l, std({ vertexColors: true, roughness: 0.36 })); m.rotation.z = -0.28; m.position.y = 0.03; const o = new THREE.Group(); o.add(m); return o; },
   note() { const f = '#8a4dff', l = [kugel(0.105, -0.12, -0.17, 0, f, 1.15, 0.85, 0.7), kugel(0.105, 0.15, -0.12, 0, f, 1.15, 0.85, 0.7)]; for (const [x, y] of [[-0.018, -0.17], [0.252, -0.12]]) l.push(farbig(new THREE.CapsuleGeometry(0.026, 0.34, 4, 10).translate(x, y + 0.18, 0), f)); l.push(farbig(new THREE.CapsuleGeometry(0.046, 0.27, 4, 10).scale(1, 1, 0.8).rotateZ(-1.388).translate(0.117, 0.21, 0), '#b18aff')); return netz(l, std({ vertexColors: true, roughness: 0.22, emissive: '#6a2fe0', emissiveIntensity: 0.25 })); },
   tropfen() { const p = []; for (let i = 0; i <= 26; i++) { const u = i / 26, w = u * Math.PI; p.push(new THREE.Vector2(0.18 * Math.sin(w) * Math.pow(Math.sin(w / 2 + 0.0), 0) * (u < 0.5 ? 1 : Math.pow(1 - (u - 0.5) * 2, 0.32)), -0.17 * Math.cos(w) + (u > 0.5 ? 0.17 * (u - 0.5) * 2 : 0))); } p[0].x = p[26].x = 0.0005; const g = tint(new THREE.LatheGeometry(p, 32), (o, x, y) => o.set('#1f8fe0').lerp(C('#9fe4ff'), weich(-0.15, 0.3, y))), o = new THREE.Group(); o.add(netz([g, kugel(0.03, -0.075, 0.035, 0.125, '#ffffff', 0.8, 1.5, 0.5, 12)], std({ vertexColors: true, roughness: 0.08, emissive: '#1c7fc4', emissiveIntensity: 0.3 }))); return o; },
 };
@@ -67,6 +70,25 @@ export function suppe() {
   return m;
 }
 
+/** Popcorn: fliegt, hüpft auf der Wiese und bleibt liegen; ein Netz für alle */
+export class Popcorn {
+  constructor(szene, n = 44) {
+    const l = [[0, 0, 0, 0.6], [0.5, 0.18, 0.1, 0.46], [-0.46, 0.2, 0.16, 0.48], [0.06, 0.5, -0.1, 0.5], [0.1, 0.1, 0.52, 0.42], [-0.1, 0.12, -0.5, 0.44]].map(([x, y, z, r]) => new THREE.SphereGeometry(r, 9, 7).translate(x, y, z)), g = tint(zus(l), (o, x, y, z, nx, ny) => o.set('#ffe39a').lerp(C('#fffdf2'), weich(-0.55, 0.25, ny + y * 0.5)));
+    this.l = Array.from({ length: n }, () => ({ z: null, p: new THREE.Vector3(), v: new THREE.Vector3(), von: new THREE.Vector3(), a: new THREE.Euler(), d: new THREE.Vector3(), r: 0, t: 0 })); this.o = new THREE.Object3D(); this.m = new THREE.InstancedMesh(g, std({ vertexColors: true, roughness: 0.8, emissive: '#fff0c0', emissiveIntensity: 0.14 }), n); this.m.castShadow = true; this.m.frustumCulled = this.m.visible = false; szene.add(this.m);
+  }
+  neu(p, v, r) { let q = this.l.find((x) => !x.z); if (!q) { q = this.l.reduce((a, b) => (b.z === 'liegt' && (a.z !== 'liegt' || b.t > a.t) ? b : a)); if (q.z !== 'liegt') return null; } q.z = 'fliegt'; q.p.copy(p); q.v.copy(v); q.r = r; q.t = 0; q.d.set(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).multiplyScalar(14); return q; }
+  weg() { for (const q of this.l) q.z = null; this.m.visible = false; }
+  /** g = Schwere, boden(x, z), maul = Ziel für angetippte, dauer = wie lange es liegen bleibt */
+  update(dt, g, boden, maul, dauer, gefressen, auf) {
+    let da = false; const o = this.o; this.l.forEach((q, i) => {
+      let k = 0; if (q.z) { da = true; q.t += dt; k = q.z === 'fliegt' ? weich(0, 0.14, q.t) * mische(1.35, 1, weich(0, 0.3, q.t)) : 1; }
+      if (q.z === 'fliegt') { q.v.y -= g * dt; q.p.addScaledVector(q.v, dt); q.a.x += q.d.x * dt; q.a.y += q.d.y * dt; q.a.z += q.d.z * dt; const h = boden(q.p.x, q.p.z) + q.r * 0.62; if (q.p.y < h) { q.p.y = h; if (q.v.y < -0.16 * g) { auf?.(q); q.v.y *= -0.42; q.v.x *= 0.62; q.v.z *= 0.62; q.d.multiplyScalar(0.6); } else { q.z = 'liegt'; q.t = 0; } } }
+      else if (q.z === 'liegt') { k = 1 - weich(dauer, dauer + 0.5, q.t); if (q.t > dauer + 0.5) q.z = null; }
+      else if (q.z === 'maul') { const u = Math.min(1, q.t / 0.5); q.p.lerpVectors(q.von, maul, u * u * (3 - 2 * u)); q.p.y += 4 * u * (1 - u) * q.r * 5; q.a.x += 9 * dt; k = 1 - 0.4 * u; if (u >= 1) { q.z = null; k = 0; gefressen?.(q); } }
+      o.position.copy(q.p); o.rotation.copy(q.a); o.scale.setScalar(Math.max(1e-4, q.z ? q.r * k : 0)); o.updateMatrix(); this.m.setMatrixAt(i, o.matrix); });
+    this.m.visible = da; this.m.instanceMatrix.needsUpdate = true; return da;
+  }
+}
 /** schillernde Seifenblasen: ein Netz für alle */
 export class Blasen {
   constructor(szene, n = 18, kraft = 1) {

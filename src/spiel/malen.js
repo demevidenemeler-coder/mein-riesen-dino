@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { RF } from '../dino/dino.js';
 import { staffelei, farbtopf, maleStrich, FARBEN, BLATT, TOPFX } from '../welt/krakel.js';
 import { std } from '../welt/dinge.js';
 import { klemme, naehern, mische, weich, zufall } from '../mathe.js';
@@ -10,7 +11,7 @@ const TF = FARBEN.map((f) => (f === 'bunt' ? ['#ff4350', '#ffc21f', '#35b957', '
 /** Die Staffelei auf der Wiese: antippen, dann wird gemalt */
 export class MalPlatz {
   constructor(sp) { this.sp = sp; this.stufe = 'malen'; this.los = 'malen_los'; this.an = false; this.da = 0; this.gr = 1; this.wackel = 0; this.o = staffelei(true); this.o.visible = false; sp.szene.add(this.o); }
-  start() { const g = Math.round(this.sp.dino.groesse), [x, z, gr] = [[-2.15, -2.3, 0.4], [-3.7, -3.9, 0.74], [-8.8, -8.2, 2.1]][g]; this.gr = gr; this.o.position.set(x, hoehe(x, z) - 0.02 * gr, z); this.o.rotation.y = 0.32; this.an = true; }
+  start() { const g = Math.round(this.sp.dino.groesse), [x, z, gr] = [[-2.15, -2.3, 0.4], [-3.7, -3.9, 0.74], [-8.8 * RF, -8.2 * RF, 2.1 * RF]][g]; this.gr = gr; this.o.position.set(x, hoehe(x, z) - 0.02 * gr, z); this.o.rotation.y = 0.32; this.an = true; }
   weg() { this.an = false; this.da = 0; this.o.visible = false; }
   zeigen(dt) { this.da = naehern(this.da, this.an ? 1 : 0, 9, dt); const o = this.o; o.visible = this.da > 0.02; if (!o.visible) return; this.wackel = naehern(this.wackel, 0, 3.5, dt); o.rotation.z = Math.sin(this.sp.t * 20) * 0.05 * this.wackel; const q = this.gr * this.da; o.scale.set(q, q * (1 + 0.05 * Math.sin(this.sp.t * 17) * this.wackel), q); }
   getroffen(ray) { if (!this.an) return false; v.copy(this.o.position); v.y += 1.3 * this.gr; w.subVectors(v, ray.origin); const t = w.dot(ray.direction); return t > 0 && w.addScaledVector(ray.direction, -t).length() < Math.max(1.3 * this.gr, t * 0.036); }
@@ -26,11 +27,11 @@ export class Malen {
     this.t = FARBEN.map((f, i) => { const o = farbtopf(f); o.position.set(TOPFX(i), 0, 0.55); o.scale.setScalar(1.12); g.add(o); return { o, y: 0, v: 0, hoch: 0 }; });
   }
   start() {
-    this._bau(); const sp = this.sp, d = sp.dino, s = d.bau.s, g = Math.round(d.groesse), e = (this.e = [0.66, 1.0, 1.9][g]), y = hoehe(0, 0), self = this; this.g = g; this.y = y; this.gruppe.visible = true; this.gruppe.position.set(0, y, 0); this.gruppe.scale.setScalar(e); sp.nest.visible = sp.matsch.visible = false; sp.stufen.heim.ball.weg(); sp.hut.weg(); sp.buddel.weg(); sp.koch.weg(); sp.mal.weg();
+    this._bau(); const sp = this.sp, d = sp.dino, s = d.bau.s, g = Math.round(d.groesse), e = (this.e = [0.66, 1.0, 1.9 * RF][g]), y = hoehe(0, 0), self = this; this.g = g; this.y = y; this.gruppe.visible = true; this.gruppe.position.set(0, y, 0); this.gruppe.scale.setScalar(e); sp.nest.visible = sp.matsch.visible = false; sp.stufen.heim.ball.weg(); sp.hut.weg(); sp.buddel.weg(); sp.koch.weg(); sp.mal.weg();
     sp.loecher([0, 0.2 * e, 1.75 * e], [0, 1.2 * e, 1.7 * e], [-2.4 * e, 0, 1.1 * e]); this.nahKamera(); sp.kamera.sofort(); sp.w.radius = 4.6 * e + 1.2 * s;
     // Der Dino steht links, der Kopf neben dem Blatt
     d.laeuft.length = 0; d.wach = 1; d.zappeln = 0; d.mundHalt = 0; d.backen = 0; d.buddelt = 0; d.schau(null, 0); this.gier = [1.15, 1.2, 1.2][g]; d.setzePosition(-2.6 * e, 0, this.gier); this.schaut(60); for (let i = 0; i < 150; i++) d.update(1 / 60); d.setzePosition(d.pos.x + [-1.78, -1.92, -2.08][g] * e - d.kopfWelt.x, d.pos.z + [0.3, 0.25, 0.1][g] * e - d.kopfWelt.z, this.gier); this.stand = d.pos.clone(); for (let i = 0; i < 60; i++) d.update(1 / 60); d.wedeln = 0.6;
-    sp.kindSetze([1.86, 1.88, 1.9][g] * e, 0.12 * e, -0.75); if (g === 2) sp.kind.objekt.scale.setScalar(1.75); sp.kind.haltung('steht', 40); sp.kindSchaut = null; this.blickP = new THREE.Vector3(0, y + BLATT.y * e, 0); this.kr = null; this.puff = 0; this.pustet = false; this.wunsch = false; this.strich = null; this.fertigT = 0; this.tropfT = 0; this.tonT = 0; this.tonAlt = -1; this.flatter = 0; this.runde = 0; this.lebt = 0; this.farbe = (Math.random() * 6) | 0; this.striche = sp.stand.blatt ?? []; this.neuMalen(); this.phase = 'malt'; sp.ton.musik.spiele('wiese'); for (const k of ['puste', 'pfft', 'quiek', 'quieklach', 'quiekoh', 'singt', 'plopp', 'tipp', 'huepf', 'ball', 'hui', 'zauber', 'klecks']) sp.ton.hole(['k', k]); for (const m of TOENE) sp.ton.hole(probe('kalimba', m).auftrag); this.zuschauer(true);
+    sp.kindSetze([1.86, 1.88, 1.9][g] * e, 0.12 * e, -0.75); if (g === 2) sp.kind.objekt.scale.setScalar(1.86 * RF); sp.kind.haltung('steht', 40); sp.kindSchaut = null; this.blickP = new THREE.Vector3(0, y + BLATT.y * e, 0); this.kr = null; this.puff = 0; this.pustet = false; this.wunsch = false; this.strich = null; this.fertigT = 0; this.tropfT = 0; this.tonT = 0; this.tonAlt = -1; this.flatter = 0; this.runde = 0; this.lebt = 0; this.farbe = (Math.random() * 6) | 0; this.striche = sp.stand.blatt ?? []; this.neuMalen(); this.phase = 'malt'; sp.ton.musik.spiele('wiese'); for (const k of ['puste', 'pfft', 'quiek', 'quieklach', 'quiekoh', 'singt', 'plopp', 'tipp', 'huepf', 'ball', 'hui', 'zauber', 'klecks']) sp.ton.hole(['k', k]); for (const m of TOENE) sp.ton.hole(probe('kalimba', m).auftrag); this.zuschauer(true);
     sp.abl.starte((function* () { yield 0.9; sp.sag(self.striche.length ? 'malen_pust' : 'malen_so', { unterbrich: true }); sp.kind.haltung('zeigt'); if (self.striche.length) self.zeigDino(4); else self.zeigMalen(4.5); yield 2.8; if (sp.kind.name === 'zeigt') sp.kind.haltung('steht'); })()); sp.ui.leiste([{ id: 'heim', name: 'Nach Hause', bild: 'nest', ecke: true }]);
   }
   nahKamera(tempo = 2.4) { const e = this.e; this.sp.kamera.soll({ x: 0, y: this.y + 1.1 * e, z: 0, ab: 5.0 * e, hoch: 0.1, gier: 0, tempo }); }

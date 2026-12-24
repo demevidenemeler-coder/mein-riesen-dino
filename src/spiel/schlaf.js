@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { Decke } from '../welt/dinge.js';
 import { klemme, naehern, weich, zufall, mische } from '../mathe.js';
+import { MASSSTAB } from '../dino/dino.js';
 import { hoehe } from '../welt/gelaende.js';
 import { Sternbild, NAMEN } from './sternbild.js';
 import { KUSCHEL, kuscheltier, Laterne, Schnuppe } from '../welt/schlafland.js';
@@ -61,7 +62,7 @@ export class Schlaf {
     if (waechst) {
       // Er leuchtet und wächst im Schlaf, die Decke wird zu klein
       const s0 = d.bau.s; st.groesse = g1; st.getan = {}; sp.sichern(); sp.ton.dinoVorrat(g1); sp.kindSchaut = v.set(nx, 1, nz).clone(); const u = d.material.userData.u.uGlut; sp.ton.spiel('wachsen', { laut: 0.7 }); sp.kind.haltung('staunt'); yield* sp.abl.gleite(0.9, (k) => (u.value = k * 0.75)); d.haltung('streckt', 1.6); d.wach = 1; let warf = false, klang = 0;
-      sp.kind.gehen = 0; const o = sp.kind.objekt.position, kx = o.x, kz = o.z, k1 = [nx + 2.0 * Math.exp(mische(Math.log(s0), Math.log(g1 === 1 ? 1.02 : 2.75), 1)) + 0.7, nz + 0.4 * (g1 === 1 ? 1.02 : 2.75)];
+      sp.kind.gehen = 0; const o = sp.kind.objekt.position, kx = o.x, kz = o.z, k1 = [nx + 2.0 * Math.exp(mische(Math.log(s0), Math.log(MASSSTAB[g1]), 1)) + 0.7, nz + 0.4 * MASSSTAB[g1]];
       yield* sp.abl.gleite(3.6, (k) => { const e = k * k * (3 - 2 * k), ueber = 0.10 * Math.sin(k * Math.PI * 5) * (1 - k) * k * 4; sp.groesse(klemme(g0 + (g1 - g0) * e + ueber * 0.5, g0, 2)); u.value = 0.75 + 0.25 * Math.sin(k * 40) - weich(0.72, 1, k) * 0.9; const s = d.bau.s; sp.ui.blitz(0.6 * Math.exp(-(((k - 0.5) / 0.13) ** 2))); sp.kamera.soll({ x: nx + 0.3 * s, y: hoehe(nx, nz) + 1.15 * s, z: nz, ab: 9.8 * s, hoch: 0.1, gier: 0.42, tempo: 5 }); sp.nest.scale.setScalar(1.75 * s); if (k > 0.25 && !warf) { warf = true; self.weg = 0.001; } o.x = mische(kx, k1[0], e); o.z = mische(kz, k1[1], e); o.y = hoehe(o.x, o.z); if ((klang -= sp.dt) < 0) { klang = 0.16; for (let i = 0; i < 5; i++) { d.hautPunkt((Math.random() * d.NP) | 0, w); sp.sterne(1, w, 0.26 * s, { streu: 1.1 * s, g: 0, leben: 1.2 }); } } });
       u.value = 0; sp.ui.blitz(0); sp.groesse(g1); this.zeitZiel = 4; this.zeitT = 0.5; sp.kamera.schuettel(0.7); d.haltung('steht', 3); d.schau(sp.kamera.c.position, 1); d.wedeln = 0.9; sp.hut.setze(sp.stand.hut); yield 0.3; sp.sag('gewachsen_' + g1, { unterbrich: true }); sp.kind.haltung('jubelt'); if (g1 === 2) { d.tu('bruellen'); sp.ton.dino('bruell', 2, { verz: 0.25 }); yield 0.6; sp.kamera.schuettel(1); yield 2.6; } else { d.tu('freuen'); sp.ton.dino('gruss', g1); yield 2.6; } sp.herzen(6); yield 0.6;
     } else { this.zeitZiel = 4; this.zeitT = 0.45; this.weg = 0.001; d.haltung('streckt', 1.6); d.wach = 1; sp.ton.dino('gaehn', g0); yield 1.7; d.haltung('steht', 3); sp.sag(tau ? 'schnee_morgen' : 'morgen', { unterbrich: true }); d.tu('nicken'); sp.ton.dino('gruss', g0); sp.kind.haltung('winkt'); yield 2; yield* sp.zwerg.waechst(); }

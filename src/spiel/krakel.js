@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { RF } from '../dino/dino.js';
 import { kreatur, augeForm, augeStoff, fussForm } from '../welt/krakel.js';
 import { std } from '../welt/dinge.js';
 import { klemme, naehern, mische, weich, winkel, zufall } from '../mathe.js';
@@ -10,7 +11,7 @@ import { TOENE } from './wetter.js';
 const v = new THREE.Vector3(), w = new THREE.Vector3(), n = new THREE.Vector3(), q1 = new THREE.Quaternion(), e1 = new THREE.Euler(0, 0, 0, 'YXZ'), m1 = new THREE.Matrix4(), m2 = new THREE.Matrix4(), f1 = new THREE.Color();
 export const MAX = 6; const NAH = 2, VIEL = 16;
 // wo sie auf der Wiese wohnen, je Größe des Dinos
-const ORT = [[[0.6, -0.95], [-1.6, -0.3]], [[2.2, -1.5], [-2.6, 1.3]], [[6.4, 2.7], [-7.6, 4.6]]];
+const ORT = [[[0.6, -0.95], [-1.6, -0.3]], [[2.2, -1.5], [-2.6, 1.3]], [[6.4 * RF, 2.7 * RF], [-7.6 * RF, 4.6 * RF]]];
 /** Die lebendig gewordenen Bilder: sie wohnen auf der Wiese, singen ihr eigenes Lied und spielen mit dem Dino */
 export class KrakelSchar {
   constructor(sp) {
@@ -31,12 +32,12 @@ export class KrakelSchar {
   // ---- Wo sind sie gerade? ----
   bewohner() { return this.sp.stand.krakel.slice(-NAH).reverse(); }
   _platz(i, name) {
-    const sp = this.sp, g = Math.round(sp.gross.groesse), s = sp.gross.bau.s; if (name === 'heim') { const sn = sp.schnee.soll > 0, o = sn && g === 2 && i === 0 ? [5.6, -4.6] : sn && g === 0 && i === 1 ? [1.95, -2.1] : ORT[g][i]; return [o[0], o[1], 0.55 * s + 0.28, o[0] > 0 ? -0.35 : 0.4]; }
-    if (name === 'schlaf') { const [nx, nz] = sp.platz().nest; if (g < 2) return i ? [nx - 1.9 * s - 0.35, nz + 1.2 * s, 0.55 * s + 0.28, 0.5] : [nx + (g ? 2.1 : 1) * s + 0.5, nz + 1.75 * s, 0.55 * s + 0.28, -0.2]; return [nx + (i ? 3.3 : 2.65) * s + (i ? 1.45 : 0.95), nz + (i ? 0.5 : -0.35) * s, 0.55 * s + 0.28, -0.5]; } return null;
+    const sp = this.sp, g = Math.round(sp.gross.groesse), s = sp.gross.bau.s; if (name === 'heim') { const sn = sp.schnee.soll > 0, o = sn && g === 2 && i === 0 ? [5.6 * RF, -4.6 * RF] : sn && g === 0 && i === 1 ? [1.95, -2.1] : ORT[g][i]; return [o[0], o[1], 0.55 * s + 0.28, o[0] > 0 ? -0.35 : 0.4]; }
+    if (name === 'schlaf') { const [nx, nz] = sp.platz().nest; if (g < 2) return i ? [nx - 1.9 * s - 0.35, nz + 1.2 * s, 0.55 * s + 0.28, 0.5] : [nx + (g ? 2.1 : 1) * s + 0.5, nz + 1.75 * s, 0.55 * s + 0.28, -0.2]; return [nx + (i ? 3.3 : 2.65) * s + (i ? 1.45 : 0.95) * RF, nz + (i ? 0.5 : -0.35) * s, 0.55 * s + 0.28, -0.5]; } return null;
   }
   /** Stufenwechsel: weiter = dieselbe Wiese ohne Vorhang */
   stufe(name, arg = {}) {
-    this.szeneAus(); this.abl.alleAus(); this.ort = name; const sp = this.sp, bew = this.bewohner(), weiter = arg?.weiter || name === 'schlaf' || name === 'bad' || name === 'ritt', /* ohne Vorhang: weich ein- und ausblenden */ da = !sp.zweites && (name === 'heim' || name === 'schlaf' || name === 'malen');
+    this.szeneAus(); this.abl.alleAus(); this.ort = name; const sp = this.sp, bew = this.bewohner(), weiter = arg?.weiter || name === 'schlaf' || name === 'bad', /* ohne Vorhang: weich ein- und ausblenden */ da = !sp.zweites && (name === 'heim' || name === 'schlaf' || name === 'malen');
     for (const kr of this.l.slice()) { kr.halt = null; kr.blatt = false; kr.neig = 0; kr.dickZ = 1; kr.blickT = 0; if (!kr.eintrag) { this.weg(kr); continue; } kr.aufZ = name === 'schlaf' ? 0 : 1; const i = name === 'malen' ? 0 : bew.indexOf(kr.eintrag); kr.daZ = da && i >= 0 ? 1 : 0; kr.nr = i; kr.fuss = 1; if (name !== 'malen') { kr.platz = kr.daZ ? this._platz(i, name) : kr.platz; if (kr.daZ && (!weiter || kr.da < 0.05)) this.stell(kr); } if (!weiter) kr.da = kr.daZ; }
   }
   stell(kr, o = kr.platz) { kr.p.set(o[0], hoehe(o[0], o[1]), o[1]); kr.k = o[2] * kr.gr; kr.gier = o[3]; kr.y = kr.yV = 0; }
