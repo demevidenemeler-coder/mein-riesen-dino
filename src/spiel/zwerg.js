@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { RF } from '../dino/dino.js';
 import { Dino } from '../dino/dino.js';
-import { gland } from '../welt/gartenland.js'; import { festland } from '../welt/festland.js'; import { pland } from '../welt/pizzaland.js';
+import { gland } from '../welt/gartenland.js'; import { festland } from '../welt/festland.js'; import { pland } from '../welt/pizzaland.js'; import { sland } from '../welt/sandland.js';
 import { hoehe } from '../welt/gelaende.js';
 import { klemme, mische, naehern, weich, winkel, zufall, waehle } from '../mathe.js';
 import { Ablauf } from './ablauf.js';
@@ -180,26 +180,13 @@ export class Zwerg {
   _zugfahrt() { const d = this.d, i = this.sp.stand.klein.groesse, b = this.sp.stufen.zugfahrt; d.extra *= [0.6, 0.68, 0.76][i] / d.bau.s; d.setzeGroesse(d.groesse); this.sp.w.buehne.add(d.objekt); d.pflege.fill(0); d.pflegeZeigen(); d.haltung('liegt', 60); d.wedeln = 1; b._reihe(); b._stellen(0); b._kamera(true); for (let k = 0; k < 20; k++) d.update(1 / 60); }
   _tauchen() { const d = this.d, i = this.sp.stand.klein.groesse, sz = this.sp.stufen.tauchen; d.extra *= [0.5, 0.58, 0.66][i] / d.bau.s; d.setzeGroesse(d.groesse); this.sp.w.buehne.add(d.objekt); sz.zp = null; d.pflege.fill(0); d.pflegeZeigen(); d.haltung('schwimmt', 60); d.wedeln = 1; sz._zwerg(0.001); for (let k = 0; k < 20; k++) d.update(1 / 60); }
   _buddeln() {
-    const sp = this.sp, d = this.d, e = sp.stufen.buddeln.e, self = this; d.haltung('steht', 50); d.setzePosition(1.35 * e, -3.05 * e, -0.12); d.wedeln = 0.8; this.lauf = this.abl.starte((function* () {
-      while (true) {
-        d.schau(waehle([sp.stufen.buddeln.blickP, sp.kamera.c.position]), 0.8); yield zufall(1, 2.4); const r = Math.random(); if (r > 0.55) { d.tu(waehle(['kichern', 'freuen', 'staunen'])); if (r > 0.8) self.laut(waehle(['piep', 'lach']), { laut: 0.3 }); yield 1.2; continue; }
-        d.haltung('schnueffelt', 6); d.schau(null, 0); yield 0.4; let t = 0, k = 0; const da = zufall(1, 1.8), s = d.bau.s; while (t < da) { yield 0; t += sp.dt; d.buddelt = naehern(d.buddelt, 1, 8, sp.dt); if ((k -= sp.dt) < 0) { k = 0.14; const f = d.fuss.find((q) => q.vorn).p; sp.funken.stoss(3, f.x, f.y + 0.1 * s, f.z + 0.3 * s, { bild: 'kruemel', farbe: ['#f3dca4', '#e6c98a'], gr: 0.09 * s, leben: 0.7, v: [0.9 * s, 2.4 * s, -0.6 * s], streu: 0.7 * s, g: 6 * s, dreh: 5 }, 0.1 * s); } } d.buddelt = 0; d.haltung('steht', 5); yield 0.5;
-      }
-    })());
-  }
-
-  // ---- Zaubersuppe: guckt hinter dem Topf hervor und will auch was ----
-  _suppe() {
-    const sp = this.sp, d = this.d, S = sp.stufen.suppe, e = S.e, self = this; d.haltung('steht', 50); d.setzePosition(1.25 * e, -2.0 * e, -0.15); d.wedeln = 0.8; this.lauf = this.abl.starte((function* () {
-      while (true) {
-        d.schau(waehle(S.phase === 'wirkt' ? [sp.gross.kopfWelt] : [S.blickP, S.blickP, sp.kamera.c.position, sp.gross.kopfWelt]), 0.9); yield zufall(1.2, 2.6); const r = Math.random(); if (r < 0.35) { d.tu(waehle(['kichern', 'freuen', 'staunen'])); self.laut(waehle(['piep', 'lach', 'frage']), { laut: 0.28 }); yield 1.2; } else if (r < 0.5) { d.yFeder.v = 2.4; yield 0.4; d.yFeder.v = 2.4; self.laut('piep2', { laut: 0.25 }); yield 0.6; }
-      }
-    })());
+    const sp = this.sp, d = this.d, self = this, i = sp.stand.klein.groesse, f = sp.stufen.buddeln; d.extra *= [0.72, 0.8, 0.88][i] / d.bau.s; d.setzeGroesse(d.groesse); sp.w.buehne.add(d.objekt); d.pflege.fill(0); d.pflegeZeigen(); d.boden = sland; d.setzePosition(3.7, -4.35, -0.3); d.haltung('steht', 60); d.wedeln = 1; for (let k = 0; k < 20; k++) d.update(1 / 60);
+    this.lauf = this.abl.starte((function* () { while (true) { d.schau(waehle([f.blickP, f.blickP, sp.kamera.c.position]), 0.8); yield zufall(1, 2.6); if (Math.random() > 0.55) { d.tu(waehle(['kichern', 'freuen', 'staunen'])); if (Math.random() > 0.6) self.laut(waehle(['piep', 'lach']), { laut: 0.3 }); yield 1.2; } } })());
   }
 
   // ---- Malen: guckt hinter der Staffelei hervor und staunt ----
   _malen() {
-    const sp = this.sp, d = this.d, M = sp.stufen.malen, e = M.e, self = this; d.haltung('steht', 50); d.setzePosition(2.1 * e, -1.75 * e, -0.45); d.wedeln = 0.8; this.lauf = this.abl.starte((function* () {
+    const sp = this.sp, d = this.d, M = sp.stufen.malen, self = this, i = sp.stand.klein.groesse; d.extra *= [0.72, 0.8, 0.88][i] / d.bau.s; d.setzeGroesse(d.groesse); sp.w.buehne.add(d.objekt); d.pflege.fill(0); d.pflegeZeigen(); d.boden = () => 0.16; d.setzePosition(3.32, -1.3, -0.4); d.haltung('steht', 60); d.wedeln = 0.8; for (let k = 0; k < 20; k++) d.update(1 / 60); this.lauf = this.abl.starte((function* () {
       while (true) {
         d.schau(sp.krakel.spiel ? sp.krakel.spiel.kr.p : waehle([M.blickP, M.blickP, sp.kamera.c.position, sp.gross.kopfWelt]), 0.9); yield zufall(1.2, 2.6); const r = Math.random(); if (r < 0.3) { d.tu(waehle(['kichern', 'freuen', 'staunen'])); self.laut(waehle(['piep', 'lach', 'frage']), { laut: 0.25 }); yield 1.2; } else if (r < 0.45) { d.yFeder.v = 2.4; yield 0.5; }
       }

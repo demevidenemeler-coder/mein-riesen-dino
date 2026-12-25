@@ -122,8 +122,8 @@ export class Dino {
     const kugel = new THREE.SphereGeometry(1, 40, 28), haube = new THREE.SphereGeometry(1, 36, 18, 0, Math.PI * 2, 0, 1.66);
     this.lidMat = new THREE.MeshStandardMaterial({ roughness: 0.62, side: THREE.DoubleSide });
     const u = this.material.userData.u; this.lidMatsch = { value: 0 };
-    this.lidMat.onBeforeCompile = (s) => { s.uniforms.uK = u.uKoerper; s.uniforms.uR = u.uRuecken; s.uniforms.uGlut = u.uGlut; s.uniforms.uM = this.lidMatsch; s.uniforms.uBunt = u.uBunt; s.uniforms.uBuntT = u.uBuntT; s.uniforms.uLicht = u.uLicht;
-      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uK,uR; uniform float uGlut,uM,uBunt,uBuntT,uLicht;').replace('#include <color_fragment>', 'diffuseColor.rgb = mix(mix(mix(uK,uR,0.32),0.55+0.45*cos(6.2832*(0.07+uBuntT+vec3(0.0,0.33,0.67))),uBunt),vec3(0.235,0.12,0.05),uM*0.92);').replace('#include <opaque_fragment>', 'outgoingLight += (diffuseColor.rgb*1.05+vec3(0.30,0.19,0.02))*uLicht; outgoingLight = mix(outgoingLight, vec3(1.0,0.93,0.66), uGlut*0.5);\n#include <opaque_fragment>'); };
+    this.lidMat.onBeforeCompile = (s) => { s.uniforms.uK = u.uKoerper; s.uniforms.uR = u.uRuecken; s.uniforms.uGlut = u.uGlut; s.uniforms.uM = this.lidMatsch; s.uniforms.uBunt = u.uBunt; s.uniforms.uBuntT = u.uBuntT;
+      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uK,uR; uniform float uGlut,uM,uBunt,uBuntT;').replace('#include <color_fragment>', 'diffuseColor.rgb = mix(mix(mix(uK,uR,0.32),0.55+0.45*cos(6.2832*(0.07+uBuntT+vec3(0.0,0.33,0.67))),uBunt),vec3(0.235,0.12,0.05),uM*0.92);').replace('#include <opaque_fragment>', ' outgoingLight = mix(outgoingLight, vec3(1.0,0.93,0.66), uGlut*0.5);\n#include <opaque_fragment>'); };
     for (const s of [1, -1]) {
       const a = new THREE.Group(); a.position.set(s * 0.186 - kp[0], 2.63 - kp[1], 1.545 - kp[2]); a.rotation.set(-0.1, s * AUGW, 0); a.scale.set(0.125, 0.148, 0.108);
       const m = new THREE.Mesh(kugel, augenMaterial()); a.add(m);
@@ -360,6 +360,8 @@ export class Dino {
     for (let q = 0; q < 4; q++) { const w = p.w[q] / 255; if (!w) continue; m1.multiplyMatrices(sk.bones[p.i[q]].matrixWorld, sk.boneInverses[p.i[q]]); v1.set(p.p[0], p.p[1], p.p[2]).applyMatrix4(m1); out.addScaledVector(v1, w); if (normale) { v1.set(p.n[0], p.n[1], p.n[2]).transformDirection(m1); normale.addScaledVector(v1, w); } }
     return out;
   }
+  /** aufgemalte Farbflecken (Malwerkstatt) abwaschen */
+  farbeAb() { const u = this.material.userData.u; u.uFarbN.value = 0; for (const q of u.uFarbP.value) q.w = 0; this.farbNr = -1; }
   pflegeZeigen() { for (let i = 0; i < this.NP; i++) { this.pflegeB[4 * i] = klemme(this.pflege[2 * i]) * 255; this.pflegeB[4 * i + 1] = klemme(this.pflege[2 * i + 1]) * 255; } this.pflegeTex.needsUpdate = true; const l = (this.kopfPunkte ??= this.ruhePunkte.map((p, i) => (p.p[1] > 2.3 && p.p[2] > 1.15 ? i : -1)).filter((i) => i >= 0)); let m = 0; for (const i of l) m += this.pflege[2 * i]; this.lidMatsch.value = klemme(m / Math.max(1, l.length)); }
   hoehe() { return (this.kopfWelt?.y ?? 1) - this.pos.y + 0.45 * this.bau.s * this.bau.ko; }
 }

@@ -7,7 +7,7 @@ const v = new THREE.Vector3(), w = new THREE.Vector3(), HELL = ['#fdf3d8', '#e9f
 export class Ei {
   constructor(sp) { this.sp = sp; }
   start() {
-    const sp = this.sp, d = sp.dino, zw = (this.zw = sp.zweites); this.hell = zw ? SCHALE : HELL; d.farbe(sp.profil.farbe, null); d.extra = 0.62; sp.groesse(0); d.setzePosition(0, 0, 0.15); d.haltung('liegt', 50); d.objekt.visible = false; d.pflege.fill(0); d.pflegeZeigen(); this.ei?.objekt.removeFromParent(); this.hut?.removeFromParent(); this.hut = null;
+    const sp = this.sp, d = sp.dino, zw = (this.zw = sp.zweites); this.hell = zw ? SCHALE : HELL; d.farbe(sp.profil.farbe, null); d.farbeAb(); d.extra = 0.62; sp.groesse(0); d.setzePosition(0, 0, 0.15); d.haltung('liegt', 50); d.objekt.visible = false; d.pflege.fill(0); d.pflegeZeigen(); this.ei?.objekt.removeFromParent(); this.hut?.removeFromParent(); this.hut = null;
     this.ei = new EiDing(zw ? TUPFEN : undefined); sp.szene.add(this.ei.objekt); this.ei.objekt.position.set(0, d.boden(0, 0) + 0.02, 0); this.u = 0; this.klopfT = 3; this.stand = 0; this.geschluepft = false; this.reibe = 0;
     sp.nest.visible = true; sp.nest.position.set(0, d.boden(0, 0), 0); sp.nest.scale.setScalar(0.92); sp.matsch.visible = false; sp.loecher([0, 0, 0.9], null, [0, 0.5, 1.5]); sp.w.himmel.setze(0); sp.w.radius = zw ? 5.5 : 2.6; sp.kindSetze(1.12, 0.42, -0.75); sp.kind.haltung('steht'); sp.kindSchaut = null; this.schau = new THREE.Vector3(0, 0.75, 0);
     sp.kamera.soll(zw ? { x: 0.05, y: 0.72, z: 0, ab: 4.9, hoch: 0.15, gier: 0.12 } : { x: 0.22, y: 0.52, z: 0, ab: 4.1, hoch: 0.19, gier: 0.12 }); sp.kamera.sofort(); sp.ton.musik.spiele('wiese'); sp.ton.schleife('wind', 0.1); sp.ton.dinoVorrat(0); const self = this;

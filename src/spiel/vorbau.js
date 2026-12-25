@@ -1,6 +1,6 @@
 // Baut die großen Spielwelten in kleinen Schritten vor: am Startbild zügig, später nur in ruhigen Momenten.
 // Wer eine Welt vorher betritt, bekommt sie wie bisher hinter dem Vorhang fertig gebaut (_bau macht dort weiter, wo der Vorbau aufhörte).
-const WELTEN = ['tauchen', 'rakete', 'zugfahrt', 'garten', 'fest', 'pizza', 'schlitten'];
+const WELTEN = ['buddeln', 'malen', 'tauchen', 'rakete', 'zugfahrt', 'garten', 'fest', 'pizza', 'schlitten'];
 export class Vorbau {
   constructor(sp) { this.sp = sp; this.lauf = this.alles(); this.fertig = false; }
   *alles() {
