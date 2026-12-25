@@ -18,6 +18,8 @@ Es gibt nichts zu lesen, nichts zu verlieren, keine Uhr, keine Werbung und keine
 - **Riesengarten:** Auf der Wiese ist ein kleines Beet. Antippen, dann sät das Kind fünf Samen und der Dino trinkt sich am Wasserfass voll. Finger aufs Beet halten: Der Dino spritzt Wasser dorthin und alles wird riesig: Erdbeeren, Sonnenblume, Möhren, ein Kürbis mit Tür und eine Rübe. Die Rübe sitzt fest. Mit jedem Tipp ziehen alle am Seil, erst das Kind, dann Schwein, Schaf und Dino. Aber erst als die kleine Maus mithilft, macht es plopp. Danach wird getanzt. Dann holt das Kind den Bollerwagen zur Ernte: Jeder Tipp wirft eine Frucht hinein, drei Tiere kommen zu Besuch und werden vom Wagen gefüttert, zum Schluss bekommen alle etwas. Danach darf genascht und gespritzt werden: Wo Wasser auf die Wiese kommt, wachsen Blumen mit Schmetterlingen, die Wolke lässt es beim Antippen regnen, und wer in den Himmel spritzt, bekommt einen Regenbogen. Beim nächsten Mal wächst etwas anderes, es gibt drei Saaten: mit Rübe und Kürbishaus, mit Riesenmöhre und Pilzhaus oder mit Tomaten, Pusteblume zum Pusten, Mais (wird im Dinomaul zu Popcorn), Melonenhaus mit Frosch und einer Riesenkartoffel.
 - **Geburtstagsfest:** Auf der Wiese schwebt ein Päckchen an Luftballons. Antippen, dann wird gefeiert. Das Kind sucht drei Kuchen aus, die sich zur großen Torte stapeln, und schmückt sie: Schale antippen und mit dem Finger über die Torte streichen. Dann wird es dämmrig, der Dino zündet mit einer winzigen Flamme die vier Kerzen an, und jede spielt eine Zeile von „Zum Geburtstag viel Glück“. Zweimal pusten, dann kommen die Gäste mit Geschenken, alle tanzen, und ein großer bunter Papierstern schwebt herein: dreimal antippen, dann regnet es Bonbons. Zum Schluss bekommt jeder ein Stück Torte. Gäste, Geschenke und Verzierungen wechseln von Fest zu Fest. Mit der Teigschüssel fängt es von vorn an.
 - **Pizza backen:** Auf dem Hügel raucht ein kleiner Steinofen. Antippen, dann bekommen alle Kochmützen. Den Teig kneten, dreimal hochwerfen (einmal landet er beim Dino auf dem Kopf), die Tomaten in den Topf hüpfen lassen, mit dem Finger Soße verstreichen und Käse streuen. Dann wird belegt: Schale antippen und auf die Pizza tippen oder streichen, so viel man mag. Der kleine Ofen rechts sagt, dass es weitergeht. Der Dino macht mit seiner Flamme Feuer, im Ofen schmilzt der Käse und der Rand wird braun. Zum Schluss mit dem Rädchen schneiden, dann kommen Gäste, und jeder bekommt ein Stück, das lange Käsefäden zieht. Mal ist die Pizza rund, mal ein Herz, mal eine Blume, und auch Beläge und Gäste wechseln.
+- **Auto-Werkstatt:** Auf der Wiese parkt ein Auto. Antippen, dann wird es umgebaut: sechs Autos (Rennauto, Geländewagen, Haifisch, Banane, Turnschuh und Badewanne), Räder, Extras wie Flügel, Raketen oder Luftballons, Hupe, Schmuck, Farbe und Muster. Ein Tipp aufs Brett, und das Teil fliegt ans Auto. Kitzelt man den Dino an der Nase, niest er, und alle Teile purzeln durcheinander. Dann geht es auf die Rennstrecke, und das Auto fährt von allein: Tippen lässt es hüpfen oder einen Salto schlagen, festhalten gibt Gas. Es geht über Hügel, durch einen Looping, mit einem Satz über den Ententeich, in einen Kistenstapel, durch Matsch und Waschanlage und über eine Regenbogenbrücke, die ein Lied spielt. Tiere auf der Straße hupt man freundlich an. Die Strecke ist jedes Mal anders, und das eigene Auto steht danach auf der Wiese. Man kann nicht hängen bleiben und nichts kaputt machen.
+- **Tierband:** Hinten auf dem Hügel steht eine kleine Bühne. Fünf Tiere warten auf Instrumente: Trommel, Rasseln, Bass, Klavier, Gitarre, Trompete, Flöte und Mikrofon. Antippen oder zum Tier ziehen, und es spielt sofort im Takt mit. Am Mikrofon singt jedes Tier die Melodie mit seiner eigenen Stimme. Ein Tipp auf ein Tier gibt ein Solo. Die acht bunten Klangstäbe vorn passen zu jedem Lied, und was das Kind darauf spielt, pfeift der Dino nach. Er tanzt im Takt, je mehr mitspielen, desto wilder, und dreht sich beim Antippen in der Luft. Spielen alle fünf, wird es Abend, die Scheinwerfer gehen an, und es gibt Feuerwerk. Die Schallplatte wechselt zwischen sieben Liedern, darunter „Alle meine Entchen“, „Summ, summ, summ“, „Bruder Jakob“ und „Hänschen klein“.
 - **Großer Sandkasten:** den kleinen Sandkasten auf der Wiese antippen. Der Sand ist richtig formbar: Mit dem Finger zieht man Gräben, und was man wegschiebt, häuft sich daneben auf. Vorn auf dem Brett liegen neun Sachen. Die Schaufel gräbt, aus dem Eimer rieselt Sand in sechs Farben, die Gießkanne macht Pfützen und Seen (dann kommen Ente und Boot), mit acht Förmchen baut man Burgen und Türme, der Rechen zieht Muster, Murmeln rollen die Berge hinunter, Fähnchen und Muscheln schmücken, und das Brett streicht glatt. Bagger, Kipplaster und Walze fahren dem Finger nach. Nochmal antippen gibt die nächste Farbe, das nächste Förmchen oder das nächste Fahrzeug, zweimal das Brett macht alles wieder glatt. Der Dino stapft Fußabdrücke hinein. Im Sand stecken weiter die acht Schätze, der Maulwurf und die Schildkröteneier, und eine Krabbe zieht in die Burg ein. Alles bleibt stehen bis zum nächsten Mal.
 - **Abwechslung:** Viele Spiele sind beim nächsten Mal ein bisschen anders. Obst wechselt zwischen Melone, Banane, Erdbeere und Apfel, das Eis hat vier Sorten, und nach einem Kunststück wird aus dem Wasserball ein Fußball, ein Luftballon oder ein Flummi. Am Zug warten auch Hund, Elefant, Katze und Frösche, im Garten wachsen auch Blaubeeren, Tulpe, Radieschen, ein Pilzhaus mit Igel und eine Riesenmöhre. Der Mond schmeckt mal nach Käse, mal nach Erdbeere, Schokolade oder Blaubeere. Dazu kommen drei Pfützenlieder, zehn Sternbilder und fünf Fischbilder.
 - **Malwerkstatt:** die Staffelei antippen. Es gibt zwölf Farben (eine davon ist Regenbogen) und neun Werkzeuge: Pinsel in drei Dicken, Sprühdose, Rolle (glatt oder mit Herzen), acht Stempel, Zauberspiegel (malt auf beiden Seiten oder rundherum), Farbballons zum Werfen, Farbeimer, Glitzer und Schwamm. Nochmal antippen gibt die nächste Sorte, zweimal der Schwamm wischt das Blatt leer. Im Bilderbuch links warten zehn Ausmalbilder (Schmetterling, Fisch, Rakete, Auto, Dino, Schnecke, Eule, Lok, Katze, Boot), dazu Weltraum, Meer, Wiese, ein leeres Blatt und ein schwarzes Kratzbild mit Regenbogen darunter. Tippt man den Zauberstab an, pustet der Dino das Bild auf, bis es vom Blatt hüpft: Der Schmetterling fliegt ihm auf die Nase, die Lok fährt, die Rakete startet. Auch freies Gekritzel wird lebendig und singt sein eigenes Lied. Den Dino selbst kann man auch anmalen, das geht erst beim Baden wieder ab. Die letzten acht Bilder hängen an der Leine über der Tafel. Zwei lebendige Bilder wohnen auf der Wiese, dreimal antippen startet ein Spiel.
@@ -35,7 +37,7 @@ Die fertige Fassung ist eine einzige Datei: `spiel/index.html`. Doppelklick gen�
 
 ## Als App auf dem Tablet
 
-`tools/apk.sh` baut aus dem fertigen Spiel die Datei `apk/Mein-Riesen-Dino.apk` (gut 11 MB). Aufs Tablet kopieren, antippen und „Installation aus dieser Quelle zulassen“ bestätigen. Die App braucht nie Internet und hat keine einzige Berechtigung. Sie läuft ab Android 8 und auf HarmonyOS 2 bis 4, nicht auf HarmonyOS NEXT (ab 5). Der Spielstand aus dem Browser wird nicht übernommen.
+`tools/apk.sh` baut aus dem fertigen Spiel die Datei `apk/Mein-Riesen-Dino.apk` (etwa 14 MB). Aufs Tablet kopieren, antippen und „Installation aus dieser Quelle zulassen“ bestätigen. Die App braucht nie Internet und hat keine einzige Berechtigung. Sie läuft ab Android 8 und auf HarmonyOS 2 bis 4, nicht auf HarmonyOS NEXT (ab 5). Der Spielstand aus dem Browser wird nicht übernommen.
 
 Die Zurück-Geste tut in der App absichtlich nichts, damit das Kind nicht hinausrutscht. Beenden geht über den Startbildschirm.
 
@@ -43,7 +45,7 @@ Der Schlüssel zum Unterschreiben liegt außerhalb des Projekts in `~/.local/sha
 
 ## Auf dem Tablet spielen
 
-Am einfachsten den Link oben im Browser des Tablets öffnen, das Tablet quer halten und auf das Ei mit dem Dreieck tippen. Zum Laden wird Internet gebraucht (gut 10 MB).
+Am einfachsten den Link oben im Browser des Tablets öffnen, das Tablet quer halten und auf das Ei mit dem Dreieck tippen. Zum Laden wird Internet gebraucht (etwa 14 MB).
 
 Ohne Internet geht es über den Rechner. Rechner und Tablet müssen im selben WLAN sein.
 
@@ -58,7 +60,7 @@ Ohne Internet geht es über den Rechner. Rechner und Tablet müssen im selben WL
 
 Ist die Seite einmal geladen, läuft das Spiel ohne Netz weiter, bis der Browser geschlossen wird. Findet das Tablet die Seite nicht, blockiert meist die Firewall des Rechners den Anschluss (die Zahl hinter dem Doppelpunkt).
 
-Ganz ohne Rechner: `spiel/index.html` (gut 10 MB) aufs Tablet kopieren und dort mit Chrome oder Edge öffnen. Manche Browser merken sich bei kopierten Dateien den Spielstand nicht. Dann ist der Weg über `npm start` besser.
+Ganz ohne Rechner: `spiel/index.html` (etwa 21 MB) aufs Tablet kopieren und dort mit Chrome oder Edge öffnen. Manche Browser merken sich bei kopierten Dateien den Spielstand nicht. Dann ist der Weg über `npm start` besser.
 
 ## Für Eltern
 
@@ -72,7 +74,7 @@ Damit das Kind nicht aus dem Spiel wischt, hilft die App-Fixierung des Tablets (
 
 ## Die Stimme des Kindes
 
-Alle 804 Sätze sind eingesprochen, von der freien deutschen Frauenstimme „Kerstin“ (Computerstimme Piper), etwas höher gestellt. Die Aufnahmen stecken mit in der Spieldatei und brauchen kein Internet. Das Spiel ist auch ohne Sprache zu verstehen, weil eine Hand und Bilder zeigen, was zu tun ist.
+Alle 929 Sätze sind eingesprochen, von der freien deutschen Frauenstimme „Kerstin“ (Computerstimme Piper), etwas höher gestellt. Die Aufnahmen stecken mit in der Spieldatei und brauchen kein Internet. Das Spiel ist auch ohne Sprache zu verstehen, weil eine Hand und Bilder zeigen, was zu tun ist.
 
 Die Sätze stehen in `stimme/zeilen.json`, jeder mit einem Namen. Zu jedem Namen gehört eine Aufnahme, zum Beispiel `stimme/ei_schau.mp3`.
 
@@ -110,7 +112,7 @@ npm install
 
 Wo was steht:
 
-- `src/spiel/`: Ablauf und Spielszenen (Ei, Farbwahl, Zuhause, Ball, Hüte, Wetter, Schneetag, Sandkasten, Bad, Schlaf, Ausritt, Zug, Springbrunnen, zweites Ei, Geschwisterchen, Sternbilder, Tauchen, Mondflug, Mühle und Pilze, Tierbesuch, Pfützen, Schlittenfahrt, Zugfahrt mit Tieren, Riesengarten, Geburtstagsfest, Pizzabäckerei)
+- `src/spiel/`: Ablauf und Spielszenen (Ei, Farbwahl, Zuhause, Ball, Hüte, Wetter, Schneetag, Sandkasten, Bad, Schlaf, Ausritt, Zug, Springbrunnen, zweites Ei, Geschwisterchen, Sternbilder, Tauchen, Mondflug, Mühle und Pilze, Tierbesuch, Pfützen, Schlittenfahrt, Zugfahrt mit Tieren, Riesengarten, Geburtstagsfest, Pizzabäckerei, Auto-Werkstatt, Tierband)
 - `src/dino/`: Dino mit Skelett, Haut, Augen und Bewegungen
 - `src/welt/`: Landschaft, Pflanzen, Himmel, Wasser, Gegenstände
 - `src/ton/`: Klänge und Musik
@@ -121,7 +123,7 @@ Wo was steht:
 | Teil | Herkunft | Lizenz |
 | --- | --- | --- |
 | Figuren, Landschaft, Bilder | in diesem Projekt per Programm erzeugt | eigenes Werk |
-| Alle Klänge und die Musik | in diesem Projekt per Programm erzeugt (`src/ton/synth.js`, `src/ton/musik.js`) | eigenes Werk |
+| Alle Klänge und die Musik | in diesem Projekt per Programm erzeugt (`src/ton/synth.js`, `src/ton/musik.js`, `src/ton/band.js`) | eigenes Werk |
 | Kinderlieder im Spiel (etwa „Jingle Bells“ von 1857, „Alle meine Entchen“, „Old MacDonald“, „Funkel, funkel, kleiner Stern“) | alte Melodien, hier per Programm gespielt | gemeinfrei |
 | three.js | [threejs.org](https://threejs.org) | MIT |
 | Schrift „Grandstander“ | [Fontsource](https://fontsource.org/fonts/grandstander) | SIL Open Font License 1.1 |

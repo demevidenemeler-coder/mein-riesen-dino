@@ -94,7 +94,7 @@ export class Dino {
     this.netz = new THREE.SkinnedMesh((Dino.geo ??= entpacken(modell)), this.material);
     this.netz.bind(new THREE.Skeleton(this.blatt), new THREE.Matrix4());
     this.netz.castShadow = this.netz.receiveShadow = true; this.netz.frustumCulled = false;
-    this.netz.bindMode = THREE.DetachedBindMode; this.netz.matrixAutoUpdate = false; this.objekt = new THREE.Group(); this.objekt.add(this.wurzel, this.netz); // Netz liegt im Weltraum, die Knochen bringen Ort und Größe mit
+    this.netz.bindMode = THREE.DetachedBindMode; this.netz.matrixAutoUpdate = this.netz.matrixWorldAutoUpdate = false; this.objekt = new THREE.Group(); this.objekt.add(this.wurzel, this.netz); // Netz liegt im Weltraum, die Knochen bringen Ort und Größe mit
     this.ruhePunkte = modell.punkte;
     this._augen(); this.zaehne = new Zaehne(this, this.blatt[NR.kopf], this.blatt[NR.kiefer]);
     this.sitz = new THREE.Object3D(); this.sitz.position.set(0, 0.4, 0.05); this.g('brust').add(this.sitz);
@@ -207,9 +207,9 @@ export class Dino {
     // Blick: Ziel in Körper-Koordinaten
     this.blickW = naehern(this.blickW, this.blickZiel * (1 - weich(0.55, 0.95, o[K.lid])), 5, dt);
     const c = Math.cos(this.gier), si = Math.sin(this.gier), hz = (0.95 * B.kz) * s, hx = this.pos.x + si * hz, hzz = this.pos.z + c * hz;
-    const kopfY = this.kopfWelt ? this.kopfWelt.y : this.pos.y + s * 2;
-    let dx = this.blick.x - hx, dz = this.blick.z - hzz; const lx = dx * c - dz * si, lz = dx * si + dz * c;
-    let yaw = Math.atan2(lx, lz); const el = Math.atan2(this.blick.y - kopfY, Math.hypot(lx, lz) + 0.35 * s);
+    const bl = this.traeger ? this.traeger.worldToLocal((this.blickL ??= new THREE.Vector3()).copy(this.blick)) : this.blick, kopfY = this.kopfWelt && !this.traeger ? this.kopfWelt.y : this.pos.y + s * 2; // sitzt er auf einem Fahrzeug, zählt dessen Raum
+    let dx = bl.x - hx, dz = bl.z - hzz; const lx = dx * c - dz * si, lz = dx * si + dz * c;
+    let yaw = Math.atan2(lx, lz); const el = Math.atan2(bl.y - kopfY, Math.hypot(lx, lz) + 0.35 * s);
     if (lz < 0 && Math.abs(yaw) > 2.5) yaw = Math.sign(yaw) * 2.5;
     const tf = 5.5 * mische(1, T, 0.6);
     this.bY = naehern(this.bY, klemme(yaw, -1.75, 1.75) * this.blickW, tf, dt); this.bE = naehern(this.bE, klemme(el, -0.95, 0.85) * this.blickW, tf, dt);
