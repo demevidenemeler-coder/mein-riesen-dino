@@ -34,6 +34,14 @@ Es gibt nichts zu lesen, nichts zu verlieren, keine Uhr, keine Werbung und keine
 
 Die fertige Fassung ist eine einzige Datei: `spiel/index.html`. Doppelklick genügt, Internet ist nicht nötig.
 
+## Als App auf dem Tablet
+
+`tools/apk.sh` baut aus dem fertigen Spiel die Datei `apk/Mein-Riesen-Dino.apk` (gut 11 MB). Aufs Tablet kopieren, antippen und „Installation aus dieser Quelle zulassen“ bestätigen. Die App braucht nie Internet und hat keine einzige Berechtigung. Sie läuft ab Android 8 und auf HarmonyOS 2 bis 4, nicht auf HarmonyOS NEXT (ab 5). Der Spielstand aus dem Browser wird nicht übernommen.
+
+Die Zurück-Geste tut in der App absichtlich nichts, damit das Kind nicht hinausrutscht. Beenden geht über den Startbildschirm.
+
+Der Schlüssel zum Unterschreiben liegt außerhalb des Projekts in `~/.local/share/mein-riesen-dino`. Bitte aufheben: Nur damit lassen sich neue Fassungen über die alte installieren, ohne den Spielstand zu verlieren.
+
 ## Auf dem Tablet spielen
 
 Am einfachsten den Link oben im Browser des Tablets öffnen, das Tablet quer halten und auf das Ei mit dem Dreieck tippen. Zum Laden wird Internet gebraucht (gut 10 MB).

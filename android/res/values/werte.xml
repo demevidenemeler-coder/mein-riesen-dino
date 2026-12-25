@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="name">Mein Riesen-Dino</string>
+    <string name="alt">Das Spiel konnte auf diesem Gerät nicht starten. Bitte „Android System WebView“ oder „Huawei WebView“ in den Einstellungen des Tablets aktualisieren.</string>
+    <color name="himmel">#8fd0ea</color>
+    <style name="Spiel" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/himmel</item>
+        <item name="android:colorPrimary">@color/himmel</item>
+        <item name="android:colorAccent">@color/himmel</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowFullscreen">true</item>
+    </style>
+</resources>

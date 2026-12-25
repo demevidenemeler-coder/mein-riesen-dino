@@ -1,3 +1,4 @@
+import './alt.js';
 import './welt/milde.js';
 import { Ton } from './ton/ton.js';
 import { Ui } from './ui/ui.js';

@@ -2,3 +2,5 @@ node_modules/
 .claude/
 # Sprechmodell (61 MB), Bezug siehe README
 tools/kerstin/*.onnx
+# fertige App, entsteht mit tools/apk.sh
+apk/
