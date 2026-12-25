@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import modell from '../modelle/dino.js';
 import { entpacken } from '../modelle/laden.js';
+import { Zaehne } from './zaehne.js';
 import { GELENKE, NR, KIEFER_AUF } from './skelett.js';
 import { hautMaterial, faerben } from './haut.js';
 import { augenMaterial } from './auge.js';
@@ -95,7 +96,7 @@ export class Dino {
     this.netz.castShadow = this.netz.receiveShadow = true; this.netz.frustumCulled = false;
     this.netz.bindMode = THREE.DetachedBindMode; this.netz.matrixAutoUpdate = false; this.objekt = new THREE.Group(); this.objekt.add(this.wurzel, this.netz); // Netz liegt im Weltraum, die Knochen bringen Ort und Größe mit
     this.ruhePunkte = modell.punkte;
-    this._augen();
+    this._augen(); this.zaehne = new Zaehne(this, this.blatt[NR.kopf], this.blatt[NR.kiefer]);
     this.sitz = new THREE.Object3D(); this.sitz.position.set(0, 0.4, 0.05); this.g('brust').add(this.sitz);
     this.kugeln = KUGELN.map(([g, o, r, teil]) => ({ b: this.blatt[NR[g]], g: this.gelenk[NR[g]], o: new THREE.Vector3(...o), r, teil, w: new THREE.Vector3(), wr: 0, kopf: g === 'kopf' || g === 'kiefer' }));
 
@@ -233,7 +234,7 @@ export class Dino {
     // Kinn auf den Boden legen, ohne ihn zu durchstoßen
     const kb = this.kopfZielY != null ? 1 : klemme(o[K.kb]);
     if (kb > 0.05 && this.kopfWelt) { const frei = this.kopfZielY != null ? (this.kopfWelt.y - this.kopfZielY) / s : (this.kopfWelt.y - this.boden(this.kopfWelt.x, this.kopfWelt.z)) / s - 0.10 * B.ko; const kz = this.kopfZielY != null; this.kbP = klemme(this.kbP + klemme(frei, -0.5, 0.5) * (kz ? 4.5 : 6) * dt * kb, -0.9, kz ? 2.1 : 0.7); } else this.kbP = naehern(this.kbP, 0, 4, dt);
-    this.g('kiefer').rotation.x = -KIEFER_AUF + klemme(Math.max(o[K.mund], this.mundHalt)) * 0.72; this.material.userData.u.uBacken.value = this.backen; // volle Backen
+    { const auf = klemme(Math.max(o[K.mund], this.mundHalt)); this.g('kiefer').rotation.x = -KIEFER_AUF + auf * 0.72; this.zaehne.update(auf, dt); } this.material.userData.u.uBacken.value = this.backen; // volle Backen
 
     // Schwanz: Feder von Glied zu Glied
     const wed = this.wedeln;
