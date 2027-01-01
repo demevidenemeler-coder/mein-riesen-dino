@@ -143,7 +143,7 @@ export class KrakelSchar {
     const sp = this.sp, d = sp.gross, s = d.bau.s, g = d.groesse, kv = kr.k; sp.sag('mal_stampft', { unterbrich: true }); d.schau(this.mitte(kr, w), 1); sp.kind.haltung('jubelt'); for (let i = 0; i < 6; i++) { yield* this.spring(kr, (o) => { const x = S.von[0] + (i & 1 ? 0 : 0.5 * s * (i % 4 ? -1 : 1)); o.set(x, this.land(x, S.von[1]), S.von[1]); }, 0.38, 0.4 * s, kv); kr.quV -= 7; sp.ton.spiel('plumms', { laut: 0.55, rate: 1.2 }); sp.kamera.schuettel(0.16); sp.funken.stoss(5, kr.p.x, kr.p.y + 0.05, kr.p.z, { bild: 'staub', farbe: '#ffffff', gr: 0.3 * kv, leben: 0.6, v: [0, 0.5, 0], streu: 1.1 * kv, wachs: 1, a: 0.5 }, 0.2 * kv); yield 0.16; d.yFeder.v = [3, 2.5, 2][Math.round(g)]; sp.ton.spiel('plumms', { laut: 0.5, rate: 0.8, verz: 0.22 }); if (i === 2) { this.laut(kr, 'quiekoh', { laut: 0.7 }); sp.ton.dino('freude', g, { laut: 0.6, verz: 0.4 }); } yield 0.3; } kr.halt = null; if (Math.abs(kr.p.x - S.von[0]) > 0.02) { yield* this.spring(kr, this.boden(S), 0.4, 0.3 * s, kv); yield* this._landet(kr); } d.tu('kichern'); sp.herzen(4); yield 0.9; sp.kind.haltung('steht');
   }
   /** Katze: macht es sich auf dem Kopf vom Dino gemütlich */
-  *_sitzt(kr, S) { this.laut(kr, 'miau'); yield* this._hut(kr, S); }
+  *_sitzt(kr, S) { this.laut(kr, kr.q.laut ?? 'miau'); yield* this._hut(kr, S); }
   // ---- Bild für Bild ----
   zeigen(dt) {
     const sp = this.sp, d = sp.gross; if (this.warte.length && sp.stufe) { const e = this.warte.pop(), kr = this.neu(e.s, e); kr.da = 0; if (this.ort === 'malen') { sp.stufen.malen.zuschauer(); } else { const i = this.bewohner().indexOf(e); kr.nr = i; const o = i >= 0 && !sp.zweites ? this._platz(i, this.ort) : null; if (o) { kr.platz = o; this.stell(kr); kr.daZ = 1; } } }
