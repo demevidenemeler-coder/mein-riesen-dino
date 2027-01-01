@@ -74,27 +74,21 @@ Damit das Kind nicht aus dem Spiel wischt, hilft die App-Fixierung des Tablets (
 
 ## Die Stimme des Kindes
 
-Alle 929 Sätze sind eingesprochen, von der freien deutschen Frauenstimme „Kerstin“ (Computerstimme Piper), etwas höher gestellt. Die Aufnahmen stecken mit in der Spieldatei und brauchen kein Internet. Das Spiel ist auch ohne Sprache zu verstehen, weil eine Hand und Bilder zeigen, was zu tun ist.
+Alle 929 Sätze spricht ein fröhlicher kleiner Junge: eine frei erfundene Computerstimme, erzeugt mit dem freien Sprachmodell Qwen3-TTS auf der eigenen Grafikkarte. Jeder Satz wurde mit einer passenden Stimmung gesprochen (froh, staunend, jubelnd, kichernd, fragend, lieb, flüsternd), in mindestens zwei Fassungen. Die deutlichere ist im Spiel. Die Aufnahmen stecken mit in der Spieldatei und brauchen kein Internet. Das Spiel ist auch ohne Sprache zu verstehen, weil eine Hand und Bilder zeigen, was zu tun ist.
 
 Die Sätze stehen in `stimme/zeilen.json`, jeder mit einem Namen. Zu jedem Namen gehört eine Aufnahme, zum Beispiel `stimme/ei_schau.mp3`.
 
 **Eigene Aufnahme einsetzen:** die mp3-Datei mit demselben Namen ersetzen. Wer `.wav`, `.ogg` oder `.m4a` nimmt, löscht die alte `.mp3`. Danach `npm run build`. Fehlt eine Aufnahme, liest die deutsche Stimme des Geräts den Satz vor. Hat das Gerät keine, plappert das Kind in einer Fantasiesprache.
 
-**Sätze neu sprechen lassen** (nach Änderungen in `zeilen.json` oder für eine andere Stimmhöhe). Einmalig das Sprechprogramm einrichten:
+**Sätze neu sprechen lassen** (nach Änderungen in `zeilen.json`). Gebraucht werden eine Grafikkarte mit etwa 8 GB Speicher, das Python-Paket `qwen-tts` mit passendem PyTorch, `gst-launch-1.0` (GStreamer) und das Sprachmodell [Qwen3-TTS VoiceDesign](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign) (4,5 GB, liegt nicht mit auf GitHub). Zum Beispiel zwei Sätze neu:
 
 ```bash
-python3 -m venv ~/.piper && ~/.piper/bin/pip install piper-tts numpy
+python tools/stimme_junge.py <Modellordner> stimme 5 ei_schau ei_hut
 ```
 
-Dann alle Sätze sprechen. Die Zahl ist die Stimmhöhe: 1.0 wie aufgenommen, 1.15 wie jetzt, 1.28 deutlich höher. Namen dahinter sprechen nur diese Sätze.
+Die Zahl bestimmt die Fassung: Klingt ein Satz nicht gut, einfach eine andere nehmen. Ohne Namen dahinter werden alle Sätze neu gesprochen. Das überschreibt die mp3-Dateien in `stimme/`, auch eigene. Die Stimmung jedes Satzes steht in `tools/junge/stimmung.json`, die Stimme selbst kommt aus `tools/junge/vorlage.wav`.
 
-Die Sprechdatei `de_DE-kerstin-medium.onnx` (61 MB) liegt nicht mit auf GitHub. Fehlt sie im Ordner `tools/kerstin/`, gibt es sie auf der Seite der Stimme (Link in der Tabelle unten).
-
-```bash
-~/.piper/bin/python tools/stimme.py tools/kerstin/de_DE-kerstin-medium.onnx stimme 1.15
-```
-
-Das überschreibt die mp3-Dateien in `stimme/`, auch eigene. Klingt ein Wort falsch, kommt es mit Lautschrift in `stimme/aussprache.json`. Zum Speichern als mp3 wird `gst-launch-1.0` (GStreamer) gebraucht.
+Die frühere Stimme „Kerstin“ lässt sich mit `tools/stimme.py` und Piper weiterhin erzeugen. Ihre Sprechdatei gibt es auf der [Seite der Stimme](https://huggingface.co/rhasspy/piper-voices/tree/main/de/de_DE/kerstin/medium).
 
 ## Am Spiel weiterbauen
 
@@ -128,5 +122,4 @@ Wo was steht:
 | three.js | [threejs.org](https://threejs.org) | MIT |
 | Schrift „Grandstander“ | [Fontsource](https://fontsource.org/fonts/grandstander) | SIL Open Font License 1.1 |
 | Vite, vite-plugin-singlefile (nur zum Bauen) | npm | MIT |
-| Stimme des Kindes | erzeugt mit der Piper-Stimme [Kerstin](https://huggingface.co/rhasspy/piper-voices/tree/main/de/de_DE/kerstin/medium), Karte in `tools/kerstin/MODEL_CARD` | Sprachaufnahmen CC0 |
-| Piper (nur zum Erzeugen der Stimme, nicht im Spiel) | [piper-tts](https://pypi.org/project/piper-tts/) | GPL-3.0-or-later |
+| Stimme des Kindes | erzeugt mit [Qwen3-TTS VoiceDesign](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign) nach einer Beschreibung, keiner echten Person nachgemacht (Modell nicht im Spiel) | Apache-2.0 |
