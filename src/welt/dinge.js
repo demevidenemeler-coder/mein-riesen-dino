@@ -8,7 +8,7 @@ import { saatZufall, klemme, weich, naehern } from '../mathe.js';
 import { rauschen } from '../dino/haut.js';
 import { hoehe, fbm } from './gelaende.js';
 export const std = (o) => new THREE.MeshStandardMaterial({ roughness: 0.65, ...o });
-const bild = (b, h, f) => { const c = document.createElement('canvas'); c.width = b; c.height = h; f(c.getContext('2d'), b, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
+export const bild = (b, h, f) => { const c = document.createElement('canvas'); c.width = b; c.height = h; f(c.getContext('2d'), b, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
 export const tint = (g, f) => { const p = g.attributes.position, n = g.attributes.normal, P = p.array, N = n.array, c = new Float32Array(p.count * 3), o = new THREE.Color(); for (let i = 0, k = 0; k < c.length; i++, k += 3) { f(o, P[k], P[k + 1], P[k + 2], N[k], N[k + 1], N[k + 2]); c[k] = o.r; c[k + 1] = o.g; c[k + 2] = o.b; } g.setAttribute('color', new THREE.BufferAttribute(c, 3)); return g; };
 export const zus = verein;
 
